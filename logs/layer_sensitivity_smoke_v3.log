@@ -1,0 +1,99 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[load] Qwen/Qwen2.5-3B-Instruct
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<02:14,  3.22it/s]Loading weights:  17%|█▋        | 75/434 [00:00<00:01, 235.54it/s]Loading weights:  27%|██▋       | 119/434 [00:00<00:01, 228.97it/s]Loading weights:  35%|███▌      | 153/434 [00:00<00:01, 209.87it/s]Loading weights:  42%|████▏     | 181/434 [00:00<00:01, 225.24it/s]Loading weights:  48%|████▊     | 209/434 [00:01<00:01, 191.43it/s]Loading weights:  53%|█████▎    | 232/434 [00:01<00:01, 194.11it/s]Loading weights:  62%|██████▏   | 269/434 [00:01<00:00, 200.01it/s]Loading weights:  67%|██████▋   | 291/434 [00:01<00:00, 201.09it/s]Loading weights:  72%|███████▏  | 313/434 [00:01<00:00, 204.33it/s]Loading weights:  77%|███████▋  | 335/434 [00:01<00:00, 206.33it/s]Loading weights:  83%|████████▎ | 359/434 [00:01<00:00, 212.75it/s]Loading weights:  88%|████████▊ | 381/434 [00:01<00:00, 172.16it/s]Loading weights:  92%|█████████▏| 400/434 [00:02<00:00, 173.91it/s]Loading weights:  97%|█████████▋| 423/434 [00:02<00:00, 186.33it/s]Loading weights: 100%|██████████| 434/434 [00:02<00:00, 196.44it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (273329 > 131072). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /root/autodl-tmp/hf_cache/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Fri Jul 17 12:48:42 2026).
+[load] 36L hd=128 nkv=2
+[layer-sensitivity] selected_layers=[0, 18, 35]
+[calib] n_calib=512 from wikitext2_train_calib_2k.txt (post_rope=False)
+  BlockGTQ: eff=3.00b/d, grps=7(low=0,high=7), dist={1: 3, 2: 35, 3: 8, 4: 7, 5: 3, 6: 4, 7: 4}
+  BlockGTQ: eff=3.00b/d, grps=8(low=0,high=8), dist={1: 9, 2: 28, 3: 10, 4: 5, 5: 2, 6: 5, 7: 3, 8: 2}
+  BlockGTQ: eff=3.00b/d, grps=6(low=0,high=6), dist={2: 32, 3: 14, 4: 8, 5: 7, 6: 2, 7: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 18, 3: 32, 4: 10, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 26, 3: 19, 4: 13, 5: 5, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 20, 3: 26, 4: 16, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 7, 3: 53, 4: 1, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 9, 3: 49, 4: 3, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 10, 3: 46, 4: 6, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 18, 3: 32, 4: 11, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 16, 3: 35, 4: 11, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 3, 2: 18, 3: 24, 4: 14, 5: 5}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 42, 4: 9, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 39, 4: 9, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 43, 4: 6, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 38, 4: 7, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 10, 3: 46, 4: 7, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 7, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 42, 4: 9, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 40, 4: 9, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 8, 3: 50, 4: 5, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 7, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 13, 3: 41, 4: 8, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 12, 3: 43, 4: 7, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 10, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 41, 4: 7, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 19, 3: 30, 4: 12, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 39, 4: 8, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 18, 3: 31, 4: 13, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 16, 3: 35, 4: 11, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 37, 4: 9, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 40, 4: 7, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 10, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 40, 4: 9, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 39, 4: 11, 5: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 42, 4: 8, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=6(low=0,high=6), dist={2: 19, 3: 32, 4: 10, 5: 1, 6: 1, 7: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 43, 4: 6, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 9, 3: 48, 4: 5, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 22, 3: 23, 4: 16, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 20, 3: 29, 4: 12, 5: 1, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 15, 3: 37, 4: 10, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 15, 3: 37, 4: 10, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 34, 4: 10, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 37, 4: 9, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 40, 4: 9, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 22, 3: 25, 4: 14, 5: 1, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 40, 4: 10, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 18, 3: 30, 4: 14, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 36, 4: 8, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 11, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 10, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 34, 4: 12, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=6(low=0,high=6), dist={1: 2, 2: 24, 3: 18, 4: 14, 5: 4, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 18, 3: 30, 4: 15, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 40, 4: 9, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 36, 4: 11, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 16, 3: 35, 4: 11, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 12, 3: 43, 4: 7, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 42, 4: 9, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 36, 4: 12, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 33, 4: 14, 5: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 2, 2: 17, 3: 25, 4: 19, 5: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 1, 2: 18, 3: 28, 4: 14, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 3, 2: 17, 3: 26, 4: 13, 5: 5}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 1, 2: 20, 3: 24, 4: 16, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 41, 4: 7, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 43, 4: 6, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 13, 3: 41, 4: 8, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 17, 3: 35, 4: 7, 5: 5}
+[calib] built all-layer Block-GTQ K and V quantizers (123.3s)
+[calib] built all-layer identity K/V quantizers
+[layer-sensitivity] diagnostic_tokens=512 (logits metrics only)
+[layer-sensitivity] scoring FP16 baseline
+[layer-sensitivity] fp16_ppl=8.794899 tokens=512
+[layer-sensitivity] layer=0 start
+[layer-sensitivity] layer=0 patch
+[layer-sensitivity] layer=0 unpatch
+[layer-sensitivity] layer=0 done ppl=8.771628 delta=-0.023272 rel=-0.2646% logits_mse=4.819823e-02 relative_logits_mse=4.323221e-03 logits_cos=0.997858
+[layer-sensitivity] layer=18 start
+[layer-sensitivity] layer=18 patch
+[layer-sensitivity] layer=18 unpatch
+[layer-sensitivity] layer=18 done ppl=8.809354 delta=+0.014455 rel=+0.1644% logits_mse=4.297324e-03 relative_logits_mse=3.854557e-04 logits_cos=0.999807
+[layer-sensitivity] layer=35 start
+[layer-sensitivity] layer=35 patch
+[layer-sensitivity] layer=35 unpatch
+[layer-sensitivity] layer=35 done ppl=8.799895 delta=+0.004996 rel=+0.0568% logits_mse=4.681509e-03 relative_logits_mse=4.199158e-04 logits_cos=0.999791
+[layer-sensitivity] wrote 3 rows to /root/autodl-tmp/hierarchical-gtq/results/raw/layer_sensitivity_smoke_v3.csv

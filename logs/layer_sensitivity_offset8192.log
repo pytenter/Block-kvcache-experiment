@@ -1,0 +1,232 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[load] Qwen/Qwen2.5-3B-Instruct
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<02:02,  3.52it/s]Loading weights:  15%|█▍        | 63/434 [00:00<00:01, 208.81it/s]Loading weights:  23%|██▎       | 100/434 [00:00<00:01, 200.53it/s]Loading weights:  30%|██▉       | 129/434 [00:00<00:01, 215.08it/s]Loading weights:  36%|███▌      | 157/434 [00:00<00:01, 190.16it/s]Loading weights:  41%|████▏     | 180/434 [00:00<00:01, 198.42it/s]Loading weights:  47%|████▋     | 203/434 [00:01<00:01, 200.85it/s]Loading weights:  52%|█████▏    | 226/434 [00:01<00:01, 164.28it/s]Loading weights:  56%|█████▋    | 245/434 [00:01<00:01, 168.90it/s]Loading weights:  62%|██████▏   | 267/434 [00:01<00:01, 148.95it/s]Loading weights:  67%|██████▋   | 291/434 [00:01<00:00, 165.52it/s]Loading weights:  73%|███████▎  | 315/434 [00:01<00:00, 151.04it/s]Loading weights:  76%|███████▋  | 332/434 [00:01<00:00, 154.29it/s]Loading weights:  81%|████████▏ | 353/434 [00:02<00:00, 167.45it/s]Loading weights:  85%|████████▌ | 371/434 [00:02<00:00, 167.73it/s]Loading weights:  90%|████████▉ | 389/434 [00:02<00:00, 168.34it/s]Loading weights:  95%|█████████▍| 412/434 [00:02<00:00, 148.83it/s]Loading weights: 100%|██████████| 434/434 [00:02<00:00, 168.19it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (273329 > 131072). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /root/autodl-tmp/hf_cache/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Fri Jul 17 12:48:42 2026).
+[load] 36L hd=128 nkv=2
+[layer-sensitivity] selected_layers=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+[calib] n_calib=2048 from wikitext2_train_calib_2k.txt (post_rope=False)
+  BlockGTQ: eff=3.00b/d, grps=7(low=0,high=7), dist={1: 3, 2: 35, 3: 8, 4: 7, 5: 3, 6: 4, 7: 4}
+  BlockGTQ: eff=3.00b/d, grps=8(low=0,high=8), dist={1: 9, 2: 28, 3: 10, 4: 5, 5: 2, 6: 5, 7: 3, 8: 2}
+  BlockGTQ: eff=3.00b/d, grps=6(low=0,high=6), dist={2: 33, 3: 13, 4: 7, 5: 8, 6: 2, 7: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 18, 3: 32, 4: 10, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 24, 3: 22, 4: 13, 5: 4, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 20, 3: 26, 4: 16, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 7, 3: 53, 4: 1, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 9, 3: 49, 4: 3, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 7, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 18, 3: 32, 4: 11, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 16, 3: 35, 4: 11, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 5, 2: 15, 3: 24, 4: 15, 5: 5}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 42, 4: 9, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 39, 4: 9, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 41, 4: 7, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 35, 4: 8, 5: 3, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 8, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 7, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 42, 4: 9, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 39, 4: 9, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 8, 3: 50, 4: 5, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 13, 3: 41, 4: 8, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 39, 4: 9, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 12, 3: 43, 4: 7, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 18, 3: 32, 4: 11, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 41, 4: 7, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 20, 3: 29, 4: 11, 5: 3, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 35, 4: 10, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 16, 3: 36, 4: 9, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 15, 3: 38, 4: 8, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 10, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 40, 4: 9, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 1, 2: 14, 3: 37, 4: 8, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 10, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=6(low=0,high=6), dist={2: 19, 3: 32, 4: 10, 5: 1, 6: 1, 7: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 41, 4: 7, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 10, 3: 46, 4: 6, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 1, 2: 21, 3: 22, 4: 17, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 19, 3: 31, 4: 11, 5: 1, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 33, 4: 14, 5: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 35, 4: 8, 5: 3, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 18, 3: 31, 4: 13, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 37, 4: 9, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 40, 4: 9, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 23, 3: 23, 4: 15, 5: 1, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 13, 3: 41, 4: 8, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 1, 2: 20, 3: 23, 4: 18, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 36, 4: 8, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 34, 4: 13, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 36, 4: 11, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 20, 3: 27, 4: 14, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=6(low=0,high=6), dist={1: 3, 2: 22, 3: 19, 4: 14, 5: 4, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 19, 3: 29, 4: 14, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 10, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 36, 4: 11, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 17, 3: 34, 4: 11, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 12, 3: 43, 4: 7, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 39, 4: 9, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 36, 4: 12, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 33, 4: 14, 5: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 2, 2: 17, 3: 25, 4: 19, 5: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 3, 2: 18, 3: 23, 4: 16, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 4, 2: 17, 3: 24, 4: 13, 5: 6}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 3, 2: 17, 3: 24, 4: 17, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 7, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 45, 4: 5, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 13, 3: 41, 4: 8, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 17, 3: 35, 4: 7, 5: 5}
+[calib] built all-layer Block-GTQ K and V quantizers (112.1s)
+[calib] built all-layer identity K/V quantizers
+[layer-sensitivity] eval_offset=8192 remaining_tokens=290886
+[layer-sensitivity] diagnostic_tokens=512 (logits metrics only)
+[layer-sensitivity] scoring FP16 baseline
+[layer-sensitivity] fp16_nll=1.770454 fp16_ppl=5.873519 tokens=8192
+[layer-sensitivity] layer=0 start
+[layer-sensitivity] layer=0 patch
+[layer-sensitivity] layer=0 unpatch
+[layer-sensitivity] layer=0 done nll=1.779672 delta_nll=+0.009218 rel_nll=+0.5207% ppl=5.927912 delta_ppl=+0.054393 rel_ppl=+0.9261% logits_mse=5.267478e-02 relative_logits_mse=4.736347e-03 logits_cos=0.997630
+[layer-sensitivity] layer=1 start
+[layer-sensitivity] layer=1 patch
+[layer-sensitivity] layer=1 unpatch
+[layer-sensitivity] layer=1 done nll=1.772516 delta_nll=+0.002062 rel_nll=+0.1165% ppl=5.885643 delta_ppl=+0.012124 rel_ppl=+0.2064% logits_mse=9.007840e-03 relative_logits_mse=8.099561e-04 logits_cos=0.999595
+[layer-sensitivity] layer=2 start
+[layer-sensitivity] layer=2 patch
+[layer-sensitivity] layer=2 unpatch
+[layer-sensitivity] layer=2 done nll=1.770978 delta_nll=+0.000524 rel_nll=+0.0296% ppl=5.876598 delta_ppl=+0.003079 rel_ppl=+0.0524% logits_mse=5.532050e-03 relative_logits_mse=4.974241e-04 logits_cos=0.999752
+[layer-sensitivity] layer=3 start
+[layer-sensitivity] layer=3 patch
+[layer-sensitivity] layer=3 unpatch
+[layer-sensitivity] layer=3 done nll=1.770906 delta_nll=+0.000452 rel_nll=+0.0256% ppl=5.876177 delta_ppl=+0.002658 rel_ppl=+0.0453% logits_mse=1.029135e-02 relative_logits_mse=9.253652e-04 logits_cos=0.999540
+[layer-sensitivity] layer=4 start
+[layer-sensitivity] layer=4 patch
+[layer-sensitivity] layer=4 unpatch
+[layer-sensitivity] layer=4 done nll=1.772187 delta_nll=+0.001733 rel_nll=+0.0979% ppl=5.883707 delta_ppl=+0.010188 rel_ppl=+0.1735% logits_mse=9.029097e-03 relative_logits_mse=8.118675e-04 logits_cos=0.999594
+[layer-sensitivity] layer=5 start
+[layer-sensitivity] layer=5 patch
+[layer-sensitivity] layer=5 unpatch
+[layer-sensitivity] layer=5 done nll=1.771834 delta_nll=+0.001380 rel_nll=+0.0779% ppl=5.881629 delta_ppl=+0.008110 rel_ppl=+0.1381% logits_mse=1.233774e-02 relative_logits_mse=1.109370e-03 logits_cos=0.999445
+[layer-sensitivity] layer=6 start
+[layer-sensitivity] layer=6 patch
+[layer-sensitivity] layer=6 unpatch
+[layer-sensitivity] layer=6 done nll=1.772388 delta_nll=+0.001934 rel_nll=+0.1092% ppl=5.884888 delta_ppl=+0.011369 rel_ppl=+0.1936% logits_mse=1.993090e-02 relative_logits_mse=1.792123e-03 logits_cos=0.999104
+[layer-sensitivity] layer=7 start
+[layer-sensitivity] layer=7 patch
+[layer-sensitivity] layer=7 unpatch
+[layer-sensitivity] layer=7 done nll=1.771955 delta_nll=+0.001501 rel_nll=+0.0848% ppl=5.882340 delta_ppl=+0.008821 rel_ppl=+0.1502% logits_mse=1.279547e-02 relative_logits_mse=1.150528e-03 logits_cos=0.999426
+[layer-sensitivity] layer=8 start
+[layer-sensitivity] layer=8 patch
+[layer-sensitivity] layer=8 unpatch
+[layer-sensitivity] layer=8 done nll=1.771791 delta_nll=+0.001337 rel_nll=+0.0755% ppl=5.881377 delta_ppl=+0.007858 rel_ppl=+0.1338% logits_mse=7.513579e-03 relative_logits_mse=6.755969e-04 logits_cos=0.999662
+[layer-sensitivity] layer=9 start
+[layer-sensitivity] layer=9 patch
+[layer-sensitivity] layer=9 unpatch
+[layer-sensitivity] layer=9 done nll=1.770129 delta_nll=-0.000325 rel_nll=-0.0184% ppl=5.871608 delta_ppl=-0.001911 rel_ppl=-0.0325% logits_mse=4.956852e-03 relative_logits_mse=4.457042e-04 logits_cos=0.999778
+[layer-sensitivity] layer=10 start
+[layer-sensitivity] layer=10 patch
+[layer-sensitivity] layer=10 unpatch
+[layer-sensitivity] layer=10 done nll=1.770166 delta_nll=-0.000288 rel_nll=-0.0163% ppl=5.871827 delta_ppl=-0.001692 rel_ppl=-0.0288% logits_mse=7.656231e-03 relative_logits_mse=6.884238e-04 logits_cos=0.999656
+[layer-sensitivity] layer=11 start
+[layer-sensitivity] layer=11 patch
+[layer-sensitivity] layer=11 unpatch
+[layer-sensitivity] layer=11 done nll=1.770529 delta_nll=+0.000075 rel_nll=+0.0042% ppl=5.873958 delta_ppl=+0.000439 rel_ppl=+0.0075% logits_mse=5.209138e-03 relative_logits_mse=4.683889e-04 logits_cos=0.999766
+[layer-sensitivity] layer=12 start
+[layer-sensitivity] layer=12 patch
+[layer-sensitivity] layer=12 unpatch
+[layer-sensitivity] layer=12 done nll=1.771453 delta_nll=+0.000999 rel_nll=+0.0564% ppl=5.879391 delta_ppl=+0.005872 rel_ppl=+0.1000% logits_mse=7.048243e-03 relative_logits_mse=6.337554e-04 logits_cos=0.999683
+[layer-sensitivity] layer=13 start
+[layer-sensitivity] layer=13 patch
+[layer-sensitivity] layer=13 unpatch
+[layer-sensitivity] layer=13 done nll=1.771006 delta_nll=+0.000552 rel_nll=+0.0312% ppl=5.876762 delta_ppl=+0.003243 rel_ppl=+0.0552% logits_mse=8.442960e-03 relative_logits_mse=7.591639e-04 logits_cos=0.999624
+[layer-sensitivity] layer=14 start
+[layer-sensitivity] layer=14 patch
+[layer-sensitivity] layer=14 unpatch
+[layer-sensitivity] layer=14 done nll=1.769773 delta_nll=-0.000681 rel_nll=-0.0385% ppl=5.869521 delta_ppl=-0.003998 rel_ppl=-0.0681% logits_mse=8.968746e-03 relative_logits_mse=8.064408e-04 logits_cos=0.999599
+[layer-sensitivity] layer=15 start
+[layer-sensitivity] layer=15 patch
+[layer-sensitivity] layer=15 unpatch
+[layer-sensitivity] layer=15 done nll=1.770313 delta_nll=-0.000141 rel_nll=-0.0080% ppl=5.872690 delta_ppl=-0.000828 rel_ppl=-0.0141% logits_mse=1.420215e-02 relative_logits_mse=1.277012e-03 logits_cos=0.999366
+[layer-sensitivity] layer=16 start
+[layer-sensitivity] layer=16 patch
+[layer-sensitivity] layer=16 unpatch
+[layer-sensitivity] layer=16 done nll=1.770718 delta_nll=+0.000264 rel_nll=+0.0149% ppl=5.875072 delta_ppl=+0.001553 rel_ppl=+0.0264% logits_mse=5.342108e-03 relative_logits_mse=4.803452e-04 logits_cos=0.999760
+[layer-sensitivity] layer=17 start
+[layer-sensitivity] layer=17 patch
+[layer-sensitivity] layer=17 unpatch
+[layer-sensitivity] layer=17 done nll=1.769992 delta_nll=-0.000462 rel_nll=-0.0261% ppl=5.870807 delta_ppl=-0.002712 rel_ppl=-0.0462% logits_mse=9.542493e-03 relative_logits_mse=8.580303e-04 logits_cos=0.999571
+[layer-sensitivity] layer=18 start
+[layer-sensitivity] layer=18 patch
+[layer-sensitivity] layer=18 unpatch
+[layer-sensitivity] layer=18 done nll=1.770851 delta_nll=+0.000398 rel_nll=+0.0225% ppl=5.875854 delta_ppl=+0.002335 rel_ppl=+0.0398% logits_mse=1.299639e-02 relative_logits_mse=1.168594e-03 logits_cos=0.999417
+[layer-sensitivity] layer=19 start
+[layer-sensitivity] layer=19 patch
+[layer-sensitivity] layer=19 unpatch
+[layer-sensitivity] layer=19 done nll=1.771558 delta_nll=+0.001104 rel_nll=+0.0624% ppl=5.880009 delta_ppl=+0.006491 rel_ppl=+0.1105% logits_mse=1.090278e-02 relative_logits_mse=9.803427e-04 logits_cos=0.999514
+[layer-sensitivity] layer=20 start
+[layer-sensitivity] layer=20 patch
+[layer-sensitivity] layer=20 unpatch
+[layer-sensitivity] layer=20 done nll=1.771681 delta_nll=+0.001228 rel_nll=+0.0693% ppl=5.880733 delta_ppl=+0.007214 rel_ppl=+0.1228% logits_mse=8.481599e-03 relative_logits_mse=7.626382e-04 logits_cos=0.999619
+[layer-sensitivity] layer=21 start
+[layer-sensitivity] layer=21 patch
+[layer-sensitivity] layer=21 unpatch
+[layer-sensitivity] layer=21 done nll=1.771820 delta_nll=+0.001366 rel_nll=+0.0771% ppl=5.881545 delta_ppl=+0.008026 rel_ppl=+0.1367% logits_mse=2.828032e-03 relative_logits_mse=2.542876e-04 logits_cos=0.999874
+[layer-sensitivity] layer=22 start
+[layer-sensitivity] layer=22 patch
+[layer-sensitivity] layer=22 unpatch
+[layer-sensitivity] layer=22 done nll=1.771795 delta_nll=+0.001341 rel_nll=+0.0758% ppl=5.881402 delta_ppl=+0.007883 rel_ppl=+0.1342% logits_mse=3.259893e-03 relative_logits_mse=2.931191e-04 logits_cos=0.999853
+[layer-sensitivity] layer=23 start
+[layer-sensitivity] layer=23 patch
+[layer-sensitivity] layer=23 unpatch
+[layer-sensitivity] layer=23 done nll=1.772538 delta_nll=+0.002084 rel_nll=+0.1177% ppl=5.885773 delta_ppl=+0.012254 rel_ppl=+0.2086% logits_mse=6.863450e-03 relative_logits_mse=6.171394e-04 logits_cos=0.999693
+[layer-sensitivity] layer=24 start
+[layer-sensitivity] layer=24 patch
+[layer-sensitivity] layer=24 unpatch
+[layer-sensitivity] layer=24 done nll=1.771882 delta_nll=+0.001428 rel_nll=+0.0807% ppl=5.881915 delta_ppl=+0.008396 rel_ppl=+0.1429% logits_mse=6.109088e-03 relative_logits_mse=5.493096e-04 logits_cos=0.999726
+[layer-sensitivity] layer=25 start
+[layer-sensitivity] layer=25 patch
+[layer-sensitivity] layer=25 unpatch
+[layer-sensitivity] layer=25 done nll=1.774457 delta_nll=+0.004003 rel_nll=+0.2261% ppl=5.897077 delta_ppl=+0.023558 rel_ppl=+0.4011% logits_mse=6.498544e-03 relative_logits_mse=5.843282e-04 logits_cos=0.999708
+[layer-sensitivity] layer=26 start
+[layer-sensitivity] layer=26 patch
+[layer-sensitivity] layer=26 unpatch
+[layer-sensitivity] layer=26 done nll=1.771991 delta_nll=+0.001537 rel_nll=+0.0868% ppl=5.882556 delta_ppl=+0.009037 rel_ppl=+0.1539% logits_mse=8.062335e-03 relative_logits_mse=7.249392e-04 logits_cos=0.999640
+[layer-sensitivity] layer=27 start
+[layer-sensitivity] layer=27 patch
+[layer-sensitivity] layer=27 unpatch
+[layer-sensitivity] layer=27 done nll=1.770811 delta_nll=+0.000357 rel_nll=+0.0202% ppl=5.875617 delta_ppl=+0.002098 rel_ppl=+0.0357% logits_mse=2.096429e-02 relative_logits_mse=1.885042e-03 logits_cos=0.999059
+[layer-sensitivity] layer=28 start
+[layer-sensitivity] layer=28 patch
+[layer-sensitivity] layer=28 unpatch
+[layer-sensitivity] layer=28 done nll=1.771150 delta_nll=+0.000696 rel_nll=+0.0393% ppl=5.877610 delta_ppl=+0.004091 rel_ppl=+0.0697% logits_mse=7.547836e-03 relative_logits_mse=6.786772e-04 logits_cos=0.999661
+[layer-sensitivity] layer=29 start
+[layer-sensitivity] layer=29 patch
+[layer-sensitivity] layer=29 unpatch
+[layer-sensitivity] layer=29 done nll=1.770777 delta_nll=+0.000323 rel_nll=+0.0182% ppl=5.875416 delta_ppl=+0.001897 rel_ppl=+0.0323% logits_mse=7.616975e-03 relative_logits_mse=6.848939e-04 logits_cos=0.999658
+[layer-sensitivity] layer=30 start
+[layer-sensitivity] layer=30 patch
+[layer-sensitivity] layer=30 unpatch
+[layer-sensitivity] layer=30 done nll=1.772072 delta_nll=+0.001618 rel_nll=+0.0914% ppl=5.883030 delta_ppl=+0.009511 rel_ppl=+0.1619% logits_mse=4.729216e-03 relative_logits_mse=4.252359e-04 logits_cos=0.999787
+[layer-sensitivity] layer=31 start
+[layer-sensitivity] layer=31 patch
+[layer-sensitivity] layer=31 unpatch
+[layer-sensitivity] layer=31 done nll=1.771078 delta_nll=+0.000624 rel_nll=+0.0352% ppl=5.877185 delta_ppl=+0.003667 rel_ppl=+0.0624% logits_mse=1.124531e-02 relative_logits_mse=1.011142e-03 logits_cos=0.999495
+[layer-sensitivity] layer=32 start
+[layer-sensitivity] layer=32 patch
+[layer-sensitivity] layer=32 unpatch
+[layer-sensitivity] layer=32 done nll=1.772001 delta_nll=+0.001547 rel_nll=+0.0874% ppl=5.882611 delta_ppl=+0.009092 rel_ppl=+0.1548% logits_mse=1.002877e-02 relative_logits_mse=9.017551e-04 logits_cos=0.999550
+[layer-sensitivity] layer=33 start
+[layer-sensitivity] layer=33 patch
+[layer-sensitivity] layer=33 unpatch
+[layer-sensitivity] layer=33 done nll=1.771719 delta_nll=+0.001265 rel_nll=+0.0715% ppl=5.880954 delta_ppl=+0.007436 rel_ppl=+0.1266% logits_mse=5.139820e-03 relative_logits_mse=4.621561e-04 logits_cos=0.999769
+[layer-sensitivity] layer=34 start
+[layer-sensitivity] layer=34 patch
+[layer-sensitivity] layer=34 unpatch
+[layer-sensitivity] layer=34 done nll=1.770543 delta_nll=+0.000089 rel_nll=+0.0050% ppl=5.874043 delta_ppl=+0.000524 rel_ppl=+0.0089% logits_mse=1.020843e-02 relative_logits_mse=9.179096e-04 logits_cos=0.999541
+[layer-sensitivity] layer=35 start
+[layer-sensitivity] layer=35 patch
+[layer-sensitivity] layer=35 unpatch
+[layer-sensitivity] layer=35 done nll=1.770975 delta_nll=+0.000521 rel_nll=+0.0294% ppl=5.876581 delta_ppl=+0.003062 rel_ppl=+0.0521% logits_mse=6.059596e-03 relative_logits_mse=5.448594e-04 logits_cos=0.999728
+[layer-sensitivity] wrote 36 rows to /root/autodl-tmp/hierarchical-gtq/results/raw/layer_sensitivity_offset8192.csv

@@ -1,0 +1,11 @@
+Model: Qwen/Qwen2.5-3B-Instruct
+Experiment: Block-GTQ smoke test
+Calibration tokens: 512
+Evaluation: 1 x 512 tokens
+K bit: 3
+V bit: 3
+FP16 PPL: 8.795
+Block-GTQ K3V3 PPL: 9.036
+Relative degradation: 2.74%
+Quantizer calibration time: 107.0 seconds
+Status: PASS

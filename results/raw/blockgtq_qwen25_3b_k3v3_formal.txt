@@ -1,0 +1,10 @@
+Model: Qwen/Qwen2.5-3B-Instruct
+Method: Block-GTQ K3V3
+Calibration tokens: 2048
+Evaluation tokens: 8192
+Evaluation chunks: 4 x 2048
+FP16 PPL: 9.520
+Block-GTQ K3V3 PPL: 9.902
+Relative degradation: 4.01%
+Quantizer calibration time: 115.7 seconds
+Status: PASS

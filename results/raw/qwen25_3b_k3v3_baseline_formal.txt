@@ -1,0 +1,43 @@
+Experiment ID: baseline_qwen25_3b_k3v3_001
+Status: PASS
+
+Model: Qwen/Qwen2.5-3B-Instruct
+GPU: NVIDIA GeForce RTX 4090 D
+PyTorch: 2.5.1+cu121
+CUDA Runtime: 12.1
+
+Dataset: Salesforce/wikitext
+Dataset Config: wikitext-2-raw-v1
+Calibration Data: wikitext2_train_calib_2k.txt
+Calibration Tokens: 2048
+Evaluation Tokens: 8192
+Evaluation Layout: 4 x 2048
+K Bit: 3
+V Bit: 3
+Execution Path: Pure PyTorch quantize-dequantize
+Packed KV Cache: No
+Hopper Kernel: No
+
+Results:
+FP16 PPL: 9.520
+V-only TQ-MSE V3 PPL: 9.614
+K-only TQ-MSE K3 PPL: 747.863
+Full Uniform TQ-MSE K3V3 PPL: 800.574
+Block-GTQ K3V3 PPL: 9.902
+
+Relative Degradation:
+V-only TQ-MSE V3 vs FP16: approximately +0.99%
+Full TQ-MSE K3V3 vs FP16: +8309.66%
+Block-GTQ K3V3 vs FP16: +4.01%
+
+Main Observation:
+Uniform TurboQuantMSE K3 causes catastrophic perplexity degradation
+under the all-token, no-FP16-buffer evaluation setting.
+V-only TQ-MSE V3 remains close to FP16.
+Block-GTQ K3V3 remains close to FP16 and substantially reduces
+K reconstruction error compared with uniform full-head TQ-MSE.
+
+Important Note:
+The TQ-MSE baseline here is blockgtq.tq.TurboQuantMSE from the
+Block-GTQ repository. It is not equivalent to the complete TurboQuant
+method with all residual or inner-product correction components.

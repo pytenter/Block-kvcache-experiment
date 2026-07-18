@@ -1,0 +1,6 @@
+method,k_cache,v_cache,k_bit,v_bit,ppl,relative_vs_fp16_percent,notes
+FP16,FP16,FP16,16,16,9.520,0.00,Unquantized baseline
+V-only TQ-MSE,FP16,TQ-MSE,16,3,9.614,0.99,Only V cache quantized
+K-only TQ-MSE,TQ-MSE,FP16,3,16,747.863,7755.70,Only K cache quantized
+Uniform TQ-MSE K3V3,TQ-MSE,TQ-MSE,3,3,800.574,8309.66,Uniform full-head baseline
+Block-GTQ K3V3,Block-GTQ,TQ-MSE,3,3,9.902,4.01,RoPE-aware non-uniform K allocation

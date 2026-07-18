@@ -1,0 +1,112 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[load] Qwen/Qwen2.5-3B-Instruct
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<01:58,  3.64it/s]Loading weights:  12%|█▏        | 51/434 [00:00<00:02, 170.11it/s]Loading weights:  18%|█▊        | 79/434 [00:00<00:02, 127.71it/s]Loading weights:  23%|██▎       | 99/434 [00:00<00:02, 118.29it/s]Loading weights:  28%|██▊       | 123/434 [00:00<00:02, 139.31it/s]Loading weights:  34%|███▍      | 147/434 [00:01<00:02, 137.01it/s]Loading weights:  38%|███▊      | 164/434 [00:01<00:01, 142.92it/s]Loading weights:  42%|████▏     | 184/434 [00:01<00:01, 153.32it/s]Loading weights:  48%|████▊     | 207/434 [00:01<00:01, 142.10it/s]Loading weights:  51%|█████▏    | 223/434 [00:01<00:01, 144.80it/s]Loading weights:  56%|█████▌    | 244/434 [00:01<00:01, 159.58it/s]Loading weights:  60%|██████    | 262/434 [00:01<00:01, 162.02it/s]Loading weights:  64%|██████▍   | 279/434 [00:01<00:01, 153.66it/s]Loading weights:  70%|██████▉   | 303/434 [00:02<00:00, 149.77it/s]Loading weights:  74%|███████▎  | 319/434 [00:02<00:00, 149.11it/s]Loading weights:  77%|███████▋  | 335/434 [00:02<00:00, 151.26it/s]Loading weights:  81%|████████  | 351/434 [00:02<00:00, 124.30it/s]Loading weights:  86%|████████▋ | 375/434 [00:02<00:00, 148.75it/s]Loading weights:  90%|█████████ | 392/434 [00:02<00:00, 124.59it/s]Loading weights:  95%|█████████▍| 411/434 [00:02<00:00, 137.22it/s]Loading weights: 100%|██████████| 434/434 [00:03<00:00, 141.69it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (273329 > 131072). Running this sequence through the model will result in indexing errors
+[load] 36L hd=128 nkv=2
+[calib] n_calib=2048 from wikitext2_train_calib_2k.txt (post_rope=False)
+  BlockGTQ: eff=3.00b/d, grps=7(low=0,high=7), dist={1: 3, 2: 35, 3: 8, 4: 7, 5: 3, 6: 4, 7: 4}
+  BlockGTQ: eff=3.00b/d, grps=8(low=0,high=8), dist={1: 9, 2: 28, 3: 10, 4: 5, 5: 2, 6: 5, 7: 3, 8: 2}
+  BlockGTQ: eff=3.00b/d, grps=6(low=0,high=6), dist={2: 33, 3: 13, 4: 7, 5: 8, 6: 2, 7: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 18, 3: 32, 4: 10, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 24, 3: 22, 4: 13, 5: 4, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 20, 3: 26, 4: 16, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 7, 3: 53, 4: 1, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 9, 3: 49, 4: 3, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 7, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 18, 3: 32, 4: 11, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 16, 3: 35, 4: 11, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 5, 2: 15, 3: 24, 4: 15, 5: 5}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 42, 4: 9, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 39, 4: 9, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 41, 4: 7, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 35, 4: 8, 5: 3, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 8, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 7, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 12, 3: 42, 4: 9, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 39, 4: 9, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 8, 3: 50, 4: 5, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 13, 3: 41, 4: 8, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 39, 4: 9, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 12, 3: 43, 4: 7, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 18, 3: 32, 4: 11, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 41, 4: 7, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 20, 3: 29, 4: 11, 5: 3, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 35, 4: 10, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 16, 3: 36, 4: 9, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 15, 3: 38, 4: 8, 5: 2, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 10, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 40, 4: 9, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 1, 2: 14, 3: 37, 4: 8, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 10, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=6(low=0,high=6), dist={2: 19, 3: 32, 4: 10, 5: 1, 6: 1, 7: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 41, 4: 7, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 10, 3: 46, 4: 6, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 1, 2: 21, 3: 22, 4: 17, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 19, 3: 31, 4: 11, 5: 1, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 33, 4: 14, 5: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 35, 4: 8, 5: 3, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 18, 3: 31, 4: 13, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 37, 4: 9, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 13, 3: 40, 4: 9, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 23, 3: 23, 4: 15, 5: 1, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 13, 3: 41, 4: 8, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 17, 3: 33, 4: 12, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 1, 2: 20, 3: 23, 4: 18, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 36, 4: 8, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 34, 4: 13, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 36, 4: 11, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 20, 3: 27, 4: 14, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=6(low=0,high=6), dist={1: 3, 2: 22, 3: 19, 4: 14, 5: 4, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 19, 3: 29, 4: 14, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 14, 3: 38, 4: 10, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 36, 4: 11, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 17, 3: 34, 4: 11, 6: 2}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 12, 3: 43, 4: 7, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 14, 3: 39, 4: 9, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 15, 3: 36, 4: 12, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 16, 3: 33, 4: 14, 5: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 2, 2: 17, 3: 25, 4: 19, 5: 1}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 3, 2: 18, 3: 23, 4: 16, 5: 4}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 4, 2: 17, 3: 24, 4: 13, 5: 6}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={1: 3, 2: 17, 3: 24, 4: 17, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 44, 4: 7, 5: 2}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 11, 3: 45, 4: 5, 5: 3}
+  BlockGTQ: eff=3.00b/d, grps=5(low=0,high=5), dist={2: 13, 3: 41, 4: 8, 5: 1, 6: 1}
+  BlockGTQ: eff=3.00b/d, grps=4(low=0,high=4), dist={2: 17, 3: 35, 4: 7, 5: 5}
+[calib] built Block-GTQ K quantizers and V quantizers (114.7s)
+<class 'blockgtq.tq.TurboQuantMSE'>
+<class 'blockgtq.tq.TurboQuantMSE'>
+[calib] built identity quantizers
+
+[diag] K reconstruction on calibration activations
+[diag] layers: [0, 18, 35]
+[diag] L00 H00 TQ-MSE  rel_mse=3.502863e-02 cos=0.982486 norm_ratio=1.000000 finite=True max_abs=8.881250e+01->8.842905e+01
+[diag] L00 H00 BlockGTQ rel_mse=1.071071e-03 cos=0.999464 norm_ratio=1.000000 finite=True max_abs=8.881250e+01->8.908132e+01
+[diag] L00 H01 TQ-MSE  rel_mse=3.897937e-02 cos=0.980510 norm_ratio=1.000000 finite=True max_abs=9.650000e+01->9.658691e+01
+[diag] L00 H01 BlockGTQ rel_mse=4.139359e-04 cos=0.999793 norm_ratio=1.000000 finite=True max_abs=9.650000e+01->9.651599e+01
+[diag] L18 H00 TQ-MSE  rel_mse=3.603725e-02 cos=0.982042 norm_ratio=1.000000 finite=True max_abs=1.826562e+01->1.806895e+01
+[diag] L18 H00 BlockGTQ rel_mse=1.756978e-02 cos=0.991183 norm_ratio=1.000000 finite=True max_abs=1.826562e+01->1.832467e+01
+[diag] L18 H01 TQ-MSE  rel_mse=3.879695e-02 cos=0.980547 norm_ratio=1.000000 finite=True max_abs=3.409375e+01->3.344201e+01
+[diag] L18 H01 BlockGTQ rel_mse=5.467241e-03 cos=0.997254 norm_ratio=1.000000 finite=True max_abs=3.409375e+01->3.416111e+01
+[diag] L35 H00 TQ-MSE  rel_mse=4.871162e-02 cos=0.975903 norm_ratio=1.000000 finite=True max_abs=1.348438e+01->1.301029e+01
+[diag] L35 H00 BlockGTQ rel_mse=1.996222e-02 cos=0.990055 norm_ratio=1.000000 finite=True max_abs=1.348438e+01->1.350319e+01
+[diag] L35 H01 TQ-MSE  rel_mse=3.215796e-02 cos=0.983879 norm_ratio=1.000000 finite=True max_abs=1.545312e+01->1.543335e+01
+[diag] L35 H01 BlockGTQ rel_mse=1.324499e-02 cos=0.993342 norm_ratio=1.000000 finite=True max_abs=1.545312e+01->1.542205e+01
+
+[ppl] scoring FP16 baseline ...
+[ppl] scoring V-only TQ-MSE V3 ...
+[ppl] scoring K-only TQ-MSE K3 ...
+[ppl] scoring Full TQ-MSE K3V3 ...
+[ppl] scoring Block-GTQ K3V3 ...
+
+[result] WikiText-2 PPL over 8192 tokens (4 x 2048):
+  FP16                         : 9.520
+  V-only TQ-MSE V3          : 9.614
+  K-only TQ-MSE K3          : 747.863
+  Full TQ-MSE K3V3 uniform : 800.574  (+8309.66% vs FP16)
+  Block-GTQ K3V3          : 9.902  (+4.01% vs FP16)
+  Block-GTQ improvement vs TQ-MSE: +98.76%

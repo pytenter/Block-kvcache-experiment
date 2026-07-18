@@ -1,0 +1,21 @@
+[diag] K reconstruction on calibration activations
+[diag] layers: [0, 18, 35]
+[diag] L00 H00 TQ-MSE  rel_mse=3.502863e-02 cos=0.982486 norm_ratio=1.000000 finite=True max_abs=8.881250e+01->8.842905e+01
+[diag] L00 H00 BlockGTQ rel_mse=1.071071e-03 cos=0.999464 norm_ratio=1.000000 finite=True max_abs=8.881250e+01->8.908132e+01
+[diag] L00 H01 TQ-MSE  rel_mse=3.897937e-02 cos=0.980510 norm_ratio=1.000000 finite=True max_abs=9.650000e+01->9.658691e+01
+[diag] L00 H01 BlockGTQ rel_mse=4.139359e-04 cos=0.999793 norm_ratio=1.000000 finite=True max_abs=9.650000e+01->9.651599e+01
+[diag] L18 H00 TQ-MSE  rel_mse=3.603725e-02 cos=0.982042 norm_ratio=1.000000 finite=True max_abs=1.826562e+01->1.806895e+01
+[diag] L18 H00 BlockGTQ rel_mse=1.756978e-02 cos=0.991183 norm_ratio=1.000000 finite=True max_abs=1.826562e+01->1.832467e+01
+[diag] L18 H01 TQ-MSE  rel_mse=3.879695e-02 cos=0.980547 norm_ratio=1.000000 finite=True max_abs=3.409375e+01->3.344201e+01
+[diag] L18 H01 BlockGTQ rel_mse=5.467241e-03 cos=0.997254 norm_ratio=1.000000 finite=True max_abs=3.409375e+01->3.416111e+01
+[diag] L35 H00 TQ-MSE  rel_mse=4.871162e-02 cos=0.975903 norm_ratio=1.000000 finite=True max_abs=1.348438e+01->1.301029e+01
+[diag] L35 H00 BlockGTQ rel_mse=1.996222e-02 cos=0.990055 norm_ratio=1.000000 finite=True max_abs=1.348438e+01->1.350319e+01
+[diag] L35 H01 TQ-MSE  rel_mse=3.215796e-02 cos=0.983879 norm_ratio=1.000000 finite=True max_abs=1.545312e+01->1.543335e+01
+[diag] L35 H01 BlockGTQ rel_mse=1.324499e-02 cos=0.993342 norm_ratio=1.000000 finite=True max_abs=1.545312e+01->1.542205e+01
+[result] WikiText-2 PPL over 8192 tokens (4 x 2048):
+  FP16                         : 9.520
+  V-only TQ-MSE V3          : 9.614
+  K-only TQ-MSE K3          : 747.863
+  Full TQ-MSE K3V3 uniform : 800.574  (+8309.66% vs FP16)
+  Block-GTQ K3V3          : 9.902  (+4.01% vs FP16)
+  Block-GTQ improvement vs TQ-MSE: +98.76%
