@@ -163,7 +163,7 @@ def main():
 
     model = AutoModelForCausalLM.from_pretrained(
         args.model, torch_dtype=torch.float16, trust_remote_code=True,
-        attn_implementation="flash_attention_2",
+        attn_implementation="sdpa",
     ).to(args.device).eval()
 
     config = model.config

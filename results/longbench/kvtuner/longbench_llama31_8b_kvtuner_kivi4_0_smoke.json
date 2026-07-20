@@ -1,0 +1,32 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "kvtuner",
+  "max_input": 8192,
+  "max_samples": 1,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "transformers_version": "4.47.1",
+  "kvtuner_commit": "96dd05eb2fe350c72c1a3dfdca04e878506f7c17",
+  "kvtuner_config_path": "/root/autodl-tmp/hierarchical-gtq/third_party/kvtuner/calibration_presets/Meta-Llama-3.1-8B-Instruct_kivi_KVTuner4_0.yaml",
+  "average_k_bits": 3.5625,
+  "average_v_bits": 2.5625,
+  "average_kv_bits": 3.0625,
+  "quantization_distribution": {
+    "K2_V2": 9,
+    "K4_V2": 16,
+    "K4_V4": 6,
+    "K8_V8": 1
+  },
+  "residual_length": 128,
+  "q_group_size": 64,
+  "axis_key": 0,
+  "axis_value": 1,
+  "subtasks": {
+    "qasper": {
+      "score": 27.03,
+      "metric": "qa_f1",
+      "n": 1,
+      "wall_time_s": 1.8
+    }
+  },
+  "avg_normalized": 27.03
+}

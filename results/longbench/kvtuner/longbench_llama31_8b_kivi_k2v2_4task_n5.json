@@ -1,0 +1,47 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "kivi",
+  "max_input": 8192,
+  "max_samples": 5,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "transformers_version": "4.47.1",
+  "kvtuner_commit": "96dd05eb2fe350c72c1a3dfdca04e878506f7c17",
+  "kvtuner_config_path": null,
+  "k_bits": 2,
+  "v_bits": 2,
+  "average_k_bits": null,
+  "average_v_bits": null,
+  "average_kv_bits": 2.0,
+  "quantization_distribution": null,
+  "residual_length": 128,
+  "q_group_size": 64,
+  "axis_key": 0,
+  "axis_value": 1,
+  "subtasks": {
+    "qasper": {
+      "score": 26.65,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 8.5
+    },
+    "multifieldqa_en": {
+      "score": 38.24,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 8.8
+    },
+    "hotpotqa": {
+      "score": 25.67,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 8.5
+    },
+    "passage_retrieval_en": {
+      "score": 20.0,
+      "metric": "retrieval",
+      "n": 5,
+      "wall_time_s": 6.6
+    }
+  },
+  "avg_normalized": 27.64
+}

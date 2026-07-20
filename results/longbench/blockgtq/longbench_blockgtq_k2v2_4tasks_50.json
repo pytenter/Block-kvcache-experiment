@@ -1,0 +1,2779 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "block_gtq",
+  "method_label": "Block-GTQ-K2V2",
+  "runner_sha256": "6d668c6c92cefe4440abfcf4657ca4bb0efbca4f98124e962062cf6122141ef8",
+  "max_input": 8192,
+  "max_samples": 50,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "generation_params": {
+    "do_sample": false,
+    "use_cache": true,
+    "pad_token_id": 128009,
+    "eos_token_id": 128009,
+    "max_new_tokens_by_subtask": {
+      "qasper": 128,
+      "hotpotqa": 32,
+      "multifieldqa_en": 64,
+      "passage_retrieval_en": 32
+    }
+  },
+  "tokenizer": {
+    "tokenizer_class": "PreTrainedTokenizerFast",
+    "tokenizer_name_or_path": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+    "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+    "uses_chat_template": true,
+    "skip_chat_subtasks": [
+      "lcc",
+      "lsht",
+      "repobench-p",
+      "samsum",
+      "trec",
+      "triviaqa"
+    ],
+    "pad_token": "<|eot_id|>",
+    "eos_token": "<|eot_id|>"
+  },
+  "total_wall_time_s": 1375.7,
+  "cuda_peak_memory_allocated_bytes": 18203653632,
+  "cuda_peak_memory_reserved_bytes": 18406703104,
+  "blockgtq_commit": "3fe14e7d4b8a6c85402818f7e22052527ed42e93",
+  "blockgtq_local_changes": [
+    " M bench/bench_decode_e2e.py",
+    "M  bench/bench_longbench.py",
+    " M examples/build_calib_cache.py",
+    " M examples/quickstart_basic.py",
+    " M examples/wikitext_ppl.py",
+    "?? bench/bench_longbench.py.bak",
+    "?? examples/build_calib_cache.py.bak",
+    "?? examples/quickstart_compare.py",
+    "?? examples/quickstart_compare_official.py",
+    "?? examples/quickstart_layer_sensitivity.py"
+  ],
+  "model_weights_modified": false,
+  "projection_modules_wrapped": false,
+  "calib_cache_path": "/root/autodl-tmp/hierarchical-gtq/calib_caches/llama31_8b_instruct_wt2_test_2k.pt",
+  "calib_cache_size_bytes": 1342179368,
+  "calib_cache_sha256": "8c05063789a5854c2150279a2e57a1f7cf0a3f28ec5f1d1ccaa92d002cb8d4ed",
+  "key_bits_requested": 2.0,
+  "value_bits": 2,
+  "value_quantizer": "TurboQuantMSE",
+  "key_quantizer": "BlockGTQPipeline",
+  "key_rope_block_dim": 2,
+  "key_min_bits": 1,
+  "key_max_bits": 8,
+  "key_rotation_threshold": 1,
+  "calibration_post_rope": false,
+  "cache_quantization_post_rope": true,
+  "cache_patch": "patch_model_kv_buffered",
+  "cache_creation": "model.generate creates a fresh DynamicCache per sample; the Block-GTQ buffered hook is reset before every sample",
+  "cache_rebuilt_per_sample": true,
+  "past_key_values_reused_across_samples": false,
+  "cache_block_size": 128,
+  "recent_window": 128,
+  "n_sink_token": 4,
+  "num_hidden_layers": 32,
+  "num_attention_heads": 32,
+  "num_key_value_heads": 8,
+  "head_dim": 128,
+  "gqa_groups": 4,
+  "torch_dtype": "torch.float16",
+  "transformers_version": "4.46.3",
+  "key_effective_bits_min": 2.0,
+  "key_effective_bits_max": 2.0,
+  "key_effective_bits_avg": 2.0,
+  "key_bit_allocation_histogram": {
+    "1": 3431,
+    "2": 10187,
+    "3": 2171,
+    "4": 525,
+    "5": 70
+  },
+  "key_first_layer_head0_histogram": {
+    "1": 8,
+    "2": 48,
+    "3": 8
+  },
+  "calib_k_shape": [
+    32,
+    8,
+    2048,
+    128
+  ],
+  "calib_q_shape": [
+    32,
+    8,
+    8192,
+    128
+  ],
+  "subtasks": {
+    "qasper": {
+      "score": 42.81,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 244.7,
+      "samples": [
+        {
+          "sample_index": 0,
+          "sample_id": "3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12",
+          "dataset": "qasper",
+          "input": "How is the ground truth for fake news established?",
+          "answers": [
+            "Ground truth is not established in the paper"
+          ],
+          "prompt_tokens": 4034,
+          "generated_tokens": 34,
+          "prediction": "The ground truth for fake news is established by a single person manually annotating the tweets as containing fake news or not, based on categories described by Rubin et al.",
+          "score": 29.411765
+        },
+        {
+          "sample_index": 1,
+          "sample_id": "db6c4d611b78c840972b57ee0b245003566b982feaff1084",
+          "dataset": "qasper",
+          "input": "What is the GhostVLAD approach?",
+          "answers": [
+            "extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters",
+            "An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content."
+          ],
+          "prompt_tokens": 3365,
+          "generated_tokens": 29,
+          "prediction": "An extension of the NetVLAD approach that adds ghost clusters to map noisy or irrelevant content into ghost clusters, not included during feature aggregation.",
+          "score": 43.75
+        },
+        {
+          "sample_index": 2,
+          "sample_id": "e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818",
+          "dataset": "qasper",
+          "input": "By how much does their model outperform the state of the art results?",
+          "answers": [
+            "the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)"
+          ],
+          "prompt_tokens": 4395,
+          "generated_tokens": 11,
+          "prediction": "68.8% to 71.8%",
+          "score": 12.5
+        },
+        {
+          "sample_index": 3,
+          "sample_id": "9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9",
+          "dataset": "qasper",
+          "input": "What additional features and context are proposed?",
+          "answers": [
+            "using tweets that one has replied or quoted to as contextual information",
+            "text sequences of context tweets"
+          ],
+          "prompt_tokens": 3011,
+          "generated_tokens": 15,
+          "prediction": "Context tweets and their text sequences are proposed as additional features and context.",
+          "score": 44.444444
+        },
+        {
+          "sample_index": 4,
+          "sample_id": "14e88916523197e066dbb743339685621db47c4beb503abb",
+          "dataset": "qasper",
+          "input": "Which Facebook pages did they look at?",
+          "answers": [
+            "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney",
+            "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney."
+          ],
+          "prompt_tokens": 4473,
+          "generated_tokens": 45,
+          "prediction": "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 5,
+          "sample_id": "c109a25d23a8c5c95af8697ef1ac51cd3bee93c67521af6d",
+          "dataset": "qasper",
+          "input": "Do the hashtag and SemEval datasets contain only English data?",
+          "answers": [
+            "Yes",
+            "Yes"
+          ],
+          "prompt_tokens": 5407,
+          "generated_tokens": 2,
+          "prediction": "yes",
+          "score": 100.0
+        },
+        {
+          "sample_index": 6,
+          "sample_id": "072d3de1a7122730a13a31db3eede4113af2d920814f0aaa",
+          "dataset": "qasper",
+          "input": "What type of evaluation is proposed for this task?",
+          "answers": [
+            "Answer with content missing: (Evaluation Metrics section) Precision, Recall, F1-scores, Strict match, METEOR, ROUGE-2"
+          ],
+          "prompt_tokens": 5669,
+          "generated_tokens": 16,
+          "prediction": "Extrinsic evaluation, specifically using summary evaluation, is proposed for this task.",
+          "score": 8.0
+        },
+        {
+          "sample_index": 7,
+          "sample_id": "8fa5af6a36dd0b6b73900b2ec6f6e43a652a3e7d2b827a58",
+          "dataset": "qasper",
+          "input": "What are the datasets used for evaluation?",
+          "answers": [
+            "CNN/DailyMail news highlights, New York Times Annotated Corpus, XSum",
+            "the CNN/DailyMail news highlights dataset BIBREF24, the New York Times Annotated Corpus (NYT; BIBREF25), XSum BIBREF22"
+          ],
+          "prompt_tokens": 6532,
+          "generated_tokens": 26,
+          "prediction": "The CNN/DailyMail, New York Times Annotated Corpus (NYT), and XSum datasets are used for evaluation.",
+          "score": 60.869565
+        },
+        {
+          "sample_index": 8,
+          "sample_id": "5f00d4f6e62f4b99484eb78491f803f8143cc1b13ad33816",
+          "dataset": "qasper",
+          "input": "How does this approach compare to other WSD approaches employing word embeddings?",
+          "answers": [
+            "GM$\\_$KL achieves better correlation than existing approaches for various metrics on SCWS dataset."
+          ],
+          "prompt_tokens": 3524,
+          "generated_tokens": 34,
+          "prediction": "The proposed approach, GM_KL, achieves better performance than existing approaches, w2g and w2gm, on various benchmark word similarity and entailment datasets.",
+          "score": 48.484848
+        },
+        {
+          "sample_index": 9,
+          "sample_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+          "dataset": "qasper",
+          "input": "How does their ensemble method work?",
+          "answers": [
+            "simply averaging the predictions from the constituent single models"
+          ],
+          "prompt_tokens": 5356,
+          "generated_tokens": 32,
+          "prediction": "Their ensemble method works by selecting the best performing models according to validation performance and gradually adding them to the ensemble, discarding any that do not improve performance.",
+          "score": 6.060606
+        },
+        {
+          "sample_index": 10,
+          "sample_id": "fe6e5087f91071369646d9d868d784a290d0d13013292b61",
+          "dataset": "qasper",
+          "input": "What are the sources of the datasets?",
+          "answers": [
+            "Friends TV sitcom, Facebook messenger chats"
+          ],
+          "prompt_tokens": 4627,
+          "generated_tokens": 19,
+          "prediction": "The sources of the datasets are the scripts of the Friends TV sitcom and Facebook messenger chats.",
+          "score": 63.157895
+        },
+        {
+          "sample_index": 11,
+          "sample_id": "51b9066a5f2845e2fdf0d1dcde6833f70ae49ed01aa306db",
+          "dataset": "qasper",
+          "input": "what language does this paper focus on?",
+          "answers": [
+            "English",
+            "Simple English"
+          ],
+          "prompt_tokens": 3288,
+          "generated_tokens": 3,
+          "prediction": "English.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 12,
+          "sample_id": "bae15e10e0f414a92fb0e943871ed25c3fc16183a3028012",
+          "dataset": "qasper",
+          "input": "What sentiment analysis dataset is used?",
+          "answers": [
+            "IMDb dataset of movie reviews",
+            "IMDb"
+          ],
+          "prompt_tokens": 3403,
+          "generated_tokens": 8,
+          "prediction": "The IMDb dataset of movie reviews.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 13,
+          "sample_id": "d022dfe02fb2a55b4baa40fe436f616aecd3f3ced1a58d7c",
+          "dataset": "qasper",
+          "input": "What accuracy does the proposed system achieve?",
+          "answers": [
+            "F1 scores of 85.99 on the DL-PS data,  75.15 on the EC-MT data and 71.53 on the EC-UQ data ",
+            "F1 of 85.99 on the DL-PS dataset (dialog domain); 75.15 on EC-MT and 71.53 on EC-UQ (e-commerce domain)"
+          ],
+          "prompt_tokens": 8214,
+          "generated_tokens": 58,
+          "prediction": "The proposed system (ALCrowd) achieves the best performance among all the systems, with +1.08 F1 improvements on DL-PS, +1.24 on EC-MT, and +2.38 on EC-UQ compared to the baseline system LSTM-CRF.",
+          "score": 37.209302
+        },
+        {
+          "sample_index": 14,
+          "sample_id": "43279ddf85ada1b163aa1b316a4df1418957058206501c26",
+          "dataset": "qasper",
+          "input": "Did they experiment with this new dataset?",
+          "answers": [
+            "No"
+          ],
+          "prompt_tokens": 4760,
+          "generated_tokens": 3,
+          "prediction": "Yes.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 15,
+          "sample_id": "f27a64d129091a6c8973c001ff789b8f68955b8ff0ae70af",
+          "dataset": "qasper",
+          "input": "What datasets are used?",
+          "answers": [
+            "Custom dataset with user questions; set of documents, twitter posts and news articles, all related to finance.",
+            "a self-collected financial intents dataset in Portuguese"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 34,
+          "prediction": "A set of 246,945 documents, including 184,001 Twitter posts and 62,949 news articles, are used to create domain-specific word vectors.",
+          "score": 50.0
+        },
+        {
+          "sample_index": 16,
+          "sample_id": "c47ca982b6c4681c4741d4708801fa79a3e1cab17d0a2c4a",
+          "dataset": "qasper",
+          "input": "Which stock market sector achieved the best performance?",
+          "answers": [
+            "Energy with accuracy of 0.538",
+            "Energy"
+          ],
+          "prompt_tokens": 8224,
+          "generated_tokens": 4,
+          "prediction": "unanswerable",
+          "score": 0.0
+        },
+        {
+          "sample_index": 17,
+          "sample_id": "1614ea21f8d039debfc655015f8133d0ef220837804ddf62",
+          "dataset": "qasper",
+          "input": "what NMT models did they compare with?",
+          "answers": [
+            "RNN-based NMT model, Transformer-NMT"
+          ],
+          "prompt_tokens": 5175,
+          "generated_tokens": 11,
+          "prediction": "RNN-based NMT and Transformer-NMT.",
+          "score": 75.0
+        },
+        {
+          "sample_index": 18,
+          "sample_id": "159a474e0a7155a2d0b984cbb5215cdc853d721605b90154",
+          "dataset": "qasper",
+          "input": "What are the three regularization terms?",
+          "answers": [
+            "a regularization term associated with neutral features, the maximum entropy of class distribution regularization term, the KL divergence between reference and predicted class distribution",
+            "a regularization term associated with neutral features,  the maximum entropy of class distribution, KL divergence between reference and predicted class distribution"
+          ],
+          "prompt_tokens": 5136,
+          "generated_tokens": 29,
+          "prediction": "A regularization term associated with neutral features, the maximum entropy of class distribution regularization term, and the KL divergence between reference and predicted class distribution.",
+          "score": 97.674419
+        },
+        {
+          "sample_index": 19,
+          "sample_id": "d426a2d42f3dffc8771498ba64ed0e383b91939398e83dce",
+          "dataset": "qasper",
+          "input": "What are the baselines?",
+          "answers": [
+            "SVM with unigram, bigram, and trigram features, SVM with average word embedding, SVM with average transformed word embeddings, CNN, ecurrent Convolutional Neural Networks, SVM and deep learning models with comment information",
+            "SVM with unigram, bigram, trigram features, with average word embedding, with average transformed word embeddings, CNN and RCNN, SVM, CNN, RCNN with comment information"
+          ],
+          "prompt_tokens": 5981,
+          "generated_tokens": 94,
+          "prediction": "1) SVM with unigram, bigram, and trigram features, 2) SVM with average word embedding, 3) SVM with average transformed word embeddings, 4) two mature deep learning models on text classification, CNN and RCNN, 5) the above SVM and deep learning models with comment information, 6) UTCNN without user information, 7) UTCNN without the LDA model, 8) UTCNN without comments.",
+          "score": 61.363636
+        },
+        {
+          "sample_index": 20,
+          "sample_id": "680ef767fe2a990615d0bc1cb1bf5f7d23c8766209138826",
+          "dataset": "qasper",
+          "input": "By how much did they improve?",
+          "answers": [
+            "They decrease MAE in 0.34"
+          ],
+          "prompt_tokens": 3730,
+          "generated_tokens": 13,
+          "prediction": "They improved the state-of-the-art performance by several points.",
+          "score": 16.666667
+        },
+        {
+          "sample_index": 21,
+          "sample_id": "8b6bf313950a892cbda035f2c7b3d8b01472ff34749f028d",
+          "dataset": "qasper",
+          "input": "How does their model improve interpretability compared to softmax transformers?",
+          "answers": [
+            "the attention heads in the proposed adaptively sparse Transformer can specialize more and with higher confidence",
+            "We introduce sparse attention into the Transformer architecture"
+          ],
+          "prompt_tokens": 7848,
+          "generated_tokens": 28,
+          "prediction": "Their model improves interpretability by allowing for sparse attention weights, enabling the identification of head specializations and facilitating the analysis of attention mechanisms.",
+          "score": 17.142857
+        },
+        {
+          "sample_index": 22,
+          "sample_id": "04af9dc96013a1bc7faecbc589f7ea5c207e92c7d9a3495e",
+          "dataset": "qasper",
+          "input": "what was the baseline?",
+          "answers": [
+            " MT system on the data released by BIBREF11",
+            "Transformer base, two-pass CADec model"
+          ],
+          "prompt_tokens": 5183,
+          "generated_tokens": 39,
+          "prediction": "The baseline was a context-agnostic MT system trained on 6m sentence pairs with a relative time overlap of subtitle frames between source and target language subtitles of at least 0.9.",
+          "score": 17.647059
+        },
+        {
+          "sample_index": 23,
+          "sample_id": "3b069a546d5417be546f57d02981cf5ac68b4d3d6c55624a",
+          "dataset": "qasper",
+          "input": "What metrics are used for evaluation?",
+          "answers": [
+            "translation probabilities, Labeled Attachment Scores (LAS)",
+            "accuracy, Labeled Attachment Scores (LAS)"
+          ],
+          "prompt_tokens": 5369,
+          "generated_tokens": 30,
+          "prediction": "Labeled Attachment Scores (LAS) for zero-shot dependency parsing, and accuracy for cross-lingual Natural Language Inference (XNLI).",
+          "score": 47.619048
+        },
+        {
+          "sample_index": 24,
+          "sample_id": "ebd4ae480fe1596841b2132e96f40eac8437c800db8ef59e",
+          "dataset": "qasper",
+          "input": "What is the attention module pretrained on?",
+          "answers": [
+            "the model is pre-trained on CTC-based ASR task and MT task in the pre-training stage."
+          ],
+          "prompt_tokens": 7553,
+          "generated_tokens": 2,
+          "prediction": "MT",
+          "score": 14.285714
+        },
+        {
+          "sample_index": 25,
+          "sample_id": "036bfbdbfff8294f59afd5860663bbb4349924c9853b2151",
+          "dataset": "qasper",
+          "input": "What kind of stylistic features are obtained?",
+          "answers": [
+            "Unanswerable"
+          ],
+          "prompt_tokens": 4954,
+          "generated_tokens": 11,
+          "prediction": "Emoticons, laughter expressions, and hashtags.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 26,
+          "sample_id": "8595332098adaabcfd8ae199f754a9b06cdde08cdd4cc64a",
+          "dataset": "qasper",
+          "input": "What architecture does the encoder have?",
+          "answers": [
+            "LSTM",
+            "LSTM"
+          ],
+          "prompt_tokens": 3165,
+          "generated_tokens": 22,
+          "prediction": "The encoder has a forward LSTM to encode the past context and a backwards LSTM to encode the future context.",
+          "score": 12.5
+        },
+        {
+          "sample_index": 27,
+          "sample_id": "3ca65b23b3cb316653709b469b4a9b42b790e0350c76ae1a",
+          "dataset": "qasper",
+          "input": "Is WordNet useful for taxonomic reasoning for this task?",
+          "answers": [
+            "Unanswerable",
+            "Yes"
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 3,
+          "prediction": "Yes.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 28,
+          "sample_id": "39352d304bd452de69fcc492ad458b72614e329b4509eb48",
+          "dataset": "qasper",
+          "input": "what were the baselines?",
+          "answers": [
+            "Unanswerable",
+            "LF-MMI Attention\nSeq2Seq \nRNN-T \nChar E2E LF-MMI \nPhone E2E LF-MMI \nCTC + Gram-CTC"
+          ],
+          "prompt_tokens": 2846,
+          "generated_tokens": 4,
+          "prediction": "unanswerable",
+          "score": 100.0
+        },
+        {
+          "sample_index": 29,
+          "sample_id": "18576b9ee9994a46dc0c7d916a009ff6d0964991541010ee",
+          "dataset": "qasper",
+          "input": "How many users do they look at?",
+          "answers": [
+            "22,880 users",
+            "20,000"
+          ],
+          "prompt_tokens": 5366,
+          "generated_tokens": 6,
+          "prediction": "22,880 users.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 30,
+          "sample_id": "86c75d2a9157cb601a49f8424fa1e6e90fcd724132490bbd",
+          "dataset": "qasper",
+          "input": "What metrics are used for evaluation?",
+          "answers": [
+            "Byte-Pair Encoding perplexity  (BPE PPL),\nBLEU-1,\nBLEU-4,\nROUGE-L,\npercentage of distinct unigram (D-1),\npercentage of distinct bigrams(D-2),\nuser matching accuracy(UMA),\nMean Reciprocal Rank(MRR)\nPairwise preference over baseline(PP)",
+            "BLEU-1/4 and ROUGE-L, likelihood of generated recipes using identical input specifications but conditioned on ten different user profiles, user matching accuracy (UMA), Mean Reciprocal Rank (MRR), neural scoring model from BIBREF33 to measure recipe-level coherence",
+            " Distinct-1/2, UMA = User Matching Accuracy, MRR\n= Mean Reciprocal Rank, PP = Pairwise preference over baseline (evaluated for 310 recipe pairs per model)"
+          ],
+          "prompt_tokens": 4021,
+          "generated_tokens": 38,
+          "prediction": "BPE perplexity, BLEU-1/4, ROUGE-L, Distinct-1/2, recipe-level coherence, and Mean Reciprocal Rank (MRR).",
+          "score": 38.297872
+        },
+        {
+          "sample_index": 31,
+          "sample_id": "b72f9154e71c03d0403e06e50063325961ea2ad27c245763",
+          "dataset": "qasper",
+          "input": "What labels do they create on their dataset?",
+          "answers": [
+            "(1) the time the patient has been experiencing the symptom, (2) activities that trigger the symptom (to occur or worsen), (3) the extent of seriousness, (4) the frequency occurrence of the symptom, and (5) the location of symptom, No Answer",
+            "the time the patient has been experiencing the symptom, activities that trigger the symptom, the extent of seriousness, the frequency occurrence of the symptom, the location of symptom, 9 symptoms"
+          ],
+          "prompt_tokens": 4713,
+          "generated_tokens": 57,
+          "prediction": "They create labels such as \"Open-ended Inquiry\", \"Detailed Inquiry\", \"Multi-Intent Inquiry\", \"Reconfirmation Inquiry\", \"Inquiry with Transitional Clauses\", \"Yes/No Response\", \"Detailed Response\", \"Response with Revision\", and \"Response with Topic Drift\".",
+          "score": 3.278689
+        },
+        {
+          "sample_index": 32,
+          "sample_id": "2ecd2808617740f222a4e2f3b2df546da046d876b1580952",
+          "dataset": "qasper",
+          "input": "How much data is needed to train the task-specific encoder?",
+          "answers": [
+            "57,505 sentences",
+            "57,505 sentences"
+          ],
+          "prompt_tokens": 5825,
+          "generated_tokens": 4,
+          "prediction": "unanswerable",
+          "score": 0.0
+        },
+        {
+          "sample_index": 33,
+          "sample_id": "11be2f14f540e957e9797cc962203b8186ca10561228f81f",
+          "dataset": "qasper",
+          "input": "What tasks are used for evaluation?",
+          "answers": [
+            "four machine translation tasks: German -> English, Japanese -> English, Romanian -> English, English -> German",
+            " four machine translation tasks, IWSLT 2017 German $\\rightarrow $ English BIBREF27, KFTT Japanese $\\rightarrow $ English BIBREF28, WMT 2016 Romanian $\\rightarrow $ English BIBREF29, WMT 2014 English $\\rightarrow $ German BIBREF30"
+          ],
+          "prompt_tokens": 7843,
+          "generated_tokens": 45,
+          "prediction": "Machine translation tasks, including four datasets: IWSLT 2017 German \u2192 English, KFTT Japanese \u2192 English, WMT 2016 Romanian \u2192 English, and WMT 2014 English \u2192 German.",
+          "score": 71.698113
+        },
+        {
+          "sample_index": 34,
+          "sample_id": "bfc5d4d72997fdcc0107cd5cab9b9718777c43b86be45eb2",
+          "dataset": "qasper",
+          "input": "What is the improvement in performance for Estonian in the NER task?",
+          "answers": [
+            "5 percent points.",
+            "0.05 F1"
+          ],
+          "prompt_tokens": 4700,
+          "generated_tokens": 27,
+          "prediction": "The results show that ELMo embeddings improve the results on Estonian, but the exact improvement is not specified in the article.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 35,
+          "sample_id": "65f7bdb541fd6f01fe866dcf694891f92533186085fcba20",
+          "dataset": "qasper",
+          "input": "What background do they have?",
+          "answers": [
+            "Unanswerable"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 18,
+          "prediction": "The authors have a diverse range of disciplinary backgrounds, including the humanities and social sciences.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 36,
+          "sample_id": "091b4028a3b5e9d8248c58f17a62fd16c878da69693cfbfb",
+          "dataset": "qasper",
+          "input": "LDA is an unsupervised method; is this paper introducing an unsupervised approach to spam detection?",
+          "answers": [
+            "No",
+            "No"
+          ],
+          "prompt_tokens": 3760,
+          "generated_tokens": 24,
+          "prediction": "no \n\nNote: The paper uses LDA as a tool to extract features, but the classification itself is supervised.",
+          "score": 12.5
+        },
+        {
+          "sample_index": 37,
+          "sample_id": "93004cdb0e6d24f5de0568ed952fd50655e42900dc9dbfdb",
+          "dataset": "qasper",
+          "input": "Which languages are similar to each other?",
+          "answers": [
+            "Nguni languages (zul, xho, nbl, ssw), Sotho languages (nso, sot, tsn)",
+            "The Nguni languages are similar to each other, The same is true of the Sotho languages"
+          ],
+          "prompt_tokens": 2690,
+          "generated_tokens": 41,
+          "prediction": "The Nguni languages (zul, xho, nbl, ssw) and the Sotho languages (nso, sot, tsn) are similar to each other.",
+          "score": 78.571429
+        },
+        {
+          "sample_index": 38,
+          "sample_id": "3598040772b4950e6241b50125f7ab7038a8149060e3c381",
+          "dataset": "qasper",
+          "input": "which lstm models did they compare with?",
+          "answers": [
+            "Unidirectional LSTM networks with 2, 6, 7, 8, and  9 layers."
+          ],
+          "prompt_tokens": 5653,
+          "generated_tokens": 19,
+          "prediction": "conventional RNNs, bidirectional LSTM network, and unidirectional LSTM network.",
+          "score": 30.0
+        },
+        {
+          "sample_index": 39,
+          "sample_id": "ecf37304ab84334d46491b0bd3d8bdc7cda33d54a15870f0",
+          "dataset": "qasper",
+          "input": "How large is their data set?",
+          "answers": [
+            "a sample of  29,794 wikipedia articles and 2,794 arXiv papers "
+          ],
+          "prompt_tokens": 5760,
+          "generated_tokens": 27,
+          "prediction": "The Wikipedia dataset consists of around 29,794 articles, with 5,000 articles from each of the six quality classes.",
+          "score": 32.0
+        },
+        {
+          "sample_index": 40,
+          "sample_id": "1a1daeb5809cde7c7131d972f42ee43654a378c78d5182c8",
+          "dataset": "qasper",
+          "input": "How were the human judgements assembled?",
+          "answers": [
+            "50 human annotators ranked a random sample of 100 translations by Adequacy, Fluency and overall ranking on a 5-point scale.",
+            "adequacy, precision and ranking values"
+          ],
+          "prompt_tokens": 7000,
+          "generated_tokens": 27,
+          "prediction": "A group of 50 native speakers who were well-versed in both English and Tamil languages acted as annotators for the evaluation.",
+          "score": 21.621622
+        },
+        {
+          "sample_index": 41,
+          "sample_id": "d1d93cefe6e2c643ecf128643f9362e3fa137ff54253a3ec",
+          "dataset": "qasper",
+          "input": "Do they test their framework performance on commonly used language pairs, such as English-to-German?",
+          "answers": [
+            "Yes",
+            "Yes"
+          ],
+          "prompt_tokens": 5877,
+          "generated_tokens": 3,
+          "prediction": "Yes.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 42,
+          "sample_id": "92da01e7242f30f5266e431b4269fee1b0ca5fcc23aee095",
+          "dataset": "qasper",
+          "input": "How are models evaluated in this human-machine communication game?",
+          "answers": [
+            "by training an autocomplete system on 500K randomly sampled sentences from Yelp reviews",
+            "efficiency of a communication scheme $(q_{\\alpha },p_{\\beta })$ by the retention rate of tokens, which is measured as the fraction of tokens that are kept in the keywords, accuracy of a scheme is measured as the fraction of sentences generated by greedily decoding the model that exactly matches the target sentence"
+          ],
+          "prompt_tokens": 2720,
+          "generated_tokens": 26,
+          "prediction": "The models are evaluated based on the retention rate of tokens (efficiency) and the accuracy of reconstructing the target sentence.",
+          "score": 34.482759
+        },
+        {
+          "sample_index": 43,
+          "sample_id": "b5f62b7acf975c5454df077adf727c1bcc62985be5e5a660",
+          "dataset": "qasper",
+          "input": "What evaluation metrics are looked at for classification tasks?",
+          "answers": [
+            "Precision, Recall, F-measure, accuracy",
+            "Precision, Recall and F-measure"
+          ],
+          "prompt_tokens": 4268,
+          "generated_tokens": 16,
+          "prediction": "Precision, Recall, and F-measure are looked at for classification tasks.",
+          "score": 57.142857
+        },
+        {
+          "sample_index": 44,
+          "sample_id": "c92d96ed55bc5dcd92f963d3c5d26e52661b74e71090f24a",
+          "dataset": "qasper",
+          "input": "What are the source and target domains?",
+          "answers": [
+            "Book, electronics, beauty, music, IMDB, Yelp, cell phone, baby, DVDs, kitchen",
+            "we use set 1 of the source domain as the only source with sentiment label information during training, and we evaluate the trained model on set 1 of the target domain, Book (BK), Electronics (E), Beauty (BT), and Music (M)"
+          ],
+          "prompt_tokens": 6844,
+          "generated_tokens": 29,
+          "prediction": "The source domain is the existing domain with sufficient labeled data, and the target domain is the new domain with very few or no labeled data.",
+          "score": 20.689655
+        },
+        {
+          "sample_index": 45,
+          "sample_id": "eeab2b9167f294f68d3058752acc01e1145eb7d89437d5c4",
+          "dataset": "qasper",
+          "input": "what previous RNN models do they compare with?",
+          "answers": [
+            "Variational LSTM, CharCNN, Pointer Sentinel-LSTM, RHN, NAS Cell, SRU, QRNN, RAN, 4-layer skip-connection LSTM, AWD-LSTM, Quantized LSTM"
+          ],
+          "prompt_tokens": 4699,
+          "generated_tokens": 25,
+          "prediction": "They compare with LSTMs and other state-of-the-art methods such as RAN, QRNN, and NAS.",
+          "score": 19.354839
+        },
+        {
+          "sample_index": 46,
+          "sample_id": "d5280384a4496ef3358dc45dc0199b9198bd0d927be302ef",
+          "dataset": "qasper",
+          "input": "What neural network modules are included in NeuronBlocks?",
+          "answers": [
+            "Embedding Layer, Neural Network Layers, Loss Function, Metrics",
+            "Embedding Layer, Neural Network Layers, Loss Function, Metrics"
+          ],
+          "prompt_tokens": 2504,
+          "generated_tokens": 73,
+          "prediction": "Embedding Layer: Word/character embedding and extra handcrafted feature embedding such as pos-tagging; Neural Network Layers: RNN, CNN, QRNN, Transformer, Highway network, Encoder Decoder architecture, etc.; Attention mechanisms: Linear/Bi-linear Attention, Full Attention, Bidirectional attention flow; Regularization layers: Dropout, Layer Norm, Batch Norm.",
+          "score": 20.408163
+        },
+        {
+          "sample_index": 47,
+          "sample_id": "0b90a0a4b2cdceda62a9e2b165f0cfa1a34d34d800a46086",
+          "dataset": "qasper",
+          "input": "what datasets did they use?",
+          "answers": [
+            "the Carnegie Mellon Pronouncing Dictionary BIBREF12, the multilingual pronunciation corpus collected by deri2016grapheme , ranscriptions extracted from Wiktionary",
+            "multilingual pronunciation corpus collected by deri2016grapheme"
+          ],
+          "prompt_tokens": 4372,
+          "generated_tokens": 36,
+          "prediction": "The Carnegie Mellon Pronouncing Dictionary and the multilingual pronunciation corpus collected by deri2016grapheme, which consists of spelling\u2013pronunciation pairs extracted from Wiktionary.",
+          "score": 76.470588
+        },
+        {
+          "sample_index": 48,
+          "sample_id": "c9d48df129798d2aed0161fa805a289e5f75306af3e22336",
+          "dataset": "qasper",
+          "input": "What were the baselines?",
+          "answers": [
+            "varied from Maximum Entropy Classifiers (BIBREF4) to Support Vector Machines (BIBREF5,BIBREF6,BIBREF7,BIBREF8), Recursive Neural Networks (BIBREF9,BIBREF10), Convolutional Neural Networks (BIBREF11) and most recently transfer learning-based architectures like Bidirectional Encoder Representation from Transformers (BERT) (BIBREF12)"
+          ],
+          "prompt_tokens": 3408,
+          "generated_tokens": 4,
+          "prediction": "unanswerable",
+          "score": 0.0
+        },
+        {
+          "sample_index": 49,
+          "sample_id": "443d051a54d96c296d9135dad3794d09f89ff91d6433d092",
+          "dataset": "qasper",
+          "input": "What are the languages they use in their experiment?",
+          "answers": [
+            "English\nFrench\nSpanish\nGerman\nGreek\nBulgarian\nRussian\nTurkish\nArabic\nVietnamese\nThai\nChinese\nHindi\nSwahili\nUrdu\nFinnish",
+            "English, Spanish, Finnish"
+          ],
+          "prompt_tokens": 5610,
+          "generated_tokens": 13,
+          "prediction": "English, Spanish, Finnish, and 15 other languages.",
+          "score": 60.0
+        }
+      ]
+    },
+    "hotpotqa": {
+      "score": 42.02,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 344.5,
+      "samples": [
+        {
+          "sample_index": 0,
+          "sample_id": "fc6267db9ba02bbb251960231bc87251c581110e4e2b5f3f",
+          "dataset": "hotpotqa",
+          "input": "Which case was brought to court first Miller v. California or Gates v. Collier ?",
+          "answers": [
+            "Miller v. California"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 7,
+          "prediction": "Gates v. Collier",
+          "score": 33.333333
+        },
+        {
+          "sample_index": 1,
+          "sample_id": "d542fcd45bbf5112eee9127f04ae060a887c8ef2050aa160",
+          "dataset": "hotpotqa",
+          "input": "The actor that plays Phileas Fogg in \"Around the World in 80 Days\", co-starred with Gary Cooper in a 1939 Goldwyn Productions film based on a novel by what author?",
+          "answers": [
+            "Charles L. Clifford"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 5,
+          "prediction": "Charles L. Clifford",
+          "score": 100.0
+        },
+        {
+          "sample_index": 2,
+          "sample_id": "cb9214532284b8202912b1b75592832daef0b109593185a0",
+          "dataset": "hotpotqa",
+          "input": "Prior to playing for Michigan State, Keith Nichol played football for a school located in what city?",
+          "answers": [
+            "Norman"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 17,
+          "prediction": "There is no information about a person named Keith Nichol in the given passages.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 3,
+          "sample_id": "105e7f4d337799315ddf870acc4ff2a62a1e6cdf489086cd",
+          "dataset": "hotpotqa",
+          "input": "Gary L. Bennett was a part of the space missions that have a primary destination of what celestial body?",
+          "answers": [
+            "Sun"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 3,
+          "prediction": "Jupiter",
+          "score": 0.0
+        },
+        {
+          "sample_index": 4,
+          "sample_id": "5ff08452b84748458e71d82a6d387599969311fd61cd8fd1",
+          "dataset": "hotpotqa",
+          "input": "Was Atom Egoyans biggest commercial success on stage or on film?",
+          "answers": [
+            "erotic thriller film"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "on film",
+          "score": 40.0
+        },
+        {
+          "sample_index": 5,
+          "sample_id": "97b31d6d7a9137c220726ad51a6dca3e957e2c94ce5e65b8",
+          "dataset": "hotpotqa",
+          "input": "Celebrity Fifteen to One has had more than one appearance by an English writer and former Conservative Member of what?",
+          "answers": [
+            "Parliament"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "Parliament",
+          "score": 100.0
+        },
+        {
+          "sample_index": 6,
+          "sample_id": "11a7ad9d646184c16480376226d58f1b2754b095563c8344",
+          "dataset": "hotpotqa",
+          "input": "Thirukkalacherry is a village in which Indian town?",
+          "answers": [
+            "Tharangambadi"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 6,
+          "prediction": "Mayiladuthurai",
+          "score": 0.0
+        },
+        {
+          "sample_index": 7,
+          "sample_id": "3dd1ade26fd583844dd2af051d61eb20856ccc8e23abae59",
+          "dataset": "hotpotqa",
+          "input": "Which is a flowering plant, Pueraria or Pleiospilos?",
+          "answers": [
+            "Pleiospilos"
+          ],
+          "prompt_tokens": 2281,
+          "generated_tokens": 6,
+          "prediction": "Pleiospilos",
+          "score": 100.0
+        },
+        {
+          "sample_index": 8,
+          "sample_id": "f039fe9cc81a0a312f9899beca2fe26b710bf8c3aa23a4d9",
+          "dataset": "hotpotqa",
+          "input": "After Russell D. Moore served at the Southern Baptist Theological Seminary he became the President of The Ethics & Religious Liberty Commission (ERLC) in what year?",
+          "answers": [
+            "2013"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "2013",
+          "score": 100.0
+        },
+        {
+          "sample_index": 9,
+          "sample_id": "a30caa5dafcc37835bfe4093f129017adf4c814e9016e10d",
+          "dataset": "hotpotqa",
+          "input": "For which band, was the female member of Fitz and The Tantrums, the front woman for ten years ?",
+          "answers": [
+            "The Rebirth"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 4,
+          "prediction": "The Rebirth",
+          "score": 100.0
+        },
+        {
+          "sample_index": 10,
+          "sample_id": "72feb2a8e5b92548a357bfc11e94050464f93f1ce286418c",
+          "dataset": "hotpotqa",
+          "input": "When was the American singer, songwriter, record producer, dancer and actress born who's second studio album is Chapter II?",
+          "answers": [
+            "October 13, 1980"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 13,
+          "prediction": "The passage does not mention the birthdate of Ashanti.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 11,
+          "sample_id": "77439b0a62b6de3a022b1d7a5678c1c00fa8d9af42fea1bf",
+          "dataset": "hotpotqa",
+          "input": "The Greatest Event in Television History aired on the channel that was founded by whom?",
+          "answers": [
+            "Betty Cohen"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 2,
+          "prediction": "ER",
+          "score": 0.0
+        },
+        {
+          "sample_index": 12,
+          "sample_id": "21bc398556b5612bf0437043cd2800e943bab5929c4bccc5",
+          "dataset": "hotpotqa",
+          "input": "Who starred in her final film role in the 1964 film directed by the man who also did Vera Cruz and Kiss Me Deadly?",
+          "answers": [
+            "Mary Astor"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 31,
+          "prediction": "Joan Crawford starred in her final film role in the 1964 film Hush... Hush, Sweet Charlotte, directed by Robert Aldrich.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 13,
+          "sample_id": "e0998dbc2db68c7b18adff7fcc67081acc865c974b721312",
+          "dataset": "hotpotqa",
+          "input": "Finally includes the song that peaked at what on the US Hot 100",
+          "answers": [
+            "number five"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "number five",
+          "score": 100.0
+        },
+        {
+          "sample_index": 14,
+          "sample_id": "139d2fcf8763003414ebd0187eb30b94930de13c4ab754a0",
+          "dataset": "hotpotqa",
+          "input": "What are some other areas that share a common deer species with the forests of Mara and Mondrem?",
+          "answers": [
+            "New Zealand, Canada, the United States, the Falkland Islands, and Peru."
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 32,
+          "prediction": "The other areas that share a common deer species with the forests of Mara and Mondrem are the Forests of Macclesfield and Wirral, which were",
+          "score": 6.666667
+        },
+        {
+          "sample_index": 15,
+          "sample_id": "c261ca6aeaf366815232e91db1ef4dc8408cec3750c38ee9",
+          "dataset": "hotpotqa",
+          "input": "Professional cyclist Sara Symington competed in which Olympic Games held in Sydeney, Australia?",
+          "answers": [
+            "2000 Summer Olympic Games"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "2000",
+          "score": 40.0
+        },
+        {
+          "sample_index": 16,
+          "sample_id": "ab016faac478c4acc6e9ed3ed87f9e29dbed47fd946be244",
+          "dataset": "hotpotqa",
+          "input": "Which retired Argentine footballer who played as a forward was a main player for Valencia CF?",
+          "answers": [
+            "Claudio Javier L\u00f3pez"
+          ],
+          "prompt_tokens": 6219,
+          "generated_tokens": 29,
+          "prediction": "Mario Kempes, Claudio L\u00f3pez, and Mariano Campod\u00f3nico were all retired Argentine footballers who played as forwards for Valencia CF.",
+          "score": 18.181818
+        },
+        {
+          "sample_index": 17,
+          "sample_id": "cae319fad2385d30d79efac0fb61e58518fbdc0703be3b0f",
+          "dataset": "hotpotqa",
+          "input": "What actor was also a president that Richard Darman worked with when they were in office?",
+          "answers": [
+            "George H. W. Bush"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 4,
+          "prediction": "Ronald Reagan",
+          "score": 0.0
+        },
+        {
+          "sample_index": 18,
+          "sample_id": "e4df9576e5cd102024e81baf94a43325335d0ba2d8892041",
+          "dataset": "hotpotqa",
+          "input": "The song that came out ahead of The Wanted's \"Lightning\" on the UK Singles Chart was featured on which album?",
+          "answers": [
+            "\"Talk That Talk\""
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 6,
+          "prediction": "Honey to the B",
+          "score": 0.0
+        },
+        {
+          "sample_index": 19,
+          "sample_id": "5e3362de0244d2b96c83958c4d3229151999292c369b0197",
+          "dataset": "hotpotqa",
+          "input": "Name a member of a British-American supergroup who recored a version of Nobody's child in 1990",
+          "answers": [
+            "Bob Dylan"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "Tom Petty",
+          "score": 0.0
+        },
+        {
+          "sample_index": 20,
+          "sample_id": "fda38e0c47dcd2b4f1de4adefeb00ab431221c0ef9adeb31",
+          "dataset": "hotpotqa",
+          "input": "What Friday night programming block included what collective series that includes \"Whatever Happened to... Robot Jones?\"?",
+          "answers": [
+            "Cartoon Cartoon Fridays"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 5,
+          "prediction": "Cartoon Cartoon Fridays",
+          "score": 100.0
+        },
+        {
+          "sample_index": 21,
+          "sample_id": "ef245cc27251f559f3cd900c11c7bf9f303eec3c4b346802",
+          "dataset": "hotpotqa",
+          "input": "Where does the city situated where Kellyville Ridge is located?",
+          "answers": [
+            "on the Cumberland Plain"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "Blacktown",
+          "score": 0.0
+        },
+        {
+          "sample_index": 22,
+          "sample_id": "3a75aba6bc2496016339474aef28ffdc9dbebdc00ccc166b",
+          "dataset": "hotpotqa",
+          "input": "Oak Beach, New York and Great South Bay are both situated between what same island?",
+          "answers": [
+            "Long Island"
+          ],
+          "prompt_tokens": 5170,
+          "generated_tokens": 4,
+          "prediction": "Fire Island.",
+          "score": 50.0
+        },
+        {
+          "sample_index": 23,
+          "sample_id": "3dc3db870ea907282d3160c597c4d618ae6ba2a6bdd712bb",
+          "dataset": "hotpotqa",
+          "input": "Who is a guest in the final two episodes of season eighteen of South Park?",
+          "answers": [
+            "PewDiePie"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 6,
+          "prediction": "Tupac Shakur",
+          "score": 0.0
+        },
+        {
+          "sample_index": 24,
+          "sample_id": "26a5366c80c3a569c474a3990f3383beb125d34149e8ed3e",
+          "dataset": "hotpotqa",
+          "input": "Robbie Tucker plays in what series that follows a group of friends who run an Irish bar?",
+          "answers": [
+            "It's Always Sunny in Philadelphia"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 7,
+          "prediction": "It's Always Sunny in Philadelphia",
+          "score": 100.0
+        },
+        {
+          "sample_index": 25,
+          "sample_id": "6eafb48c7a974b5097cb4752eb3853dbac8f622173d24e44",
+          "dataset": "hotpotqa",
+          "input": "High School Confidential, an eight part documentary followed twelve high school teenagers from a high school in Overland Park, Kansas that ranked what in the 2009 Newsweek ranking of the top 1,500 high schools in the United States?",
+          "answers": [
+            "#364"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "#1",
+          "score": 0.0
+        },
+        {
+          "sample_index": 26,
+          "sample_id": "1ceb1c91662d241b3421853112a91b5868d1b81fe3b88ce4",
+          "dataset": "hotpotqa",
+          "input": "The large subunit and small subunit that use two types of RNA are major components that make up what?",
+          "answers": [
+            "Ribosomes"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "Ribosomes",
+          "score": 100.0
+        },
+        {
+          "sample_index": 27,
+          "sample_id": "7e525340152c2f4b26d7fba85c680dde7b75af77356a7c22",
+          "dataset": "hotpotqa",
+          "input": "Whiich genus has more species, Dracula or Pistacia?",
+          "answers": [
+            "Dracula"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 3,
+          "prediction": "Dracula",
+          "score": 100.0
+        },
+        {
+          "sample_index": 28,
+          "sample_id": "b6352c61b4a748448ce38882861cd5ae5f7f2869a81e92a1",
+          "dataset": "hotpotqa",
+          "input": "Band-e-Amir Dragons is named after the lakes in which Afghan national park?",
+          "answers": [
+            "Band-e Amir National Park"
+          ],
+          "prompt_tokens": 3138,
+          "generated_tokens": 7,
+          "prediction": "Band-e Amir National Park.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 29,
+          "sample_id": "4b83e873a551cd83a2e409d2b4467f74dd332326fcbca843",
+          "dataset": "hotpotqa",
+          "input": "The 1958 Pro Bowl was played at the California stadium that is the home for which college?",
+          "answers": [
+            "University of Southern California"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 5,
+          "prediction": "University of Southern California",
+          "score": 100.0
+        },
+        {
+          "sample_index": 30,
+          "sample_id": "cb677158d6f710ab0cb440b2024cc61c942a1ea4a963087d",
+          "dataset": "hotpotqa",
+          "input": "Yau Ma Tei North is a district of a city with how many citizens?",
+          "answers": [
+            "7.2 million"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 4,
+          "prediction": "12,817",
+          "score": 0.0
+        },
+        {
+          "sample_index": 31,
+          "sample_id": "4b1df711ec0557b9df23de534c1ce99b7f37528f643b8c29",
+          "dataset": "hotpotqa",
+          "input": "Spider9 was founded in 2011 by the head of which subsidiary of Wanxiang Group?",
+          "answers": [
+            "A123 Systems, LLC"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 4,
+          "prediction": "A123 Systems",
+          "score": 80.0
+        },
+        {
+          "sample_index": 32,
+          "sample_id": "02c6e6b95d2a200df20bea7495469c79b1d89ed560890ee3",
+          "dataset": "hotpotqa",
+          "input": "What is the population of the city at which the transmitter of WLLZ-LP was placed? ",
+          "answers": [
+            "143,372"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 4,
+          "prediction": "Traverse City",
+          "score": 0.0
+        },
+        {
+          "sample_index": 33,
+          "sample_id": "3056e292ff1583fe84207873be57c6ec28c28b425087ca84",
+          "dataset": "hotpotqa",
+          "input": "Charles Haughey held what position when he dissolved the list of members who were elected to the lower house of the Oireachtas of Ireland on 25 May 1989?",
+          "answers": [
+            "Taoiseach of Ireland"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 32,
+          "prediction": "There is no information in the given passages that Charles Haughey dissolved the list of members who were elected to the lower house of the Oireachtas of",
+          "score": 7.692308
+        },
+        {
+          "sample_index": 34,
+          "sample_id": "9729ff4cf6a13382c88896cf5a5b176d082cc1137c66b38b",
+          "dataset": "hotpotqa",
+          "input": "What city, located in Lincoln County, Montana, United States, is Vegepet based in?",
+          "answers": [
+            "Troy, Montana"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 28,
+          "prediction": "There is no information in the given passages that Vegepet is based in a city located in Lincoln County, Montana, United States.",
+          "score": 9.090909
+        },
+        {
+          "sample_index": 35,
+          "sample_id": "220230ff5154e6f0ccad63965d06ce69a9226bd72cc32fa4",
+          "dataset": "hotpotqa",
+          "input": "McLaren MP4/11 was driven by what Finnish former professional racing driver",
+          "answers": [
+            "Mika H\u00e4kkinen"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 7,
+          "prediction": "Mika H\u00e4kkinen",
+          "score": 100.0
+        },
+        {
+          "sample_index": 36,
+          "sample_id": "01aff89f9ce55470c12450b595c268a225a638582dac204f",
+          "dataset": "hotpotqa",
+          "input": "Which of the movie which has Rich Lee 3-D previsualizations was directed by Francis Lawrence?",
+          "answers": [
+            "Constantine"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 4,
+          "prediction": "Minority Report",
+          "score": 0.0
+        },
+        {
+          "sample_index": 37,
+          "sample_id": "b785963089bd7f81ee294751c688af85bfe2863dba623373",
+          "dataset": "hotpotqa",
+          "input": "Who choreographed one who is said to be the last muse for the choreographer and starred in the Nutcracker?",
+          "answers": [
+            "George Balanchine"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 6,
+          "prediction": "Darci Kistler",
+          "score": 0.0
+        },
+        {
+          "sample_index": 38,
+          "sample_id": "72a769d6d0fd1c5c90974e60ab97e88e6853b9115a7fb85e",
+          "dataset": "hotpotqa",
+          "input": "Which utility holding company did Alfred A. Marcus work as a consultant?",
+          "answers": [
+            "Xcel Energy Inc."
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 4,
+          "prediction": "Xcel Energy",
+          "score": 80.0
+        },
+        {
+          "sample_index": 39,
+          "sample_id": "207efa55e96afdf705e48bc57b58fc8232bb972a47073d50",
+          "dataset": "hotpotqa",
+          "input": "Which film was released first, Summer Magic or Around the World in 80 Days?",
+          "answers": [
+            "Summer Magic"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 9,
+          "prediction": "Around the World in 80 Days.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 40,
+          "sample_id": "ec3b5bcfa070b047c769413b99a2f32e4f5d2f803cf81a43",
+          "dataset": "hotpotqa",
+          "input": "The physicist who is responsible for identifying the Rabi cycle won what award?",
+          "answers": [
+            "Nobel Prize"
+          ],
+          "prompt_tokens": 8210,
+          "generated_tokens": 11,
+          "prediction": "The Nobel Prize in Physics in 1944.",
+          "score": 50.0
+        },
+        {
+          "sample_index": 41,
+          "sample_id": "ed6c85899d2a29f6dc8e02ba62bc8f1b1043a8c135fdd132",
+          "dataset": "hotpotqa",
+          "input": "For what type of work is the production company for The Year Without a Santa Claus best known?",
+          "answers": [
+            "seasonal television specials, particularly its work in stop motion animation"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 13,
+          "prediction": "Seasonal television specials, usually done in stop motion animation.",
+          "score": 73.684211
+        },
+        {
+          "sample_index": 42,
+          "sample_id": "4c34b33d7a545c4eba3848d54fc4568fdf186e849897aa6e",
+          "dataset": "hotpotqa",
+          "input": "Which three-time Olivier Award winning English actress starred in the 1981 BBC television serial, Sons and Lovers?",
+          "answers": [
+            "Dame Eileen June Atkins"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 28,
+          "prediction": "There is no information in the given passages about an English actress starring in the 1981 BBC television serial, Sons and Lovers.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 43,
+          "sample_id": "74ae5bfc8bdac7b560ec92b71604e86654f87b8f7fcbb30a",
+          "dataset": "hotpotqa",
+          "input": "The historical Nimavar school in the Nimavar Bazaar, or bazar, is located in which country?",
+          "answers": [
+            "Iran"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 2,
+          "prediction": "Iran",
+          "score": 100.0
+        },
+        {
+          "sample_index": 44,
+          "sample_id": "75f3798af3596cffefe8b932a00b1976f3f25fa0f42089fc",
+          "dataset": "hotpotqa",
+          "input": "Which name adopted by African-American activist Allen Donaldson co-found Black Power movement of the 1960s and 1970s",
+          "answers": [
+            "Hakim Abdullah Jamal"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 6,
+          "prediction": "Maulana Karenga",
+          "score": 0.0
+        },
+        {
+          "sample_index": 45,
+          "sample_id": "eac05e5d0936f802e28b0c5081a2c2a1a94fe4f2c20cb2df",
+          "dataset": "hotpotqa",
+          "input": "Which person is known for playing in punk bands, Keith Morris or Rome Ramirez?",
+          "answers": [
+            "Keith Morris"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 4,
+          "prediction": "Rome Ramirez",
+          "score": 0.0
+        },
+        {
+          "sample_index": 46,
+          "sample_id": "1a71b5a73ffb21cb52d41e09b1f861748b60f1e59273a080",
+          "dataset": "hotpotqa",
+          "input": "Arnold Richards was the former chair of what organization that is a member of the Center for Jewish History?",
+          "answers": [
+            "YIVO"
+          ],
+          "prompt_tokens": 8228,
+          "generated_tokens": 3,
+          "prediction": "YIVO",
+          "score": 100.0
+        },
+        {
+          "sample_index": 47,
+          "sample_id": "963e90eba94bba5bf5cf56755032d7bd4a3e4e225d3b8d14",
+          "dataset": "hotpotqa",
+          "input": "When was the plaintiff in the 1892 Barbed Wire Patent Case born?",
+          "answers": [
+            "January 18, 1813"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 8,
+          "prediction": "January 18, 1813",
+          "score": 100.0
+        },
+        {
+          "sample_index": 48,
+          "sample_id": "99635fd2d7a227cb3360253cf0f5759ed87bbac33593d830",
+          "dataset": "hotpotqa",
+          "input": "Which mountain is higher, Tongshanjiabu or Himalchuli?",
+          "answers": [
+            "Himalchuli has three main peaks: East (7893 m), West (7540 m) and North (7371 m)"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 5,
+          "prediction": "Himalchuli",
+          "score": 12.5
+        },
+        {
+          "sample_index": 49,
+          "sample_id": "76096cce081ab5b9ef72be19076ee0a79d9e9239474e8b73",
+          "dataset": "hotpotqa",
+          "input": "When did the place in Canada where Fran\u00e7ois Beaucourt (1740-1794) was mainly active acquired its present name?",
+          "answers": [
+            "1763"
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 28,
+          "prediction": "There is no information in the given passages about when the place in Canada where Fran\u00e7ois Beaucourt was mainly active acquired its present name.",
+          "score": 0.0
+        }
+      ]
+    },
+    "multifieldqa_en": {
+      "score": 59.4,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 289.5,
+      "samples": [
+        {
+          "sample_index": 0,
+          "sample_id": "c29e95ab6195406aceecf3874186150cb1b8b26db5bcd0e4",
+          "dataset": "multifieldqa_en",
+          "input": "What is the name of the most active fan club?",
+          "answers": [
+            "South West Ultras fan club."
+          ],
+          "prompt_tokens": 1564,
+          "generated_tokens": 5,
+          "prediction": "South West Ultras",
+          "score": 75.0
+        },
+        {
+          "sample_index": 1,
+          "sample_id": "1d46294ee8fcc0a64828778b04198fcbe4f75841775e1205",
+          "dataset": "multifieldqa_en",
+          "input": "Is the ISR necessary for transgene reactivation?",
+          "answers": [
+            "No, it is not necessary."
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 3,
+          "prediction": "No.",
+          "score": 33.333333
+        },
+        {
+          "sample_index": 2,
+          "sample_id": "5b978c8d5792b07ad99da0fc2639c6046051e9c29825ad25",
+          "dataset": "multifieldqa_en",
+          "input": "What experimental techniques were used to study the quantum dot structures in this research?",
+          "answers": [
+            "Low temperature scanning tunneling microscopy and spectroscopy (STM/STS)."
+          ],
+          "prompt_tokens": 8186,
+          "generated_tokens": 30,
+          "prediction": "Low-temperature scanning tunneling microscopy and spectroscopy (STM/STS), ab-initio calculations based on density functional theory and Green's functions.",
+          "score": 48.0
+        },
+        {
+          "sample_index": 3,
+          "sample_id": "2f73cf12085e3fb879c775fc4851b72092a060cad5a927c6",
+          "dataset": "multifieldqa_en",
+          "input": "What is the purpose of an ICD?",
+          "answers": [
+            "Implantable Cardioverter Defibrillator (ICD) is a surgically implanted electronic device to treat life-threatening heartbeat irregularities."
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 25,
+          "prediction": "There is no mention of an ICD (Implantable Cardioverter-Defibrillator) in the provided text.",
+          "score": 24.0
+        },
+        {
+          "sample_index": 4,
+          "sample_id": "41e27260a12cc40a778f8c1ba8bf643ee655871a458e5e1c",
+          "dataset": "multifieldqa_en",
+          "input": "Why is it important for the sides of the fuselage to be sloped (tumbled home)?",
+          "answers": [
+            "The sides of the fuselage are sloped to create a conical section when the fuselage is formed."
+          ],
+          "prompt_tokens": 7605,
+          "generated_tokens": 23,
+          "prediction": "If the sides were not sloped, the section formed would be cylindrical and the longerons would lie flat.",
+          "score": 28.571429
+        },
+        {
+          "sample_index": 5,
+          "sample_id": "917f18543035ee1b9161cded1d3352531dbf3b249b5f0a18",
+          "dataset": "multifieldqa_en",
+          "input": "What is the effect of the proximity of superconductivity on the Kondo effect?",
+          "answers": [
+            "It tends to suppress the Kondo effect."
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 30,
+          "prediction": "The proximity of superconductivity tends to suppress the Kondo effect if the superconducting energy gap becomes larger than the relevant Kondo temperature.",
+          "score": 41.666667
+        },
+        {
+          "sample_index": 6,
+          "sample_id": "b5b0eb150f44a4d7641b9adf9267ca0c2492ea46626449b3",
+          "dataset": "multifieldqa_en",
+          "input": "How is electricity used in everyday life?",
+          "answers": [
+            "Electricity is used for transport, heating, lighting, communications, and computation."
+          ],
+          "prompt_tokens": 8004,
+          "generated_tokens": 60,
+          "prediction": "Electricity is used in various ways in everyday life, including lighting, heating, refrigeration, telecommunications, and powering electronic devices. It is also used in transportation, such as electric vehicles, and in medical equipment. Additionally, electricity is used in many industrial processes, including manufacturing and food processing.",
+          "score": 21.818182
+        },
+        {
+          "sample_index": 7,
+          "sample_id": "e02f6a69d7b2a96a3aa6cd84a9189c2d552f6fb089f216e1",
+          "dataset": "multifieldqa_en",
+          "input": "What was Hugh H. Goodwin's rank in the United States Navy?",
+          "answers": [
+            "Vice Admiral."
+          ],
+          "prompt_tokens": 3072,
+          "generated_tokens": 5,
+          "prediction": "Vice Admiral.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 8,
+          "sample_id": "ed61bdde19a3446389e989c06ab4209f464f9484d42dbd1c",
+          "dataset": "multifieldqa_en",
+          "input": "What was the Buckeyes' record in their first game of the season?",
+          "answers": [
+            "They won their first game with a score of 15-3."
+          ],
+          "prompt_tokens": 1933,
+          "generated_tokens": 4,
+          "prediction": "15\u20133",
+          "score": 0.0
+        },
+        {
+          "sample_index": 9,
+          "sample_id": "c7ad556387e8215bae3f8ccd30ba35e0093218fe48168718",
+          "dataset": "multifieldqa_en",
+          "input": "What are the three synthetic types of vitamin K?",
+          "answers": [
+            "Vitamins K3, K4, and K5."
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 14,
+          "prediction": "Vitamins K3, K4, and K5.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 10,
+          "sample_id": "566881d2138d7e29cd6dd2b661b6f7ffe4c515c92fdaf837",
+          "dataset": "multifieldqa_en",
+          "input": "Can individual molecules of indeno[1,2-a]fluorene switch between open-shell and closed-shell states?",
+          "answers": [
+            "Yes, individual molecules of indeno[1,2-a]fluorene can switch between open-shell and closed-shell states by changing their adsorption site on the surface."
+          ],
+          "prompt_tokens": 8215,
+          "generated_tokens": 3,
+          "prediction": "Yes.",
+          "score": 10.0
+        },
+        {
+          "sample_index": 11,
+          "sample_id": "0f101ee4ea9d1d88998598e0405367ad95912c92a7d7a31d",
+          "dataset": "multifieldqa_en",
+          "input": "What field does Danny work in in Tennessee?",
+          "answers": [
+            "3-D printing and software development."
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 8,
+          "prediction": "3-D printing and software development.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 12,
+          "sample_id": "b3f3be2f0b46c0df08868f749519635186e6e22cf054ca79",
+          "dataset": "multifieldqa_en",
+          "input": "What is the recommended daily intake of vitamin K for adult women and men?",
+          "answers": [
+            "90 \u03bcg for women and 120 \u03bcg for men."
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 11,
+          "prediction": "90 \u03bcg and 120 \u03bcg respectively.",
+          "score": 66.666667
+        },
+        {
+          "sample_index": 13,
+          "sample_id": "4c7891d780eb3f45e8c4e5bf14fd9ed6c0bf898fb159b329",
+          "dataset": "multifieldqa_en",
+          "input": "What is the SI unit of power?",
+          "answers": [
+            "Watt, one joule per second."
+          ],
+          "prompt_tokens": 8004,
+          "generated_tokens": 4,
+          "prediction": "The watt.",
+          "score": 33.333333
+        },
+        {
+          "sample_index": 14,
+          "sample_id": "04b588ff2dea15f4a9c4fdbaabc55aaad1ba3446114d6741",
+          "dataset": "multifieldqa_en",
+          "input": "What is the main advantage of a horizontal business model for mobile devices?",
+          "answers": [
+            "Flexibility."
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 4,
+          "prediction": "Flexibility.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 15,
+          "sample_id": "470018af720bc15decf8f7a9643250c9a6548c8efeb394cd",
+          "dataset": "multifieldqa_en",
+          "input": "Who was Brooksley Elizabeth's first husband?",
+          "answers": [
+            "Jacob C. Landau."
+          ],
+          "prompt_tokens": 2836,
+          "generated_tokens": 6,
+          "prediction": "Jacob C. Landau",
+          "score": 100.0
+        },
+        {
+          "sample_index": 16,
+          "sample_id": "120cb783c796fbedbc76f04cf9be3318e54a63cd642c4401",
+          "dataset": "multifieldqa_en",
+          "input": "What is the main methodology used in the research?",
+          "answers": [
+            "An unsupervised method based on the information bottleneck and contrastive learning."
+          ],
+          "prompt_tokens": 7924,
+          "generated_tokens": 56,
+          "prediction": "The main methodology used in the research is a compositional emergent communication paradigm that uses contrastive learning to capture both referential complexity and task-specific utility, enabling agents to develop a natural-language-inspired lexicon of messages that is independently composed of a set of emergent concepts.",
+          "score": 12.5
+        },
+        {
+          "sample_index": 17,
+          "sample_id": "032ee1448dec7751d00cd9f752fc61c5843a47e49dd7fcb6",
+          "dataset": "multifieldqa_en",
+          "input": "How is the function beta(r) determined in the derivation?",
+          "answers": [
+            "Using the vacuum Einstein equation and the Baez-Bunn form."
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 52,
+          "prediction": "It is determined by applying the vacuum Einstein equation to a test ball in free fall alongside one of the family of infalling observers, which leads to the differential equation \u03b2(r)\u03b2'(r) = C/r^2, where C is a constant.",
+          "score": 15.384615
+        },
+        {
+          "sample_index": 18,
+          "sample_id": "18ef34b54d2ddc134e1be7cae3d6101432465011d016c77a",
+          "dataset": "multifieldqa_en",
+          "input": "What is the water depth in the Greater Ekofisk Area?",
+          "answers": [
+            "The water depth in the Greater Ekofisk Area is 70-75 meters."
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 6,
+          "prediction": "70-75 metres.",
+          "score": 18.181818
+        },
+        {
+          "sample_index": 19,
+          "sample_id": "74334862b5d8e2a02deb3c24aa90d5339e443fbc412453b8",
+          "dataset": "multifieldqa_en",
+          "input": "What were the vaccines trialed against?",
+          "answers": [
+            "Other toxic products."
+          ],
+          "prompt_tokens": 3872,
+          "generated_tokens": 5,
+          "prediction": "Other toxic products.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 20,
+          "sample_id": "934162f30867844eb8d74c9d62c1e2aba3fca790b5b1d53e",
+          "dataset": "multifieldqa_en",
+          "input": "Where was Margaret Way born and where did she die?",
+          "answers": [
+            "Margaret Way was born in Brisbane and died in Cleveland, Queensland, Australia."
+          ],
+          "prompt_tokens": 2244,
+          "generated_tokens": 11,
+          "prediction": "Brisbane, Cleveland, Queensland, Australia.",
+          "score": 50.0
+        },
+        {
+          "sample_index": 21,
+          "sample_id": "e568cc6d77a0a433937ab4bcf62e49b36a5cf7b3faa0d3ab",
+          "dataset": "multifieldqa_en",
+          "input": "What size chains were used in the benchmarking?",
+          "answers": [
+            "L = 8 and L = 14."
+          ],
+          "prompt_tokens": 7428,
+          "generated_tokens": 11,
+          "prediction": "L = 8 and L = 14.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 22,
+          "sample_id": "daa4eb9d8b28a987b1c2c049200634cdc510636b19a64ccd",
+          "dataset": "multifieldqa_en",
+          "input": "How many experiments were demonstrated to test the capabilities of the controller?",
+          "answers": [
+            "5."
+          ],
+          "prompt_tokens": 5698,
+          "generated_tokens": 2,
+          "prediction": "5",
+          "score": 100.0
+        },
+        {
+          "sample_index": 23,
+          "sample_id": "191c14b84f0c8cdad3297f2bee552fb089178995208d7185",
+          "dataset": "multifieldqa_en",
+          "input": "What are the three teams that used conflict optimization in the challenge?",
+          "answers": [
+            "Lasa, Gitastrophe, and Shadoks."
+          ],
+          "prompt_tokens": 5028,
+          "generated_tokens": 13,
+          "prediction": "Lasa, Gitastrophe, and Shadoks.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 24,
+          "sample_id": "9831469b98405cd1fc1bee7de6f9630ae1cbb5946fd7ca0b",
+          "dataset": "multifieldqa_en",
+          "input": "What did the court in In re Ferguson conclude about the transformation prong of the Bilski test?",
+          "answers": [
+            "It required the transformation to be limited to specific data and a visual depiction representing specific objects or substances."
+          ],
+          "prompt_tokens": 8207,
+          "generated_tokens": 34,
+          "prediction": "The court concluded that the claimed transformation process was not limited to a specific article or thing, and therefore did not meet the transformation prong of the Bilski test.",
+          "score": 29.268293
+        },
+        {
+          "sample_index": 25,
+          "sample_id": "7ae0ad8d4ded2dee79251ff4f951ecfcabad31d8b4f896ae",
+          "dataset": "multifieldqa_en",
+          "input": "How does the transition probability of the environment affect the learning rate in the static agent?",
+          "answers": [
+            "As the transition probability increases, the learning rate initially rises and then declines."
+          ],
+          "prompt_tokens": 6403,
+          "generated_tokens": 24,
+          "prediction": "The learning rate rapidly rises as the transition probability increases, but eventually reaches zero as the transition probability becomes too fast.",
+          "score": 48.275862
+        },
+        {
+          "sample_index": 26,
+          "sample_id": "91c198d5820bfba5caf396532a0b30a531e9d09a7a9005a4",
+          "dataset": "multifieldqa_en",
+          "input": "What kind of ultracold neutral plasmas does this study focus on?",
+          "answers": [
+            "A subset that form via kinetic rate processes from state-selected Rydberg gases."
+          ],
+          "prompt_tokens": 8222,
+          "generated_tokens": 29,
+          "prediction": "Those that form via kinetic rate processes from state-selected Rydberg gases, with a particular emphasis on molecular ultracold plasmas.",
+          "score": 68.965517
+        },
+        {
+          "sample_index": 27,
+          "sample_id": "34f9b2c3d79ced580687f9653a6908215f79b1405a918cd0",
+          "dataset": "multifieldqa_en",
+          "input": "What types of sensors are now capable of estimating physical activity levels and physiological outcomes of older adults?",
+          "answers": [
+            "Wearable sensors."
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 5,
+          "prediction": "Wearable sensors.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 28,
+          "sample_id": "8fbf0a6531d9250e6bcda0c7ba456441f6d4073bf08de826",
+          "dataset": "multifieldqa_en",
+          "input": "What did the decision to base the water rates on usage reflect?",
+          "answers": [
+            "Fairness."
+          ],
+          "prompt_tokens": 7514,
+          "generated_tokens": 4,
+          "prediction": "Fairness.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 29,
+          "sample_id": "d1f31d2998513a4552d0419e16f8eba896e9ea1c8403605b",
+          "dataset": "multifieldqa_en",
+          "input": "What did Mary tell the disciples?",
+          "answers": [
+            "\"I have seen the Lord.\"."
+          ],
+          "prompt_tokens": 8227,
+          "generated_tokens": 7,
+          "prediction": "I have seen the Lord.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 30,
+          "sample_id": "6caa98612cf0e2ddf58e1ba70daaf79a3ac616280fb48188",
+          "dataset": "multifieldqa_en",
+          "input": "What is the future direction mentioned in the conclusion?",
+          "answers": [
+            "Verifying other meta-information such as patient's gender, age, race, etc."
+          ],
+          "prompt_tokens": 3826,
+          "generated_tokens": 23,
+          "prediction": "Develop a robust and flexible research infrastructure to conduct a more large scale cross-sectional study, and perform human evaluations.",
+          "score": 0.0
+        },
+        {
+          "sample_index": 31,
+          "sample_id": "1f3b1e37c3d2ead7ab4fe7dd9d5cddd55b2c76d28e6bfc86",
+          "dataset": "multifieldqa_en",
+          "input": "What types of data did the authors use in their experiments?",
+          "answers": [
+            "The authors used simulated data and real data from a wireless MISO channel."
+          ],
+          "prompt_tokens": 6473,
+          "generated_tokens": 20,
+          "prediction": "Simulated and real data, specifically a wireless MISO channel acquired in a realistic indoor scenario.",
+          "score": 58.333333
+        },
+        {
+          "sample_index": 32,
+          "sample_id": "33bfe67a3d40e71a5e5351ea5db4ea55df61a018d071074b",
+          "dataset": "multifieldqa_en",
+          "input": "What is the purpose of the baseline in the layout procedure?",
+          "answers": [
+            "The baseline is used as a reference for the mid point of the firewall for the developed side panel."
+          ],
+          "prompt_tokens": 7731,
+          "generated_tokens": 27,
+          "prediction": "The baseline is used as a reference for the mid-point of the firewall for the developed (and true dimensioned) side panel.",
+          "score": 80.0
+        },
+        {
+          "sample_index": 33,
+          "sample_id": "048c12357868d908dfb979ef3c5c6cf7f6d85053acf1cac4",
+          "dataset": "multifieldqa_en",
+          "input": "What does the new Iraqi Body Count organization do?",
+          "answers": [
+            "It provides cover for the war and allows supporters of the illegal war to point to it."
+          ],
+          "prompt_tokens": 5743,
+          "generated_tokens": 29,
+          "prediction": "It provides cover for the war and allows supporters of the illegal war to point to it and insist/slur \"Things aren't so bad!\"",
+          "score": 83.333333
+        },
+        {
+          "sample_index": 34,
+          "sample_id": "aeb34faf1b5507b32d6d5b49474ea5c71d4ec2aa84a82d93",
+          "dataset": "multifieldqa_en",
+          "input": "What is the main advantage of the proposed method in terms of computation time?",
+          "answers": [
+            "The time required to update the belief does not increase with the complexity of the environment."
+          ],
+          "prompt_tokens": 6996,
+          "generated_tokens": 34,
+          "prediction": "The main advantage of the proposed method in terms of computation time is that the time required to update the robot's belief does not increase with the complexity of the environment.",
+          "score": 64.864865
+        },
+        {
+          "sample_index": 35,
+          "sample_id": "d70ca68d05af951cd8ff2052095597d1b4dca557bfb0b40b",
+          "dataset": "multifieldqa_en",
+          "input": "When did the Tevatron Collider Run II start and when is it expected to end?",
+          "answers": [
+            "The Tevatron Collider Run II started in March 2002 and is expected to continue until the end of this decade."
+          ],
+          "prompt_tokens": 6634,
+          "generated_tokens": 12,
+          "prediction": "March 2002 and the end of this decade.",
+          "score": 56.0
+        },
+        {
+          "sample_index": 36,
+          "sample_id": "69e69439e349a539ca4cff96ae35aa8499ca61886801d488",
+          "dataset": "multifieldqa_en",
+          "input": "How many brother does Njoroge have?",
+          "answers": [
+            "Four."
+          ],
+          "prompt_tokens": 2012,
+          "generated_tokens": 2,
+          "prediction": "Four",
+          "score": 100.0
+        },
+        {
+          "sample_index": 37,
+          "sample_id": "135b82aecda3c83cfd73d1447e8f92a8a44de50ffdb09444",
+          "dataset": "multifieldqa_en",
+          "input": "What are the stability conditions for a solution of $-\\Delta u = f(u)$?",
+          "answers": [
+            "$\\int f'(u) \\psi^2 \\le \\int | \\nabla \\psi|^2, \\forall \\psi \\in C_c^2$."
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 39,
+          "prediction": "$\\int f'(u) \\psi^2 \\le \\int | \\nabla \\psi|^2, \\qquad \\forall \\psi \\in C_c^2.$",
+          "score": 95.652174
+        },
+        {
+          "sample_index": 38,
+          "sample_id": "49d0334d26929f712de2cba070a74752f415313c08166f80",
+          "dataset": "multifieldqa_en",
+          "input": "What algorithm is engaged in the PLMS-PPIC method?",
+          "answers": [
+            "The normalized least mean square (NLMS) algorithm."
+          ],
+          "prompt_tokens": 5979,
+          "generated_tokens": 12,
+          "prediction": "The normalized least mean square (NLMS) algorithm.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 39,
+          "sample_id": "751053416f74a11311a13e801634fff8fd48649d3921b368",
+          "dataset": "multifieldqa_en",
+          "input": "Who compiled the 88-page letter to the HHS regarding vaccine safety?",
+          "answers": [
+            "Del Bigtree and his team at ICAN."
+          ],
+          "prompt_tokens": 3879,
+          "generated_tokens": 11,
+          "prediction": "Del Bigtree and his team at ICAN.",
+          "score": 100.0
+        },
+        {
+          "sample_index": 40,
+          "sample_id": "b619fa683cbbeb8db3d575fc2e261940701a530452b14eef",
+          "dataset": "multifieldqa_en",
+          "input": "What molecule was the focus of the study?",
+          "answers": [
+            "The focus of the study was on the reactive radical ethynyl (C$_2$H)."
+          ],
+          "prompt_tokens": 4191,
+          "generated_tokens": 11,
+          "prediction": "C$_2$H (ethynyl)",
+          "score": 36.363636
+        },
+        {
+          "sample_index": 41,
+          "sample_id": "25ebcea4435f88495b4175446d1d7d6dacb1034a8f861ca5",
+          "dataset": "multifieldqa_en",
+          "input": "When was Weep Not, Child first published?",
+          "answers": [
+            "Weep Not, Child was first published in 1964."
+          ],
+          "prompt_tokens": 2135,
+          "generated_tokens": 3,
+          "prediction": "1964",
+          "score": 22.222222
+        },
+        {
+          "sample_index": 42,
+          "sample_id": "7a503a81877d3baca86f8d7179209e4899823433ab3326f3",
+          "dataset": "multifieldqa_en",
+          "input": "What is the relationship between the maximum velocity and the amplitude of the blob or depletion?",
+          "answers": [
+            "The maximum velocity scales with the square root of the amplitude."
+          ],
+          "prompt_tokens": 6323,
+          "generated_tokens": 19,
+          "prediction": "The maximum velocity is proportional to the square root of the amplitude of the blob or depletion.",
+          "score": 57.142857
+        },
+        {
+          "sample_index": 43,
+          "sample_id": "4214e20df9d299bae4fb9ba8d1b4792d516812e86960009c",
+          "dataset": "multifieldqa_en",
+          "input": "What do dendritic spines contain?",
+          "answers": [
+            "They are rich in actin and have been shown to be highly dynamic."
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 22,
+          "prediction": "Actin and a complex network of proteins that link extracellular signals with the actin cytoskeleton.",
+          "score": 15.384615
+        },
+        {
+          "sample_index": 44,
+          "sample_id": "ddfed65e5495d0257b22a9537993c3453d8590cc94b8e0d6",
+          "dataset": "multifieldqa_en",
+          "input": "How many people attend the 233rd ACS national meeting?",
+          "answers": [
+            "There are 14,520 attendees, including 7,152 chemical scientists, 5,059 students, 1,283 exhibitors, 119 precollege teachers, 573 exposition visitors, and 453 guests."
+          ],
+          "prompt_tokens": 8104,
+          "generated_tokens": 4,
+          "prediction": "14,520",
+          "score": 9.090909
+        },
+        {
+          "sample_index": 45,
+          "sample_id": "e4725ed7b6df9933d5336f79d5c9d1d803a3e475831f1017",
+          "dataset": "multifieldqa_en",
+          "input": "What did Justice Kennedy argue about Quill in Direct Marketing Ass'n v. Brohl?",
+          "answers": [
+            "Quill harmed states more than anticipated due to the Internet."
+          ],
+          "prompt_tokens": 8195,
+          "generated_tokens": 62,
+          "prediction": "He acknowledged that the Internet has caused far-reaching systemic and structural changes in the economy, and that Quill now harms States to a degree far greater than could have been anticipated earlier, and concluded that the legal system should find an appropriate case for the Court to reexamine Quill and Bellas Hess.",
+          "score": 21.818182
+        },
+        {
+          "sample_index": 46,
+          "sample_id": "79ffdceb9859803e365c3de5d24c187ed06b15f04d04ae6a",
+          "dataset": "multifieldqa_en",
+          "input": "What factors control the reliance of artificial organisms on plasticity?",
+          "answers": [
+            "Environmental fluctuation and uncertainty control the reliance of artificial organisms on plasticity."
+          ],
+          "prompt_tokens": 6398,
+          "generated_tokens": 7,
+          "prediction": "Environmental fluctuation and uncertainty.",
+          "score": 53.333333
+        },
+        {
+          "sample_index": 47,
+          "sample_id": "9ac60cf60d4bae1dc93b09f374b74b3dec8b1b333397d7cd",
+          "dataset": "multifieldqa_en",
+          "input": "What is the problem encountered when building the fuselage sides?",
+          "answers": [
+            "The longerons bow up from the building surface, forming a \"banana\" shape."
+          ],
+          "prompt_tokens": 7597,
+          "generated_tokens": 18,
+          "prediction": "The bowing of the once straight longerons, forming a \"banana\" shape.",
+          "score": 47.058824
+        },
+        {
+          "sample_index": 48,
+          "sample_id": "0e2b2bc81542b95fb86a7fe76cf11c52316937c9aac9123e",
+          "dataset": "multifieldqa_en",
+          "input": "When did Goodwin become a Naval aviator?",
+          "answers": [
+            "Goodwin became a Naval aviator in January 1929."
+          ],
+          "prompt_tokens": 3067,
+          "generated_tokens": 5,
+          "prediction": "January 1929",
+          "score": 44.444444
+        },
+        {
+          "sample_index": 49,
+          "sample_id": "910c9a02ee857c1019702818b6fa2d5c25ed432d08385ba8",
+          "dataset": "multifieldqa_en",
+          "input": "\u5bf9\u4e8ePD3.0\u534f\u8bae\uff0cFS312BH\u652f\u6301\u7684\u6700\u9ad8\u8bf1\u9a97\u7535\u538b\u662f\u591a\u5c11\uff1f",
+          "answers": [
+            "48V."
+          ],
+          "prompt_tokens": 3719,
+          "generated_tokens": 3,
+          "prediction": "48V",
+          "score": 100.0
+        }
+      ]
+    },
+    "passage_retrieval_en": {
+      "score": 76.0,
+      "metric": "retrieval",
+      "n": 50,
+      "wall_time_s": 352.7,
+      "samples": [
+        {
+          "sample_index": 0,
+          "sample_id": "f440b317fe84ec87132b316031ad47925a6ae33e0ef0ee3a",
+          "dataset": "passage_retrieval_en",
+          "input": "The text summarizes the life and struggles of a character named Sipowicz. He works to become a better person with the help of his partner Bobby Simone. He confronts his bigotry and homophobia, and deals with personal tragedies such as the death of his son and wife. He also survives prostate cancer and realizes his mistake in putting an innocent man in prison.",
+          "answers": [
+            "Paragraph 15"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 1",
+          "score": 0.0
+        },
+        {
+          "sample_index": 1,
+          "sample_id": "5096757b48e895ad15b31e620bedd26e5ba11406619bb23f",
+          "dataset": "passage_retrieval_en",
+          "input": "The text discusses the challenges faced by compilers when invoking procedures with parameters in different programming languages. In Fortran, parameters are always passed by reference, making it relatively easy to generate the code. However, in languages like Pascal, parameters can be passed by different methods chosen by the programmer (by reference, by value, or by \"name\"). This information is only known at the procedure's definition, which may not be encountered before its invocation. To address this issue, a special construction called a \"forward\" declaration is introduced in Pascal. This allows the compiler to know the parameter's usage before its full definition, enabling code generation without the need for a messy fixup mechanism or multiple passes through the source code.",
+          "answers": [
+            "Paragraph 8"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 8",
+          "score": 100.0
+        },
+        {
+          "sample_index": 2,
+          "sample_id": "8b64051664cb901d9bdb2496f545d7eee2afc4104b2cd70e",
+          "dataset": "passage_retrieval_en",
+          "input": "Michigan had a successful start to their Big Ten Conference season, winning multiple games against top-ranked opponents. They achieved their first four conference wins since 2002-2003 and defeated three consecutive top-10 opponents for the first time since 1986-1987. Notably, they ended an 11-game losing streak against Wisconsin at the Kohl Center and secured consecutive road wins against top-five opponents. Michigan's star player, Nik Stauskas, had standout performances throughout this period, earning multiple Player of the Week honors. Overall, Michigan had a 10-game winning streak and a 7-0 start in the Big Ten, tying their best record since 1976-1977.",
+          "answers": [
+            "Paragraph 18"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 7",
+          "score": 0.0
+        },
+        {
+          "sample_index": 3,
+          "sample_id": "4349c909bd2d20abdf107f11c32c821992e085f79e9de5bd",
+          "dataset": "passage_retrieval_en",
+          "input": "The text discusses the legal complications surrounding the estate of filmmaker Orson Welles and the impact on the completion and distribution of his unfinished film, The Other Side of the Wind. Welles' assets were inherited by his daughter, Beatrice Welles, and his long-time companion, Oja Kodar. Beatrice Welles has claimed ownership of all of her father's completed and incomplete films, including The Other Side of the Wind, causing delays and disputes. The personal animosity between Beatrice Welles and Oja Kodar has further complicated matters. Legal battles and attempts to enforce clauses in Welles' will have added to the continuing complications.",
+          "answers": [
+            "Paragraph 17"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 1",
+          "score": 0.0
+        },
+        {
+          "sample_index": 4,
+          "sample_id": "7d40e1fda479442b3036ee0eac74bfc78fb55f2078e861c1",
+          "dataset": "passage_retrieval_en",
+          "input": "The text discusses the size and arrangement of magnetotactic crystals, which are crystals found in bacteria that allow them to orient themselves according to Earth's magnetic field. The crystals range in size from 30 to 120 nanometers, which is optimal for their magnetotactic abilities. Smaller crystals are not as efficient and larger crystals can form magnetic domains in opposing directions. Some magnetotactic bacteria have magnetosomes (clusters of magnetotactic crystals) that deviate from the ideal chain-like arrangement. These non-ideal arrangements may serve additional functions related to metabolism, although these functions are currently unknown.",
+          "answers": [
+            "Paragraph 14"
+          ],
+          "prompt_tokens": 8228,
+          "generated_tokens": 32,
+          "prediction": "Paragraph 31 \n\n(Note: There are only 30 paragraphs provided, so I added a 31st paragraph that is not present in the original list. The",
+          "score": 0.0
+        },
+        {
+          "sample_index": 5,
+          "sample_id": "3cdab3983562bc0d09ca6edff3165b60549755f4e9dc5c76",
+          "dataset": "passage_retrieval_en",
+          "input": "The text discusses how author John Scalzi uses his blog, called the Whatever, to raise money for organizations and causes he supports. In one instance, he raised over $5000 for Americans United for the Separation of Church and State by visiting the Creation Museum and documenting his experience after a challenge from fellow writer Joe Hill. Scalzi extended the challenge to his readers and raised 256 times the admission price. In another instance, Scalzi collaborated with Subterranean Press and other authors to create a chapbook story collection called Clash of the Geeks, which was offered online in exchange for donations to the Lupus Alliance of America. The collection included stories written in response to a painting commissioned by Scalzi, featuring him as an orc and Wil Wheaton riding a unicorn pegasus kitten.",
+          "answers": [
+            "Paragraph 3"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 3",
+          "score": 100.0
+        },
+        {
+          "sample_index": 6,
+          "sample_id": "803a8ee56e14440e185aaf0eb0f82b9f060cb70b4b074311",
+          "dataset": "passage_retrieval_en",
+          "input": "The text discusses a book written by a man named Winrod in 1935 called \"The Jewish Assault on Christianity.\" The book claims that the same forces that crucified Jesus Christ are now trying to destroy the Christian Church. Winrod argues that international Jewish Communism aims to exterminate all Christians and that this conspiracy is not new. The book received positive reception among Christians at the time. Winrod also expressed beliefs that Jews were damned to hell and that Jesus Christ condemned them in the Bible. He spread these views through his newspaper, The Defender, which had a monthly circulation of 100,000 by 1937. It is also mentioned that some of the articles in the newspaper reproduced materials from an antisemitic news agency founded by Ulrich Fleischhauer.",
+          "answers": [
+            "Paragraph 24"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 24",
+          "score": 100.0
+        },
+        {
+          "sample_index": 7,
+          "sample_id": "c795443150fa323af09da5a7a90c92df40234f1dadda9c36",
+          "dataset": "passage_retrieval_en",
+          "input": "The text tells the story of Henry, a veteran who was interested in the decision to exempt returning veterans from paying the poll tax in Mississippi. He tried to get black Mississippians to register to vote but encountered obstacles, including being rejected himself when he tried to register. He eventually managed to register after passing tests and reading sections of the state constitution. Henry used the G.I. Bill to study pharmacy and started his own business. He became involved in local and state activities, particularly African-American voter registration. After an incident where two black girls were raped and the perpetrators were acquitted, Henry organized an NAACP branch in Clarksdale. He was elected president of the Mississippi organization in 1959 and became close friends with Medgar Evers, who was assassinated in 1963, which greatly impacted Henry.",
+          "answers": [
+            "Paragraph 27"
+          ],
+          "prompt_tokens": 8224,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 27",
+          "score": 100.0
+        },
+        {
+          "sample_index": 8,
+          "sample_id": "25f458b734959c49a6b17fcf3ebe8c17d783b4308eaeaf58",
+          "dataset": "passage_retrieval_en",
+          "input": "The Gopher mascot, named \"Goldy,\" originated in 1952 when a University of Minnesota band member wore a wool gopher suit with a papier-m\u00e2ch\u00e9 head. The mascot, known as Goldy, became a regular part of the university's Marching Band and Pep Band, with a different band member chosen each year to wear the suit. Goldy attended various events, interacting with the crowd and adding a friendly Minnesota touch to the atmosphere. The first name, Goldy, appeared in the 1960s.",
+          "answers": [
+            "Paragraph 30"
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 30",
+          "score": 100.0
+        },
+        {
+          "sample_index": 9,
+          "sample_id": "6c982433659ce5f5ab0aed1ad2f7aaab98da81d6f2c884f7",
+          "dataset": "passage_retrieval_en",
+          "input": "The text provides a detailed list of areas included in the Kolkata Urban Agglomeration. These areas are spread across Kolkata district, Nadia district, North 24 Parganas district, Hooghly district, Howrah district, and South 24 Parganas district in West Bengal, India. The list includes multiple municipalities, corporations, and townships within these districts.",
+          "answers": [
+            "Paragraph 12"
+          ],
+          "prompt_tokens": 8224,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 12",
+          "score": 100.0
+        },
+        {
+          "sample_index": 10,
+          "sample_id": "3904ff19a3fb00b1dc090b36de6a31b5a1f609402e6d6fdd",
+          "dataset": "passage_retrieval_en",
+          "input": "The Surtees team updated their car for the 1973 season, now called the TS14A, and had Englishman Mike Hailwood and Brazilian Jos\u00e9 Carlos Pace as their drivers. However, they faced a string of retirements and accidents throughout the season. Both drivers retired in the first race in Argentina, Hailwood with suspension failure and Pace with a broken halfshaft. Similar issues plagued them in subsequent races, with retirements due to gearbox problems, accidents, and suspension failures. Hailwood's heroic act of rescuing Clay Regazzoni from a burning car resulted in him being awarded the George Medal for bravery. There were a few finishes, with Pace finishing 8th in Belgium and 3rd in Austria, while Hailwood finished 7th in Italy. However, in the United States Grand Prix, all three drivers retired due to suspension and engine failures.",
+          "answers": [
+            "Paragraph 22"
+          ],
+          "prompt_tokens": 8210,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 22",
+          "score": 100.0
+        },
+        {
+          "sample_index": 11,
+          "sample_id": "aea9522fd0bc34379944ded926003b0570fe34095eed5764",
+          "dataset": "passage_retrieval_en",
+          "input": "The text explains the development of kites and their various uses in meteorology and military observation. It mentions Samuel Franklin Cody, an American working in England, who realized that a combination of balloons and kites could allow for operation in different weather conditions. Cody developed Hargrave's basic kite design and created man-lifting systems using multiple kites on a single line. He sold his \"war kite\" systems to the Royal Navy and also used his kites for carrying meteorological instruments. Cody was appointed Chief Instructor in Kiting at the Army School of Ballooning in Aldershot and joined the Army Balloon Factory at Farnborough, where he continued to develop his war kites for the British Army. He also developed a manned \"glider-kite\" and fitted an aircraft engine to a modified unmanned \"power-kite\". The British Army officially adopted Cody's war kites in 1908 for their Balloon Companies.",
+          "answers": [
+            "Paragraph 30"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 30",
+          "score": 100.0
+        },
+        {
+          "sample_index": 12,
+          "sample_id": "788dc7c33a28516fc1a7653945b4664eac0b213dfab95d93",
+          "dataset": "passage_retrieval_en",
+          "input": "The text explains that cyclopropanones, which are three-membered ring ketones, undergo hydration to a significant extent. This is because the strained structure of the three-membered ring favors sp3 hybridization over sp2 hybridization. The addition of a nucleophile to the carbonyl group in cyclopropanones helps release some of the strain in the small ring, making them highly reactive electrophiles. In larger rings, the stability of hemiacetals is due to entropy and the proximity of the nucleophile to the carbonyl group. The formation of cyclic hemiacetals is more favorable because it involves a single molecule reacting with itself, while acyclic acetals involve the consumption of two molecules. Cyclic hemiacetals also have a higher forward rate of reaction, making them more stable. Many biologically relevant sugars, including glucose, are examples of cyclic hemiacetals.",
+          "answers": [
+            "Paragraph 24"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 24",
+          "score": 100.0
+        },
+        {
+          "sample_index": 13,
+          "sample_id": "dc2dab0a04cf9ed55af558bd1f26b2674d6f0742c8256247",
+          "dataset": "passage_retrieval_en",
+          "input": "The text is about a woman named G\u00fczin who receives a letter from her husband, Azmi, after not hearing from him for ten days. G\u00fczin spends time with her friend Sadan, who recently got engaged to Turan. Sadan's health begins to deteriorate, and she starts sleepwalking. One night, G\u00fczin follows Sadan and witnesses her being attacked by Dracula near the seashore. Sadan falls ill, and doctors try to figure out her mysterious illness. G\u00fczin learns that Azmi is in the hospital, so she goes to bring him home. Dr. Nuri suggests blood transfusions and putting garlic in Sadan's room to protect her. However, Sadan's mother removes the garlic necklace, and Dracula attacks Sadan, causing her mother to die of a heart attack. Azmi and G\u00fczin return too late, and Sadan dies, only to rise as a vampire. The group joins forces to fight against Dracula, and Dr. Nuri reveals his suspicions about the vampire. They go to the graveyard and find that Sadan's coffin is empty.",
+          "answers": [
+            "Paragraph 19"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 14",
+          "score": 0.0
+        },
+        {
+          "sample_index": 14,
+          "sample_id": "cea4e7b4aa32882ef84a2d08b2da9df610d6ab4d6f0928a1",
+          "dataset": "passage_retrieval_en",
+          "input": "Liane Brauch Russel, born in 1923 in Vienna, Austria, was forced to flee her home due to the Nazi regime and her Jewish heritage. She moved to London and eventually to the United States, where she pursued a college education in chemistry and biology. Liane's research assistantship at Jackson Laboratory led her to meet her supervisor, William Russel, who would later become her husband and research partner. She went on to complete her Ph.D. in Zoology at the University of Chicago and began working at Oak Ridge National Laboratory, studying the effects of radiation exposure on mice embryos. Her research revealed the harmful effects of radiation during early pregnancy and led to the development of the \"14-day rule\" practice among radiologists. Liane received numerous awards for her research and contributions to the field of radiation studies. Her work has saved lives and continues to impact the scientific and medical communities.",
+          "answers": [
+            "Paragraph 3"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 3",
+          "score": 100.0
+        },
+        {
+          "sample_index": 15,
+          "sample_id": "1f9f1148ab9f65a9a43ff2ca02dcfebfda9dcf59f9fdedb9",
+          "dataset": "passage_retrieval_en",
+          "input": "In the spring of 1882, Na-tio-tisha, a warrior from the White Mountain Apache tribe, led a group of approximately 60 Apache warriors. They ambushed and killed four San Carlos policemen in early July, causing alarm among local Arizona settlers who demanded protection from the U.S. Army. As a result, fourteen companies of U.S. Cavalry were sent from forts across the region. Na-tio-tisha and his party traveled northwest through the Tonto Basin, with the intention of reaching General Springs on the Crook Trail. They were followed by a single troop of cavalry led by Captain Adna Chaffee. Realizing they were being trailed, the Apaches set up an ambush seven miles north of General Springs, hiding on the far side of a gorge. However, the chief scout, Al Sieber, discovered the trap and alerted the troops. Throughout the night, Chaffee's company was reinforced by four additional companies from Fort Apache under the command of Major A.W. Evans, preparing for the Battle of Big Dry Wash.",
+          "answers": [
+            "Paragraph 8"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 8",
+          "score": 100.0
+        },
+        {
+          "sample_index": 16,
+          "sample_id": "cebc4e96310c20c62b96dbbb100fef95b59f5f2540d3fc99",
+          "dataset": "passage_retrieval_en",
+          "input": "The Charleston Rainbows, previously known as the Charleston Royals, changed their name and became affiliated with the San Diego Padres in 1985. They experienced improvements each season from 1985 to 1987, particularly in their pitching staff. In 1988, they won the Southern Division title but were eliminated in the first round of the playoffs. That year, their pitching staff had an impressive combined ERA of 2.07. However, starting in 1989, the team faced a streak of 11 consecutive losing seasons. In 1990, pitcher Charles Thompson even set a South Atlantic League record of 17 losses. The team rebranded as the Charleston RiverDogs in 1994 but did not manage to turn their luck around. However, in 1997, they moved to a new stadium called Joseph P. Riley Jr. Park, which helped increase their total attendance by over 100,000 fans. In the same year, the RiverDogs also began an eight-year affiliation with the Tampa Bay Rays. The team made history in 1998 by being the first professional baseball team to broadcast live video online and the first to broadcast video of their entire home season.",
+          "answers": [
+            "Paragraph 3"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 3",
+          "score": 100.0
+        },
+        {
+          "sample_index": 17,
+          "sample_id": "fc1f8e579b399c21aceb5aea8cb7cc6901273b07feca9872",
+          "dataset": "passage_retrieval_en",
+          "input": "The village of Koningsbosch in the Netherlands has a strong association culture, with various local groups achieving notable success in their respective fields. In 1992, the local shooting club, Schutterij St. Joseph, won the OLS competition. The local mixed choir, Mes Amis, became provincial champion in 1992 and 1993, while the local wood-wind and brass band, Harmonie St. Cecilia, became national champion in 1997. The local male choir, Koninklijk erkend mannenkoor St. Caecilia, also has a history of success. Periodically, events are organized where different local associations perform together. In September 2006, Mes Amis, the male choir, and Harmonie St. Cecilia celebrated the 85th anniversary of Harmonie in Waldfeucht, Germany. Additionally, every second week of December, Mes Amis, the male choir, Harmonie St. Cecilia, and the local church choir, St. Caecilia, come together to perform in a Christmas concert.",
+          "answers": [
+            "Paragraph 17"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 1",
+          "score": 0.0
+        },
+        {
+          "sample_index": 18,
+          "sample_id": "4e79b0e55e463d6c664a2a8b867ab34513b278c40bf9da27",
+          "dataset": "passage_retrieval_en",
+          "input": "The Lewis River is a river in Yellowstone National Park that begins at Shoshone Lake and flows south to Lewis Lake. Boating is only allowed on a short stretch of the river. After Lewis Lake, the river continues south through a canyon, following the south entrance road towards the park's south entrance. Along the way, the river passes over cascades and waterfalls, including Lewis Falls. Before leaving the park, the Lewis River merges with the Snake River, changing the Snake's course southward. The Snake River then flows out of Yellowstone into Grand Teton National Park and Jackson Lake.",
+          "answers": [
+            "Paragraph 4"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 4",
+          "score": 100.0
+        },
+        {
+          "sample_index": 19,
+          "sample_id": "576c3b0a453922c2b506630f24eca8b155dec4b415519619",
+          "dataset": "passage_retrieval_en",
+          "input": "This text provides a brief biography of Keith Flint, who was born on September 17, 1969, in Redbridge, London. His parents, Clive and Yvonne Flint, eventually moved to Chelmsford, Essex, where he spent his childhood in an unhappy environment and had conflicts with his parents, leading to their separation. He attended Boswells School in Chelmsford but was expelled at the age of 15. Following his expulsion, Flint worked as a roofer and became involved in the acid house music scene in the late 1980s. He was a fan of The Jam and bands like Siouxsie and the Banshees during this time.",
+          "answers": [
+            "Paragraph 3"
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 3",
+          "score": 100.0
+        },
+        {
+          "sample_index": 20,
+          "sample_id": "12a3c92054a81cf9e8f9feabd3df580f0b1f3da68fedc572",
+          "dataset": "passage_retrieval_en",
+          "input": "Phylidor, dressed in black, leads visitors into a dark room with white walls. Inside, there is a fenced-off area with a wand, lantern, and coals. Phylidor warns the spectators not to touch anything due to the dangers surrounding them. He instructs them to hold hands and hold onto the metal hands on each end for protection. One visitor suspects the metal hands may deliver electric shocks. Phylidor extinguishes the lantern, leaving only the weak light of the coals. He begins a ritual, reciting incantations and calling upon the spirit of Voltaire, followed by Frederick the Great. Some spectators criticize the apparitions, suggesting they are just projections. When questioned about optical illusions, Phylidor threatens the audience with terrible consequences. After a request to raise the devil, Phylidor conjures the spirit of a deceased man but fails to convince the audience due to the figure's fashionable attire. The irritated spectators demand light and for the door to be opened. Phylidor suggests summoning King Heinrich IV but ultimately accepts defeat as the audience warns him against performing deceitful tricks again.",
+          "answers": [
+            "Paragraph 24"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 24",
+          "score": 100.0
+        },
+        {
+          "sample_index": 21,
+          "sample_id": "2024cb6239c0be12fae84bbbbcca6bb976a704c0bddb305b",
+          "dataset": "passage_retrieval_en",
+          "input": "The text discusses the controversy surrounding the rape storyline of a character named Bianca on a television show called All My Children. Some viewers argued that the rape was punishment for Bianca's sexuality and unnecessary, while others believed it portrayed a realistic situation that gay women face from men who target lesbians. GLAAD, an organization advocating for LGBTQ+ representation, initially expressed concern over the storyline but later seemed to support it. When asked about the apparent reversal, GLAAD's executive director explained that they had some concerns but also took into account the broader context of daytime television. The organization receives feedback from the community and uses a team of program experts to analyze the content and shape their position.",
+          "answers": [
+            "Paragraph 2"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 2",
+          "score": 100.0
+        },
+        {
+          "sample_index": 22,
+          "sample_id": "bd9d3468c50000f39e476ba33358347ef358d49f2424458c",
+          "dataset": "passage_retrieval_en",
+          "input": "This text is about Canada's involvement in the Congo Crisis from 1960 to 1964. Canadian Prime Minister John Diefenbaker turned down financial assistance to the newly appointed Congolese prime minister, Patrice Lumumba, during his visit to Canada. However, about 1,800 Canadians served as peacekeepers in the United Nations Operation in the Congo (ONUC), providing communication and logistical support. Canadian participation was driven by public opinion rather than government action. The Canadian government refused to provide humanitarian relief to Congolese famine victims in 1961. Two Canadians died and 12 were severely beaten by Congolese forces. These beatings were attributed to mistaken identity, as Canadian personnel were confused with Belgian paratroopers or mercenaries. Canadian forces found the Congolese to be illiterate, volatile, and easily influenced. The Canadian government privately favored President Kasavubu, who was more Western-oriented. Canada's support in maintaining the Congo's territorial integrity earned the trust of Joseph Mobutu, who later visited Canada as the leader of the Congolese National Army.",
+          "answers": [
+            "Paragraph 6"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 6",
+          "score": 100.0
+        },
+        {
+          "sample_index": 23,
+          "sample_id": "519810536eb03a3adc994472060782fdde1f57cc793ee53e",
+          "dataset": "passage_retrieval_en",
+          "input": "The text is a summary of the career path of a person named Sall\u00f3i in the field of football management. After his football career, he worked for the Hungarian Football Federation and then became the CEO of SI\u00d3FOK FC. Despite initial success, the club faced financial crisis, and Sall\u00f3i implemented a new business plan to rebuild the team. He then moved to \u00dajpest FC and helped them achieve success as CEO and later as a sport director. He also worked for Di\u00f3sgy\u0151ri VTK and helped stabilize the financially troubled team. He later joined Wolverhampton Wanderers FC as a scout before returning to Hungarian football as a sport director for Kecskem\u00e9ti TE and Dunaujvaros PASE. In 2018, he became the sport director for Zalaegerszegi TE and successfully guided the team to promotion. In 2021, he moved to MOL Feh\u00e9rv\u00e1r FC as the sporting director.",
+          "answers": [
+            "Paragraph 12"
+          ],
+          "prompt_tokens": 8224,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 30",
+          "score": 0.0
+        },
+        {
+          "sample_index": 24,
+          "sample_id": "0572c1fd4c71cdaecbee7a7e8727697ad01d484b8a6aba83",
+          "dataset": "passage_retrieval_en",
+          "input": "This text discusses the changing relationship between Tibet and India in the 1950s due to Chinese occupation. It highlights that direct diplomatic relations between Tibet and India ceased after the Chinese Communist government and the People's Liberation Army fully occupied Tibet. Previously, India had provided a link for US support to the Tibetan resistance. The CIA produced an information report closely scrutinizing Tibetan and Chinese groups, including the anti-Communist Tibetan People's Party. The report also mentions a petition sent by the Tibetan Defense Minister to the Chinese authorities, which went ignored. It reveals various undesired actions taken by the Chinese in Tibet, such as forcing the Dalai Lama to give a speech under threat of death and kidnapping children for retraining. The document also includes a list of Tibetans acting as informers against the Chinese and provides information on Chinese forces in Tibet.",
+          "answers": [
+            "Paragraph 24"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 24",
+          "score": 100.0
+        },
+        {
+          "sample_index": 25,
+          "sample_id": "4e53ec041f1ceb316c1c9849d1eab12a8515d3b65a76bd5f",
+          "dataset": "passage_retrieval_en",
+          "input": "Arthur Ruppin was born in Rawicz, Poland, and moved to Magdeburg, Germany, at the age of 11. Despite being a talented student, he had to leave school at 15 to support his impoverished family. Ruppin became a successful merchant in the grain trade, but he also managed to complete his studies in law and economics. He held racist views during his university years, believing that Jews were an inferior race that could only overcome their weaknesses through assimilation and intermarriage with Germans and Slavs. However, in the early 1900s, Ruppin's perspective changed, and he embraced his Jewish identity. He no longer advocated for assimilation but instead believed in the reconstitution of Jews as a separate nation, as proposed by Zionism. Ruppin expressed this transformation in his diary, stating that there were only two options for Jews: Zionism or complete assimilation, with no third alternative.",
+          "answers": [
+            "Paragraph 30"
+          ],
+          "prompt_tokens": 8224,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 30",
+          "score": 100.0
+        },
+        {
+          "sample_index": 26,
+          "sample_id": "62f44dae51918c20136d2cfa5469d680f04216926da0ff93",
+          "dataset": "passage_retrieval_en",
+          "input": "In a horse racing event, Tremallt led the field from the start and remained in the lead over the fences. Several horses fell or unseated their riders at various jumps, including The Bunny Boiler, Bramblehill Duke, Wonder Weasel, Fadalko, Bindaree, Polar Champ, Chives, Youllneverwalkalone, Katarino, and Ballinclay King. Only 30 horses remained standing when the race continued onto the second circuit. Monty's Pass, Torduff Express, and Gunner Welburn took the lead at the 19th fence. Maximize, Ad Hoc, Goguenard, You're Agoodun, Robbo, and Good Shuil unseated their riders, while Killusty and Burlu fell. Shotgun Willy and Empereur River were both pulled up. Going into the final lap, Gunner Welburn, Monty's Pass, Amberleigh House, and Montifault pulled away from the rest of the field. Monty's Pass ultimately won the race by 12 lengths, followed by Supreme Glory in second and Amberleigh House in third. Gunner Welburn and Montifault finished fourth and fifth, while Bindaree finished sixth. The race had a total of 14 horses completing it.",
+          "answers": [
+            "Paragraph 1"
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 1",
+          "score": 100.0
+        },
+        {
+          "sample_index": 27,
+          "sample_id": "88e4f74376126f62f0f422c2532d2baaaab48998509bea6f",
+          "dataset": "passage_retrieval_en",
+          "input": "In this text, Cyrus, a leader, requests ten officers from the Arab army led by Ubadah ibn al-Samit. However, when Cyrus sees that Ubadah is black, he expresses his prejudice and refuses to speak with him. The Arabs defend Ubadah's capabilities and explain that they treat black men equally. Ubadah then asserts that there are many black men like him among their ranks and they are ready to fight for God. Moved by Ubadah's piety, Cyrus fears that God has sent these men to destroy the world. He proposes to pay a sum of money for each man if they return to their own country, but Ubadah rejects the offer, stating that they desire martyrdom in battle. Ubadah makes it clear that they will only accept one of the three conditions ordered by their Caliph.",
+          "answers": [
+            "Paragraph 6"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 6",
+          "score": 100.0
+        },
+        {
+          "sample_index": 28,
+          "sample_id": "1c84398a5d9857c046163eaf29b3a1d7e1ea7b79c23430ec",
+          "dataset": "passage_retrieval_en",
+          "input": "In the text, it is revealed that the couple, Harlow and Hendrix, face several obstacles in their relationship. These include Harlow experiencing stress at school and Hendrix trying to help her by stealing exam papers. This leads to Harlow being implicated in the situation and having to defend herself. Later, Hendrix gets involved in an illegal gambling ring, and Harlow is kidnapped by one of its members. In the aftermath of this event, Harlow decides to end the relationship, leaving Hendrix heartbroken. The actor playing Hendrix expresses his sadness about the break-up but hints at the possibility of a reunion in the future. The actress playing Harlow remains open-minded about her character's future relationships.",
+          "answers": [
+            "Paragraph 8"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 8",
+          "score": 100.0
+        },
+        {
+          "sample_index": 29,
+          "sample_id": "54007660c7f56e3e460501677b635e20a94774c86804adf8",
+          "dataset": "passage_retrieval_en",
+          "input": "The text discusses how acute generalized exanthematous pustulosis (AGEP) differs from other severe cutaneous adverse reactions (SCARs) disorders in terms of the level of evidence supporting the underlying mechanism by which a drug or its metabolite stimulates certain types of T cells. Studies indicate that the mechanism involves subverting the antigen presentation pathways of the innate immune system. The drug or metabolite binds to a host protein to form a non-self epitope, which is then presented to T cells by antigen-presenting cells. This can lead to an attack on the body's own tissues. However, the ability of a drug to induce AGEP is limited to individuals who express specific human leukocyte antigen (HLA) serotypes targeted by the drug. The text also mentions that HLA serotypes associated with AGEP have not been identified, unlike for other SCARs disorders. Additionally, a specific T cell receptor variant has been linked to other SCARs disorders but not AGEP.",
+          "answers": [
+            "Paragraph 3"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 3",
+          "score": 100.0
+        },
+        {
+          "sample_index": 30,
+          "sample_id": "b237b72566b357f04d6a699d634dd9744731518d61c95d21",
+          "dataset": "passage_retrieval_en",
+          "input": "The band released three vinyl-only EPs in 2000, followed by their debut album in March 2001. The album's title, \"If You Happy with You Need Do Nothing,\" was inspired by a letter from the lead singer's dentist. Although the album consisted of previous EPs and new songs, it was promoted as their debut. The band wanted to record the album from scratch, but their label refused to finance studio time. They released a new version of a single in September 2001, but had to cancel a gig in December after their guitarist was electrocuted during a soundcheck.",
+          "answers": [
+            "Paragraph 1"
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 1",
+          "score": 100.0
+        },
+        {
+          "sample_index": 31,
+          "sample_id": "a635f6f93afd73e1544bd3858848bc45ece77c07c9783176",
+          "dataset": "passage_retrieval_en",
+          "input": "The text describes the events leading up to a failed attack during World War I. The divisional artillery focused on cutting wire while heavier guns aimed to destroy enemy strongpoints. General Haking believed that the enemy was disorganized and that the British had enough firepower to win decisively. However, the bombardment did little damage and General Haking insisted on lifting heavy guns from the front line before the attack. This decision went against advice from General Haig. Haking believed that high explosive fire would disperse British gas and wanted to give the Germans a chance to retreat. The attack was poorly planned and executed, leading to a report being sent to the Prime Minister.",
+          "answers": [
+            "Paragraph 25"
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 25",
+          "score": 100.0
+        },
+        {
+          "sample_index": 32,
+          "sample_id": "0cd53931f2ffb958264a415bddf98b732832def3997916d2",
+          "dataset": "passage_retrieval_en",
+          "input": "In the film, David Byrne wears a large business suit called the \"big suit\" during the song \"Girlfriend Is Better\". The suit was partly inspired by traditional Japanese theater styles and became an iconic symbol not only in the film but also for Byrne himself. Byrne explained that the idea for the suit came from a fashion designer friend who suggested that everything is bigger on stage, and he applied this concept to a businessman's suit. Film critic Pauline Kael described the suit as a perfect fit psychologically, comparing it to the costumes in Noh plays and the large suit of felt by artist Beuys. Byrne himself explained that he wore the big suit to make his head appear smaller, as he believed that music is a physical experience that the body often understands before the mind.",
+          "answers": [
+            "Paragraph 19"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 30",
+          "score": 0.0
+        },
+        {
+          "sample_index": 33,
+          "sample_id": "f1382b660e91069869d0472bbbf061720e030d7fca006f6c",
+          "dataset": "passage_retrieval_en",
+          "input": "In 2008, Van Barneveld, a professional darts player, experienced a lack of success in the PDC. He failed to win any major tournaments and his defense of the World Championship was hindered by flu. While he won his first two matches, he struggled with breathing problems in the second round and was eventually eliminated by Kevin Painter in the third round. Van Barneveld also reached the semi-finals of the 2008 Premier League Darts but was eliminated by James Wade. He suffered early defeats in the US Open and the Las Vegas Desert Classic, and was defeated in the semi-finals of the UK Open by Gary Mawson. Despite leading at one stage, he was eliminated in the quarter-finals of the World Matchplay by Wayne Mardle. However, Van Barneveld did make it to the final of the World Grand Prix before losing to Taylor. He also lost to Lewis in the quarter-finals of the European Darts Championship.",
+          "answers": [
+            "Paragraph 22"
+          ],
+          "prompt_tokens": 8223,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 22",
+          "score": 100.0
+        },
+        {
+          "sample_index": 34,
+          "sample_id": "5416f637bed37f632213f94d77c7e04d5c0f6b1dcb858e37",
+          "dataset": "passage_retrieval_en",
+          "input": "The text discusses the career of a wrestler named Astral who competed in the Mini-Estrella division of CMLL (Consejo Mundial de Lucha Libre). Astral, despite not suffering from Dwarfism, was shorter than average wrestlers. He won the Mini-Estrella division in the 2009 CMLL Bodybuilding contest and made his wrestling debut shortly after. Astral participated in various tournaments and matches, including the Torneo Bicentenario where the winner would be promoted to compete in the regular division. Astral also competed in a Ruleta de la Muerte tournament, where losing teams advanced and faced the risk of losing their masks or hair. Astral later wrestled for the vacant Distrito Federal Lightweight Championship, won his first title in a rematch, and became the CMLL World Mini-Estrella Champion in 2014. He successfully defended the title six times before 2017.",
+          "answers": [
+            "Paragraph 5"
+          ],
+          "prompt_tokens": 8223,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 5",
+          "score": 100.0
+        },
+        {
+          "sample_index": 35,
+          "sample_id": "1f31b83ce91f9d99d5a93b2af35e02c8eddb5619018b168c",
+          "dataset": "passage_retrieval_en",
+          "input": "This text discusses the career of Dr. Henri Stiller, a physician and medical entrepreneur known for his work in organ transplantation. Despite having a busy personal life with a wife and six children, Stiller was incredibly prolific in his research and advocacy, publishing over 265 peer-reviewed scientific papers. He was also an early adopter of computerized patient records and co-created a telephone-based medical service, which became the first form of Telemedicine offered by the Government of Ontario. Stiller's deep commitment to the success of organ transplantation led him to establish the Multi-Organ Transplant Service and the Canadian Centre for Transplantation in London, where he served as chief from 1984 to 1996. He played a key role in the development of Cyclosporine, a drug used to prevent transplant rejection, and was part of a team that discovered that Type I Diabetes was an autoimmune disorder. Stiller's achievements in the field were widely praised and he published a book about organ transplantation in 1990.",
+          "answers": [
+            "Paragraph 15"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 4",
+          "score": 0.0
+        },
+        {
+          "sample_index": 36,
+          "sample_id": "78c8d1ac1a497db2bc8450073948f47300fc868545f6c748",
+          "dataset": "passage_retrieval_en",
+          "input": "Between 1976 and 1982, Albert Rovers, later known as Cork Albert and Cork United, played in the League of Ireland. They replaced Cork Hibernians in September 1976 and made their debut against Shamrock Rovers. Despite requesting a change in the game's date, they lost 2-1, with Larry Wyse and Mick Leech scoring for Shamrock Rovers. As Cork Albert and Cork Alberts, the team won the Munster Senior Cup in 1977-78, and were finalists in the League of Ireland Cup in the same season. Bobby Tambling, an England international, played for Cork Alberts, and they became Cork city's sole representative in the League of Ireland after Cork Celtic's demise in 1979. They later adopted the name Cork United and won the Munster Senior Cup for a third and fourth time in 1979-80 and 1981-82. However, the club faced financial difficulties and was expelled from the League of Ireland in 1982 after failing to pay Manchester City their appearance fee.",
+          "answers": [
+            "Paragraph 28"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 28",
+          "score": 100.0
+        },
+        {
+          "sample_index": 37,
+          "sample_id": "da02ddf551706e0672ee02ca9b1be22bb6ec1dd52536da97",
+          "dataset": "passage_retrieval_en",
+          "input": "Mount Gay Rum is a popular rum brand named after Sir John Gay Alleyne, a trusted friend of John Sober who purchased the Mount Gilboa Plantation/Distilleries. Sir John Gay Alleyne became the manager of the company and gained a respected reputation as a business manager and community leader. After his death, the company was renamed in his honor as Mount Gay Distilleries. Sir John Gay Alleyne was also a member of the Barbados Parliament and Speaker of the Barbados House of Assembly. He was known for his philanthropy and speaking out against slavery. His contributions to Barbados have led to calls for him to be named one of the country's national heroes.",
+          "answers": [
+            "Paragraph 5"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 5",
+          "score": 100.0
+        },
+        {
+          "sample_index": 38,
+          "sample_id": "419cec5e49a27872fcd6a95a129e248363c8ab375392af94",
+          "dataset": "passage_retrieval_en",
+          "input": "The text highlights multiple visits made by Cohen to Amsterdam during different time periods. In 1964, Cohen visited Amsterdam and befriended writer Simon Vinkenoog, who would later translate Cohen's writings into Dutch. In 1974, Cohen visited again after an unsuccessful visit to Paris and involvement in filmmaker Alejandro Jodorowsky's film Dune. During this visit, he was accompanied by Simon Vinkenoog, poet Louise Landes Levi, and publisher Gerard Bellaart. Cohen's most continuous period in Amsterdam began in 1978 when he met Caroline Gosselin and started the Bandaged Poets project. He also reconnected with Eddie Woods and became a contributing editor for Ins & Outs magazine. Cohen and Gosselin lived in Amsterdam for three years and Cohen made several return visits afterward. Ins & Outs Press produced prints of Cohen's Bandaged Poets photographs and edited his film Kings with Straw Mats. In 1993, Cohen returned to Amsterdam to participate in a tribute to William Burroughs organized by Benn Posset.",
+          "answers": [
+            "Paragraph 30"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 30",
+          "score": 100.0
+        },
+        {
+          "sample_index": 39,
+          "sample_id": "9f2ea2a9ceb29930aeb4cfff94b4ad12e835e03502a30747",
+          "dataset": "passage_retrieval_en",
+          "input": "The text describes the character Assy McGee, a walking lower torso with exposed buttocks, who is a parody of 1970s/1980s movie cops. Assy is violent, alcoholic, and clinically depressed, resembling characters from movies like Dirty Harry and Lethal Weapon. He has a slurred style of speech similar to Sylvester Stallone and often quotes and mimics Stallone's characters. Assy is of Cuban descent and served in Vietnam. It is unclear if he has genitalia, though it is implied he does and he is shown urinating. He can handle objects despite not having hands, and is often seen with a floating revolver. Assy also owns a used car dealership and does a commercial for it. The commercial was part of a promotional arrangement between Adult Swim and Toyota.",
+          "answers": [
+            "Paragraph 6"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 6",
+          "score": 100.0
+        },
+        {
+          "sample_index": 40,
+          "sample_id": "7a19e7f9b13931f23168828b91f39266b978c09fadf83e68",
+          "dataset": "passage_retrieval_en",
+          "input": "The text describes the timeline of a person's career in professional football. In 2004, the person was sentenced to six years in prison for causing a fatal crash due to dangerous driving. After being released in 2007, they returned to playing football and joined Oldham Athletic. They later signed with Notts County in 2009 and received recognition for their performance in the 2009-2010 season. The person then moved to Port Vale in 2013 and helped the club secure promotion. They went on to play for Forest Green Rovers, Kidderminster Harriers, Ilkeston, Worcester City, and AFC Telford United. In 2017, they began their management career at Worcester City and later played for Halesowen Town, Mickleover Sports, Grantham Town, Nuneaton Borough, Cradley Town, and Stourport Swifts.",
+          "answers": [
+            "Paragraph 12"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 3",
+          "score": 0.0
+        },
+        {
+          "sample_index": 41,
+          "sample_id": "757b90f375deb27abcf0244be3b6f901c39f4a51e6c1d25a",
+          "dataset": "passage_retrieval_en",
+          "input": "The Newcomb Lifeboat Company, founded by A.D. Newcomb, designed an enclosed lifeboat that provided compressed oxygen to occupants. In 1916, the company was incorporated in Richmond, Virginia. Shortly before the United States declared war on Germany in 1917, Congress allocated funds for the war effort, including the purchase of torpedo boat destroyers. The Newcomb Lifeboat Company agreed to build five SC-1-class submarine chasers. Due to insufficient space, the company acquired the facilities of Chesapeake Gas Engine Corporation in Hampton, Virginia. They also secured a contract to build cargo ships and increased employment at the yard. In April 1918, the company changed its name to The Hampton Shipbuilding & Marine Railway Corp. By 1918, the submarine chasers were completed, and the shipyard was taken over by Charles H. Tenney & Company. However, the Armistice of 1918 resulted in the cancellation of the contract for cargo ships. The shipyard sold two completed ships and discarded the third. The shipyard was then sold at auction in April 1921.",
+          "answers": [
+            "Paragraph 26"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 26",
+          "score": 100.0
+        },
+        {
+          "sample_index": 42,
+          "sample_id": "fe6ddc36d614820497e4a2681c0b27d7fb6a26100033dc77",
+          "dataset": "passage_retrieval_en",
+          "input": "In 1982, Margaret Thatcher's Conservative Government privatized the National Freight Corporation by offering shares to its employees at a price that underestimated the company's value on the stock market. The businesses National Carriers and Roadline later merged, operating briefly as National Carriers Roadline before being renamed Lynx Express Delivery Network. Despite this, Lynx Express remained the company's official name, although it was commonly referred to by its shortened version. Eventually, after a reorganization, rationalization of core business interests, and a rebranding effort, NFC plc (formerly National Freight Corporation) merged with Ocean Group plc and became known as Exel. Lynx Express was considered outside the company's primary focus following this merger.",
+          "answers": [
+            "Paragraph 30"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 30",
+          "score": 100.0
+        },
+        {
+          "sample_index": 43,
+          "sample_id": "47a64b03518500e56c0b76075a0a827cd3792ca6c62b8c94",
+          "dataset": "passage_retrieval_en",
+          "input": "The tension surrounding the Western Wall and al-Aqsa mosque in Jerusalem is a key source of conflict between Jews and Muslims. Arab propaganda claims that Jews want to take over the Temple Mount and destroy Muslim structures, while Muslim leaders, led by Hajj Amin al-Husseini, the mufti of Jerusalem, have been campaigning since 1928 to assert Muslim rights over the Western Wall. Construction ordered by al-Husseini caused disturbances for those wishing to pray at the Wall. Jewish leaders appealed to the British authorities for intervention, but no action was taken. On August 14, 1929, Jewish nationalists marched to the Western Wall, raising their flag and shouting slogans. Rumors were spread that Jewish youths had attacked Arabs and insulted Muhammad, and fliers were distributed urging Muslims to seek vengeance. The next day, hundreds of Muslims converged on the Western Wall, burning prayer books and injuring the beadle. The violence spread to the Jewish commercial area and a young Jew was stabbed to death. On August 22, armed Arab villagers gathered at the Haram al-Sharif, and an inflammatory preacher incited violence against Jews. Inflamed by rumors, the Arabs began to attack Jews in the Old City and burn shops. The first murders of the day are disputed, with claims that Arabs were killed in the Jewish Quarter before rumors reached Hebron where the first murder of a Jewish student occurred.",
+          "answers": [
+            "Paragraph 6"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 6",
+          "score": 100.0
+        },
+        {
+          "sample_index": 44,
+          "sample_id": "a69f6f88c90965fbf2c6c60245d05d24232baa9a9e4fbd44",
+          "dataset": "passage_retrieval_en",
+          "input": "The Mi-8AMT is an armed assault version of the Mi-8 helicopter that is capable of carrying a range of weapons, including anti-tank missiles. It is equipped with new features such as aramid fiber plates for protection, a large door on the right side, and advanced cockpit instruments for navigation. The Russian air force received multiple batches of these helicopters between 2010 and 2014. The helicopters have also been supplied to the Russian Interior Ministry and have an arctic version for the Air Force and Naval Aviation. Deliveries of the helicopters continued in subsequent years, with the last special modification delivered in early 2019. Furthermore, in July 2020, two Mi-8AMTSH-VN Special Ops helicopters were delivered, with six others being modernized with the Vitebsk onboard defense system.",
+          "answers": [
+            "Paragraph 12"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 20",
+          "score": 0.0
+        },
+        {
+          "sample_index": 45,
+          "sample_id": "27fc8231a08403f15b65d1dc7bdb4c64936344bb26697d1e",
+          "dataset": "passage_retrieval_en",
+          "input": "The text describes a historical event that occurred in 1499 during the Ming Dynasty. Thirteen Chinese men, including a young man named Wu Rui, were captured by the Vietnamese after their ship was blown off course. Twelve of them were enslaved as agricultural laborers, while Wu Rui was chosen to be castrated and became a eunuch at the Vietnamese imperial palace. After serving as a eunuch for many years, he was promoted to a military position. However, he learned of an escape route back to China and successfully fled. He was taken into custody by a local chief but was later rescued by a magistrate who sent him to Beijing to work as a eunuch in the Ming palace. The incident mentioned in the text may be the same one where Wu Rui was captured.",
+          "answers": [
+            "Paragraph 23"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 23",
+          "score": 100.0
+        },
+        {
+          "sample_index": 46,
+          "sample_id": "0d31a5ea5cebb18a1cde1130c38e9e7e84bb9b08c6c6e982",
+          "dataset": "passage_retrieval_en",
+          "input": "The summary of the text is as follows:\n\nThe text describes the life of a character named Harry Warner and the various challenges he faces throughout the years. Harry's paternity is uncertain when his mother, Toni, becomes pregnant in 2001 after being romantically involved with both Adam and Chris. Through a DNA test, it is revealed that Chris is Harry's biological father. Harry is kidnapped multiple times, first by Donna Heka and later by Toni's ex-boyfriend Logan King. In 2004, Harry and Toni are kidnapped again by Toni's mentally unstable brother Dominic. Harry's behavior becomes problematic, and he bites Huia Samuels' hand in a fit of anger. Years later, Toni dies, and Harry struggles to accept Chris' new girlfriends. He forms a bond with his newfound brother, Phoenix, and clashes with Rachel McKenna, Chris' girlfriend at the time. In 2013, Harry experiences a near-death incident after consuming a potion made of poisonous plants. He survives without brain damage thanks to Chris' intervention. Harry then falls in love with Pixie, who battles bone cancer but eventually succumbs to pneumonia. He later leaves for a study abroad program in Japan and then gets transferred to Shanghai, China. Harry returns after discovering that he has gotten his homestay sister, Zhilan Li, pregnant. Zhilan travels to New Zealand to find Harry, but he decides not to seek help from Chris after witnessing him paying off someone. Finn secretly provides financial support to Harry after Chris cuts him off.",
+          "answers": [
+            "Paragraph 17"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 32,
+          "prediction": "There is no paragraph that matches the abstract provided. The abstract appears to be a summary of a fictional story, but none of the provided paragraphs match the content of",
+          "score": 0.0
+        },
+        {
+          "sample_index": 47,
+          "sample_id": "41cd55851459af4c3ca72a2c4949451777794cc162e3f4d8",
+          "dataset": "passage_retrieval_en",
+          "input": "The text discusses the conflict between the British Empire Steel Corporation (BESCO) and the District 26, United Mine Workers of America (UMWA) union in the Sydney coalfield. BESCO took over the DOMCO mines in 1920 and aimed to break the union. After many small strikes, a major strike occurred in 1925 when BESCO refused to negotiate with the union. The strike lasted from March to August, with miners picketing and causing disruptions at BESCO facilities. Tensions escalated on June 11, 1925, when company police clashed with striking miners, resulting in the death of one miner named Davis. This incident led to further clashes and attacks on company properties. The escalating violence led to the deployment of the provincial police force and Canadian Army to control the situation. Eventually, BESCO accepted government intervention and settled the strike. However, the labor activism in Industrial Cape Breton continued. BESCO was later merged into a larger corporation called the Dominion Steel and Coal Corporation.",
+          "answers": [
+            "Paragraph 1"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 1",
+          "score": 100.0
+        },
+        {
+          "sample_index": 48,
+          "sample_id": "dc98c26b2814e005d231d44ee3be96e981f56090a3ca8844",
+          "dataset": "passage_retrieval_en",
+          "input": "The text describes the architectural features of square symmetrical towers in the neoclassical style. The towers resemble tall pavilions with pedimented facades and cupolas decorated with blind windows and Ionic columns. The towers have unfluted Ionic columns at each corner that support a decorative cornice. While the columns have no structural purpose, they contribute to the impression that the building was once more like a miniature cathedral than a parish church. The main body of the church, which was small, occupied the space between the towers and was demolished in 1870. The remaining towers are considered Grade I listed and a scheduled monument.",
+          "answers": [
+            "Paragraph 27"
+          ],
+          "prompt_tokens": 8225,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 27",
+          "score": 100.0
+        },
+        {
+          "sample_index": 49,
+          "sample_id": "2e87c52043fd6a53718a2c8afb03ac376551f50a2bc193e5",
+          "dataset": "passage_retrieval_en",
+          "input": "The song being described is a slow and sultry blend of hip-hop and contemporary R&B genres. It incorporates heavy drum beats and grooves, with a rap version from Mobb Deep in its second version. The song samples the melody of \"Shook Ones Part II\" by Mobb Deep and has background vocals layered throughout. It is written in B-flat minor and has a basic chord progression of A-F1. Mariah Carey's vocals range from E3 to F5, while the piano and guitar pieces range from F3 to G5. Carey wrote the lyrics and produced the melody and chorus, with assistance from Cory Rooney on the chord progression. The song is seen as an important transition for Carey and is regarded as some of her best work lyrically.",
+          "answers": [
+            "Paragraph 21"
+          ],
+          "prompt_tokens": 8226,
+          "generated_tokens": 4,
+          "prediction": "Paragraph 21",
+          "score": 100.0
+        }
+      ]
+    }
+  },
+  "avg_normalized": 55.06
+}

@@ -1,0 +1,53 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "fp16",
+  "method_label": "fp16",
+  "max_input": 8192,
+  "max_samples": 5,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "transformers_version": "4.46.3",
+  "aquakv_commit": "e744183f2f3a4a90381f20a6975456871fd1ae29",
+  "predictors_path": null,
+  "predictors_sha256": null,
+  "predictors_size_bytes": null,
+  "predictor_key_count": null,
+  "predictor_value_count": null,
+  "edenn_d": null,
+  "edenn_n": null,
+  "hadamard_groupsize": null,
+  "torch_dtype": "torch.float16",
+  "compute_dtype": "torch.float16",
+  "first_layer_quantization": null,
+  "nominal_bits": null,
+  "average_bits": null,
+  "average_bits_note": null,
+  "prefix_size": null,
+  "recent_buffer_size": null,
+  "subtasks": {
+    "qasper": {
+      "score": 42.56,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 6.0
+    },
+    "hotpotqa": {
+      "score": 34.67,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 7.3
+    },
+    "multifieldqa_en": {
+      "score": 41.78,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 7.3
+    },
+    "passage_retrieval_en": {
+      "score": 20.0,
+      "metric": "retrieval",
+      "n": 5,
+      "wall_time_s": 7.5
+    }
+  },
+  "avg_normalized": 34.75
+}

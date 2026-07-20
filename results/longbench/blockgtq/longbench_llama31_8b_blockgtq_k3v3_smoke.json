@@ -1,0 +1,36 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "Block-GTQ-K3V3",
+  "k_bits": 3.0,
+  "v_bits": 3,
+  "max_input": 8192,
+  "max_samples": 5,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "subtasks": {
+    "qasper": {
+      "score": 44.86,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 14.6
+    },
+    "hotpotqa": {
+      "score": 32.67,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 8.8
+    },
+    "multifieldqa_en": {
+      "score": 41.61,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 12.6
+    },
+    "passage_retrieval_en": {
+      "score": 20.0,
+      "metric": "retrieval",
+      "n": 5,
+      "wall_time_s": 15.4
+    }
+  },
+  "avg_normalized": 34.78
+}

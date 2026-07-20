@@ -1,0 +1,71 @@
+diff --git a/aquakv/quantizers.py b/aquakv/quantizers.py
+index ac71216..6400c6a 100644
+--- a/aquakv/quantizers.py
++++ b/aquakv/quantizers.py
+@@ -9,6 +9,29 @@ from optimum.quanto import MaxOptimizer, qint2, qint4, quantize_weight
+ from collections import namedtuple
+ from functools import partial
+ 
++
++def _assert_finite(name: str, tensor: torch.Tensor) -> None:
++    finite = torch.isfinite(tensor)
++    if bool(finite.all()):
++        return
++    nan_count = torch.isnan(tensor).sum().item()
++    inf_count = torch.isinf(tensor).sum().item()
++    finite_values = tensor[finite].float()
++    if finite_values.numel():
++        min_value = finite_values.min().item()
++        max_value = finite_values.max().item()
++        mean_value = finite_values.mean().item()
++        std_value = finite_values.std(unbiased=False).item()
++    else:
++        min_value = max_value = mean_value = std_value = float("nan")
++    raise ValueError(
++        f"Non-finite HIGGS tensor {name}: "
++        f"shape={tuple(tensor.shape)} dtype={tensor.dtype} device={tensor.device} "
++        f"min={min_value} max={max_value} mean={mean_value} std={std_value} "
++        f"nan_count={nan_count} inf_count={inf_count}"
++    )
++
++
+ class QuantizerBase:
+     QuantizedState = TypeVar('QuantizedState')
+ 
+@@ -49,12 +72,18 @@ class HiggsQuantizer(QuantizerBase):
+         channel_size = x.shape[1]
+         assert channel_size == self.channel_size, "channel size from __init__ does not match the channel size of quantize argument. Make sure you create HiggsQuantizer with correct channel size"
+         device = x.device
++        _assert_finite("quantize input", x)
+         x = x.to(dtype=torch.float32)
+         x = pad_to_block(x, [1], self.hadamard_groupsize)
+         mult = x.shape[1] // self.hadamard_groupsize
+         x = x.reshape(-1, mult, self.hadamard_groupsize)
+         scales = torch.linalg.norm(x, axis=-1) # [B, mult]
+-        x = hadamard_transform(x) / scales[:, :, None]
++        _assert_finite("scales", scales)
++        x = hadamard_transform(x)
++        _assert_finite("after hadamard", x)
++        scale_denominator = torch.where(scales > 0, scales, torch.ones_like(scales))
++        x = x / scale_denominator[:, :, None]
++        _assert_finite("after normalization", x)
+ 
+         x = pad_to_block(x, [2], self.edenn_d).reshape(batch_size, mult, -1, self.edenn_d)
+ 
+@@ -78,13 +107,16 @@ class HiggsQuantizer(QuantizerBase):
+         scales = quantized.scales
+         device = scales.device
+         x = self.grid(device=device)[idx.int()].flatten(start_dim=2)  # [b, mult, C / mult / d, d] -> [b, mult, C / mult]
++        _assert_finite("dequantize grid lookup", x)
+ 
+         # Cut the padded values
+         x = x[..., :self.hadamard_groupsize]
+ 
+         x = (x * scales.unsqueeze(dim=2)).half()  # [b, mult, C / mult] * [b, mult, 1]
++        _assert_finite("after scaling", x)
+         
+         x = hadamard_transform(x, scale=self.hadamard_scale).flatten(start_dim=1)  # [b, mult, C / mult] => [b, C]
++        _assert_finite("after inverse hadamard", x)
+         
+         return x[:, :self.channel_size]
+ 

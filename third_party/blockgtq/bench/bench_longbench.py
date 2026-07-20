@@ -1,4 +1,4 @@
-"""LongBench-EN evaluation with Block-GTQ KV-cache compression.
+"""LongBench-EN evaluation with selectable KV-cache quantization.
 
 Public port of the research LongBench runner: uses
 ``blockgtq.unaccelerated.patch_model_kv`` (pure-torch Block-GTQ on K +
@@ -44,6 +44,7 @@ from bench.longbench_config import (
     DEFAULT_INPUT_CAP, LONGBENCH_PIN,
 )
 from bench._longbench_scorer import score_subtask
+from blockgtq.tq import TurboQuantMSE
 from blockgtq.unaccelerated import (
     build_unaccelerated_quantizers, patch_model_kv, unpatch_model_kv,
 )
@@ -58,6 +59,12 @@ RESULTS_DIR.mkdir(exist_ok=True, parents=True)
 
 # Subtasks where upstream pred.py skips the chat-template wrapper.
 _SKIP_CHAT = {"trec", "triviaqa", "samsum", "lsht", "lcc", "repobench-p"}
+
+
+class IdentityQuantizer:
+    @torch.no_grad()
+    def compress_decompress(self, x):
+        return x
 
 
 def load_subtask(subtask, max_samples=None, offset=0):
@@ -129,35 +136,79 @@ def run_subtask(model, tokenizer, device, subtask, max_new, max_input,
     return sc
 
 
+def build_uniform_tq_k_quantizers(n_layers, nkv, hd, k_bits, device):
+    """Build the existing full-head uniform TQ-MSE quantizers for K."""
+    dev = torch.device(device)
+    return [
+        [TurboQuantMSE(d=hd, bit_width=k_bits, seed=42 + hi, device=dev)
+         for hi in range(nkv)]
+        for _ in range(n_layers)
+    ]
+
+
+def build_uniform_tq_v_quantizers(n_layers, nkv, hd, v_bits, device):
+    """Build the existing full-head uniform TQ-MSE quantizers for V."""
+    dev = torch.device(device)
+    return [
+        [TurboQuantMSE(d=hd, bit_width=v_bits, seed=1000 + hi, device=dev)
+         for hi in range(nkv)]
+        for _ in range(n_layers)
+    ]
+
+
+def build_uniform_tq_quantizers(n_layers, nkv, hd, k_bits, v_bits, device):
+    """Build the existing full-head uniform TQ-MSE quantizers for K and V."""
+    return (
+        build_uniform_tq_k_quantizers(n_layers, nkv, hd, k_bits, device),
+        build_uniform_tq_v_quantizers(n_layers, nkv, hd, v_bits, device),
+    )
+
+
+def build_identity_quantizers(n_layers, nkv):
+    return [[IdentityQuantizer() for _ in range(nkv)] for _ in range(n_layers)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="meta-llama/Llama-3.1-8B-Instruct")
     ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--method", choices=("fp16", "tq_mse", "block_gtq"),
+                    default="block_gtq",
+                    help="KV-cache method (default: block_gtq).")
     ap.add_argument("--calib-cache", default=None,
                     help="Path to the .pt from examples/build_calib_cache.py "
-                         "(required unless --fp16).")
+                         "(required only for --method block_gtq).")
     ap.add_argument("--k-bits", type=float, default=3.0,
-                    help="Average K bits/dim (allocated non-uniformly).")
+                    help="K bits/dim (uniform for tq_mse; average for block_gtq).")
     ap.add_argument("--v-bits", type=int, default=3)
+    ap.add_argument("--tq-target", choices=("kv", "k_only", "v_only"),
+                    default="kv",
+                    help="TQ-MSE quantization target; only valid with --method tq_mse.")
     ap.add_argument("--subtasks", nargs="+", default=list(SUBTASKS),
                     choices=sorted(PROMPT_TEMPLATES))
     ap.add_argument("--max-samples", type=int, default=None,
                     help="Cap samples per subtask (smoke / quick validation).")
     ap.add_argument("--max-input", type=int, default=DEFAULT_INPUT_CAP)
     ap.add_argument("--fp16", action="store_true",
-                    help="Score the uncompressed fp16 baseline (no patching).")
+                    help="Legacy alias for --method fp16.")
     ap.add_argument("--out-tag", default=None)
     args = ap.parse_args()
 
-    if not args.fp16 and not args.calib_cache:
-        ap.error("--calib-cache is required unless --fp16")
+    selected_method = "fp16" if args.fp16 else args.method
+    if selected_method == "block_gtq" and not args.calib_cache:
+        ap.error("--calib-cache is required for --method block_gtq")
+    if selected_method != "tq_mse" and args.tq_target != "kv":
+        ap.error("--tq-target is only valid with --method tq_mse")
+    if (selected_method == "tq_mse" and args.tq_target in ("kv", "k_only")
+            and int(args.k_bits) != args.k_bits):
+        ap.error("--method tq_mse requires integer --k-bits when quantizing K")
 
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     model = AutoModelForCausalLM.from_pretrained(
         args.model, torch_dtype=torch.float16, trust_remote_code=True,
-        attn_implementation="flash_attention_2").to(args.device).eval()
+        attn_implementation="sdpa").to(args.device).eval()
     cfg = model.config
     hd = getattr(cfg, "head_dim", cfg.hidden_size // cfg.num_attention_heads)
     nkv = getattr(cfg, "num_key_value_heads", cfg.num_attention_heads)
@@ -166,7 +217,25 @@ def main():
 
     method = "fp16"
     hooks = None
-    if not args.fp16:
+    if selected_method == "tq_mse":
+        k_bits = int(args.k_bits) if args.tq_target in ("kv", "k_only") else None
+        kq = vq = None
+        if args.tq_target in ("kv", "k_only"):
+            kq = build_uniform_tq_k_quantizers(
+                n_layers, nkv, hd, k_bits, args.device)
+        if args.tq_target in ("kv", "v_only"):
+            vq = build_uniform_tq_v_quantizers(
+                n_layers, nkv, hd, args.v_bits, args.device)
+        if args.tq_target == "k_only":
+            vq = build_identity_quantizers(n_layers, nkv)
+            method = f"TQ-MSE-K{k_bits}VFP16"
+        elif args.tq_target == "v_only":
+            kq = build_identity_quantizers(n_layers, nkv)
+            method = f"TQ-MSE-KFP16V{args.v_bits}"
+        else:
+            method = f"TQ-MSE-K{k_bits}V{args.v_bits}"
+        hooks = patch_model_kv(model, kq, vq, hd, nkv)
+    elif selected_method == "block_gtq":
         # Build Block-GTQ (K) + TurboQuant-MSE (V) per (layer, head) from the
         # calib cache, then patch. calib_q holds all GQA query heads as samples;
         # calib_k is pre-RoPE — exactly what the unaccelerated patch expects.

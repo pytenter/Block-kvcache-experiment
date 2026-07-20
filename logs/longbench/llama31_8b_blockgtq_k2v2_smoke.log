@@ -1,0 +1,266 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:01<04:55,  1.02s/it]Loading weights:   7%|▋         | 21/291 [00:01<00:10, 25.43it/s]Loading weights:  14%|█▎        | 40/291 [00:01<00:05, 49.58it/s]Loading weights:  19%|█▉        | 55/291 [00:01<00:04, 50.43it/s]Loading weights:  23%|██▎       | 66/291 [00:01<00:04, 50.97it/s]Loading weights:  26%|██▌       | 75/291 [00:01<00:04, 50.32it/s]Loading weights:  29%|██▊       | 83/291 [00:02<00:04, 47.13it/s]Loading weights:  31%|███       | 90/291 [00:02<00:04, 50.03it/s]Loading weights:  33%|███▎      | 97/291 [00:02<00:04, 45.64it/s]Loading weights:  35%|███▌      | 103/291 [00:02<00:03, 47.63it/s]Loading weights:  38%|███▊      | 112/291 [00:02<00:03, 48.45it/s]Loading weights:  41%|████      | 118/291 [00:02<00:03, 50.16it/s]Loading weights:  43%|████▎     | 124/291 [00:02<00:03, 50.63it/s]Loading weights:  45%|████▍     | 130/291 [00:03<00:03, 43.99it/s]Loading weights:  48%|████▊     | 139/291 [00:03<00:04, 37.85it/s]Loading weights:  51%|█████     | 148/291 [00:03<00:03, 46.75it/s]Loading weights:  53%|█████▎    | 154/291 [00:03<00:02, 46.63it/s]Loading weights:  55%|█████▍    | 160/291 [00:03<00:03, 41.69it/s]Loading weights:  59%|█████▉    | 171/291 [00:03<00:02, 55.46it/s]Loading weights:  61%|██████    | 178/291 [00:04<00:02, 42.15it/s]Loading weights:  64%|██████▎   | 185/291 [00:04<00:02, 46.88it/s]Loading weights:  66%|██████▋   | 193/291 [00:04<00:02, 45.07it/s]Loading weights:  69%|██████▉   | 202/291 [00:04<00:01, 51.79it/s]Loading weights:  73%|███████▎  | 211/291 [00:04<00:01, 49.25it/s]Loading weights:  75%|███████▍  | 217/291 [00:04<00:01, 50.91it/s]Loading weights:  77%|███████▋  | 223/291 [00:05<00:01, 44.18it/s]Loading weights:  79%|███████▊  | 229/291 [00:05<00:01, 40.28it/s]Loading weights:  80%|████████  | 234/291 [00:05<00:01, 41.74it/s]Loading weights:  85%|████████▍ | 247/291 [00:05<00:00, 50.27it/s]Loading weights:  87%|████████▋ | 253/291 [00:05<00:00, 50.46it/s]Loading weights:  90%|█████████ | 263/291 [00:05<00:00, 52.77it/s]Loading weights:  92%|█████████▏| 269/291 [00:06<00:00, 44.17it/s]Loading weights:  95%|█████████▍| 276/291 [00:06<00:00, 47.64it/s]Loading weights:  97%|█████████▋| 283/291 [00:06<00:00, 44.90it/s]Loading weights: 100%|██████████| 291/291 [00:06<00:00, 45.38it/s]
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 8, 2: 48, 3: 8}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 47, 3: 7, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 8, 2: 48, 3: 8}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 8, 2: 48, 3: 8}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 6, 2: 53, 3: 4, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 7, 2: 51, 3: 5, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 49, 3: 6, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 4, 2: 56, 3: 4}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 10, 2: 44, 3: 10}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 11, 2: 42, 3: 11}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 10, 2: 44, 3: 10}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 13, 2: 38, 3: 13}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 15, 2: 34, 3: 15}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 11, 2: 42, 3: 11}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 14, 2: 36, 3: 14}
+  BlockGTQ: eff=2.00b/d, grps=3(low=0,high=3), dist={1: 10, 2: 44, 3: 10}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 49, 3: 3, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 17, 2: 33, 3: 12, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 37, 3: 9, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 47, 3: 1, 4: 5}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 23, 2: 19, 3: 21, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 46, 3: 3, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 17, 2: 33, 3: 12, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 47, 3: 7, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 24, 2: 21, 3: 14, 4: 5}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 19, 2: 28, 3: 16, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 43, 3: 9, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 24, 2: 21, 3: 16, 4: 1, 5: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 46, 3: 3, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 45, 3: 8, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 36, 3: 12, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 49, 3: 6, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 39, 3: 8, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 38, 3: 7, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 17, 2: 33, 3: 12, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 48, 3: 5, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 6, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 19, 2: 29, 3: 14, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 49, 3: 3, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 7, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 6, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 23, 2: 21, 3: 17, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 18, 2: 31, 3: 12, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 43, 3: 9, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 51, 3: 2, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 20, 2: 29, 3: 10, 4: 5}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 16, 2: 36, 3: 9, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 7, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 22, 2: 24, 3: 15, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 24, 2: 23, 3: 12, 4: 3, 5: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 34, 3: 13, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 49, 3: 3, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 47, 3: 4, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 50, 3: 4, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 43, 3: 6, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 18, 2: 31, 3: 13, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 13, 2: 41, 3: 8, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 38, 3: 10, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 33, 3: 11, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 48, 3: 5, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 14, 2: 39, 3: 9, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 45, 3: 8, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 38, 3: 7, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 37, 3: 9, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 45, 3: 8, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 18, 2: 32, 3: 11, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 7, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 35, 3: 10, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 37, 3: 12, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 7, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 20, 2: 26, 3: 17, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 39, 3: 8, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 39, 3: 8, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 50, 3: 4, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 36, 3: 11, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 37, 3: 9, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 40, 3: 6, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 48, 3: 5, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 36, 3: 12, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 48, 3: 5, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 8, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 38, 3: 10, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 15, 2: 37, 3: 10, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 6, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 33, 3: 11, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 7, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 40, 3: 9, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 51, 3: 2, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 11, 2: 45, 3: 6, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 8, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 43, 3: 6, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 18, 2: 32, 3: 11, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 14, 2: 39, 3: 9, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 15, 2: 37, 3: 10, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 14, 2: 39, 3: 9, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 20, 2: 26, 3: 16, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 18, 2: 30, 3: 14, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 22, 2: 23, 3: 16, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 33, 3: 11, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 21, 2: 25, 3: 15, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 43, 3: 6, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 7, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 32, 3: 13, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 34, 3: 12, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 17, 2: 34, 3: 10, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 18, 2: 30, 3: 14, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 37, 3: 9, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 18, 2: 31, 3: 12, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 18, 2: 31, 3: 12, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 23, 2: 20, 3: 19, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 19, 2: 30, 3: 11, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 34, 3: 12, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 36, 3: 8, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 32, 3: 14, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 8, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 35, 3: 10, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 15, 2: 37, 3: 10, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 36, 3: 8, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 41, 3: 10, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 33, 3: 11, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 17, 2: 34, 3: 10, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 44, 3: 4, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 6, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 40, 3: 9, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 47, 3: 4, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 23, 2: 21, 3: 17, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 6, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 37, 3: 9, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 42, 3: 5, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 22, 2: 24, 3: 14, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 34, 3: 13, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 10, 2: 47, 3: 5, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 21, 2: 25, 3: 15, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 51, 3: 2, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 6, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 18, 2: 30, 3: 14, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 39, 3: 8, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 42, 3: 5, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 43, 3: 6, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 12, 2: 43, 3: 7, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 43, 3: 6, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 50, 3: 5, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 23, 2: 22, 3: 15, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 9, 2: 49, 3: 4, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 48, 3: 6, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 19, 2: 29, 3: 13, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 49, 3: 3, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 43, 3: 6, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 24, 2: 19, 3: 18, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 45, 3: 8, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 42, 3: 5, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 39, 3: 8, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 43, 3: 6, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 35, 3: 7, 4: 5}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 39, 3: 8, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 13, 2: 41, 3: 8, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 24, 2: 19, 3: 18, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 39, 3: 8, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 50, 3: 5, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 7, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 36, 3: 8, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 7, 2: 52, 3: 4, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 35, 3: 10, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 12, 2: 44, 3: 5, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 40, 3: 6, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 10, 2: 47, 3: 5, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 49, 3: 3, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 38, 3: 10, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 34, 3: 12, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 8, 2: 51, 3: 3, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 50, 3: 5, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 14, 2: 39, 3: 9, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 40, 3: 9, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 34, 3: 9, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 16, 2: 37, 3: 6, 4: 5}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 23, 2: 21, 3: 17, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 19, 2: 30, 3: 12, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 6, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 21, 2: 27, 3: 11, 4: 5}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 40, 3: 9, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 21, 2: 27, 3: 11, 4: 5}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 50, 3: 5, 5: 1}
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 21, 2: 26, 3: 14, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 9, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 14, 2: 39, 3: 9, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 40, 3: 10, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 48, 3: 6, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 43, 3: 6, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 22, 2: 23, 3: 16, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 6, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 12, 2: 43, 3: 7, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 7, 2: 52, 3: 3, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 33, 3: 11, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 6, 2: 54, 3: 3, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 25, 2: 19, 3: 15, 4: 5}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 36, 3: 11, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 6, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 6, 2: 53, 3: 4, 4: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 21, 2: 26, 3: 13, 4: 4}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 46, 3: 7, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 48, 3: 5, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 50, 3: 4, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 17, 2: 32, 3: 13, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 12, 2: 43, 3: 7, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 14, 2: 39, 3: 8, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 10, 2: 47, 3: 5, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 8, 2: 51, 3: 3, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 8, 2: 51, 3: 3, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 7, 2: 52, 3: 4, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 9, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 44, 3: 8, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 9, 2: 49, 3: 4, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 18, 2: 31, 3: 12, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 26, 2: 16, 3: 19, 4: 2, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 9, 2: 48, 3: 6, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 6, 2: 54, 3: 3, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 8, 2: 50, 3: 4, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 36, 3: 11, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 41, 3: 7, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 47, 3: 4, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 37, 3: 9, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 36, 3: 11, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 13, 2: 40, 3: 9, 4: 2}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 15, 2: 36, 3: 12, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 11, 2: 45, 3: 5, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 10, 2: 47, 3: 4, 4: 3}
+  BlockGTQ: eff=2.00b/d, grps=5(low=0,high=5), dist={1: 17, 2: 33, 3: 12, 4: 1, 5: 1}
+  BlockGTQ: eff=2.00b/d, grps=4(low=0,high=4), dist={1: 12, 2: 42, 3: 8, 4: 2}
+[longbench] model=/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct method=Block-GTQ-K2V2 subtasks=['qasper', 'hotpotqa', 'multifieldqa_en', 'passage_retrieval_en'] max_input=8192 max_samples=5 pin=2e00731f8d0bff23dc4325161044d0ed8af94c1e
+  [qasper] 40.59 (qa_f1, n=5) 14.0s
+  [hotpotqa] 44.0 (qa_f1, n=5) 10.3s
+  [multifieldqa_en] 52.42 (qa_f1, n=5) 9.9s
+  [passage_retrieval_en] 20.0 (retrieval, n=5) 7.6s
+  -> avg_normalized = 39.25
+Saved /root/autodl-tmp/hierarchical-gtq/results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_smoke.json

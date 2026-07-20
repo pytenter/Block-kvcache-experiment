@@ -4,3 +4,15 @@ __pycache__/
 .DS_Store
 ._*
 
+*.pid
+*.bak
+*.so
+*.o
+build/
+.ninja_*
+
+calib_caches/
+results/**/*.pt
+data/LongBench/.cache/
+data/LongBench/data.zip
+data/LongBench/data/

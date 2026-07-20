@@ -1,0 +1,18 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "fp16",
+  "k_bits": 3.0,
+  "v_bits": 3,
+  "max_input": 4096,
+  "max_samples": 1,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "subtasks": {
+    "qasper": {
+      "score": 29.41,
+      "metric": "qa_f1",
+      "n": 1,
+      "wall_time_s": 1.8
+    }
+  },
+  "avg_normalized": 29.41
+}

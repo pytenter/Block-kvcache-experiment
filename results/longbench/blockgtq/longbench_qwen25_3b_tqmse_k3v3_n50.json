@@ -1,0 +1,60 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "method": "TQ-MSE-K3V3",
+  "k_bits": 3.0,
+  "v_bits": 3,
+  "max_input": 8192,
+  "max_samples": 50,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "subtasks": {
+    "qasper": {
+      "score": 1.33,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 209.0
+    },
+    "multifieldqa_en": {
+      "score": 0.82,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 128.3
+    },
+    "hotpotqa": {
+      "score": 0.34,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 81.4
+    },
+    "2wikimqa": {
+      "score": 0.38,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 76.5
+    },
+    "gov_report": {
+      "score": 2.0,
+      "metric": "rouge_l",
+      "n": 50,
+      "wall_time_s": 879.3
+    },
+    "trec": {
+      "score": 0.0,
+      "metric": "classification",
+      "n": 50,
+      "wall_time_s": 134.0
+    },
+    "passage_retrieval_en": {
+      "score": 0.0,
+      "metric": "retrieval",
+      "n": 50,
+      "wall_time_s": 84.7
+    },
+    "lcc": {
+      "score": 16.08,
+      "metric": "code_sim",
+      "n": 50,
+      "wall_time_s": 124.5
+    }
+  },
+  "avg_normalized": 2.62
+}

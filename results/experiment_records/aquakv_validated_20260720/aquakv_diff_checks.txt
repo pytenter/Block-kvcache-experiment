@@ -1,0 +1,47 @@
+git -C third_party/aquakv status --short
+M  aquakv/cache_utils.py
+ M aquakv/linear_utils.py
+ M aquakv/quantizers.py
+ M train_predictors.py
+
+git -C third_party/aquakv diff --stat
+ aquakv/linear_utils.py |  37 +++++++++++-
+ aquakv/quantizers.py   |  34 ++++++++++-
+ train_predictors.py    | 161 ++++++++++++++++++++++++++++++++++++++++++++-----
+ 3 files changed, 214 insertions(+), 18 deletions(-)
+
+git -C third_party/aquakv diff --numstat
+36	1	aquakv/linear_utils.py
+33	1	aquakv/quantizers.py
+145	16	train_predictors.py
+
+git -C third_party/aquakv diff --check
+no output
+
+Additional full worktree checks including staged changes:
+
+git -C third_party/aquakv diff HEAD --stat
+ aquakv/cache_utils.py  |  23 ++++---
+ aquakv/linear_utils.py |  37 +++++++++++-
+ aquakv/quantizers.py   |  34 ++++++++++-
+ train_predictors.py    | 161 ++++++++++++++++++++++++++++++++++++++++++++-----
+ 4 files changed, 229 insertions(+), 26 deletions(-)
+
+git -C third_party/aquakv diff HEAD --numstat
+15	8	aquakv/cache_utils.py
+36	1	aquakv/linear_utils.py
+33	1	aquakv/quantizers.py
+145	16	train_predictors.py
+
+git -C third_party/aquakv diff HEAD --check
+no output
+
+git -C third_party/aquakv diff --cached --stat
+ aquakv/cache_utils.py | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+git -C third_party/aquakv diff --cached --numstat
+15	8	aquakv/cache_utils.py
+
+git -C third_party/aquakv diff --cached --check
+no output

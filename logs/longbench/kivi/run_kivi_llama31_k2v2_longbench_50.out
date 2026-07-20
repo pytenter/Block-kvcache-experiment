@@ -1,0 +1,2 @@
+nohup: ignoring input
+bash: scripts/run_kivi_llama31_k2v2_longbench_50.sh: No such file or directory

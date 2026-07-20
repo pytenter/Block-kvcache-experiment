@@ -1,0 +1,43 @@
+diff --git a/aquakv/cache_utils.py b/aquakv/cache_utils.py
+index d7e318b..707c10f 100644
+--- a/aquakv/cache_utils.py
++++ b/aquakv/cache_utils.py
+@@ -158,11 +158,15 @@ class SingleChunkQuantizedCacheWithPredictors(transformers.cache_utils.Cache):
+ 
+     def predict_next_key_states(self) -> torch.Tensor:
+         if self.key_predictors is not None:
++            predictor = self.key_predictors[self.next_layer_idx]
++            predictor_weight = next(predictor.parameters())
+             if self.move_predictors_to_devices:
+-                predictor_device = next(self.key_predictors[self.next_layer_idx].parameters()).device
+-                if predictor_device != self.previous_key_reconstruction.device:
+-                    self.key_predictors[self.next_layer_idx].to(self.previous_key_reconstruction.device)
+-            return self.key_predictors[self.next_layer_idx](self.previous_key_reconstruction)
++                if predictor_weight.device != self.previous_key_reconstruction.device:
++                    predictor.to(self.previous_key_reconstruction.device)
++                    predictor_weight = next(predictor.parameters())
++            predictor_input = self.previous_key_reconstruction.to(dtype=predictor_weight.dtype)
++            prediction = predictor(predictor_input)
++            return prediction.to(dtype=self.previous_key_reconstruction.dtype)
+         else:
+             return torch.zeros_like(self.previous_key_reconstruction)
+ 
+@@ -171,11 +175,14 @@ class SingleChunkQuantizedCacheWithPredictors(transformers.cache_utils.Cache):
+             value_predictor_inputs = torch.cat(
+                 [reconstructed_key_states.to(self.previous_value_reconstruction.device),
+                  self.previous_value_reconstruction], dim=-1)
++            predictor = self.value_predictors[self.next_layer_idx]
++            predictor_weight = next(predictor.parameters())
+             if self.move_predictors_to_devices:
+-                predictor_device = next(self.value_predictors[self.next_layer_idx].parameters()).device
+-                if predictor_device != value_predictor_inputs.device:
+-                    self.value_predictors[self.next_layer_idx].to(value_predictor_inputs.device)
+-            return self.value_predictors[self.next_layer_idx](value_predictor_inputs)
++                if predictor_weight.device != value_predictor_inputs.device:
++                    predictor.to(value_predictor_inputs.device)
++                    predictor_weight = next(predictor.parameters())
++            prediction = predictor(value_predictor_inputs.to(dtype=predictor_weight.dtype))
++            return prediction.to(dtype=self.previous_value_reconstruction.dtype)
+         else:
+             return torch.zeros_like(self.previous_value_reconstruction)
+ 

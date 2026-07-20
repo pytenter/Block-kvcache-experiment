@@ -1,0 +1,71 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "kivi",
+  "max_input": 8192,
+  "max_samples": 50,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "transformers_version": "4.47.1",
+  "kvtuner_commit": "96dd05eb2fe350c72c1a3dfdca04e878506f7c17",
+  "kvtuner_config_path": null,
+  "k_bits": 2,
+  "v_bits": 2,
+  "average_k_bits": null,
+  "average_v_bits": null,
+  "average_kv_bits": 2.0,
+  "quantization_distribution": null,
+  "residual_length": 128,
+  "q_group_size": 64,
+  "axis_key": 0,
+  "axis_value": 1,
+  "subtasks": {
+    "qasper": {
+      "score": 30.23,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 78.6
+    },
+    "multifieldqa_en": {
+      "score": 45.82,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 76.4
+    },
+    "hotpotqa": {
+      "score": 33.34,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 77.4
+    },
+    "2wikimqa": {
+      "score": 39.72,
+      "metric": "qa_f1",
+      "n": 50,
+      "wall_time_s": 62.2
+    },
+    "gov_report": {
+      "score": 27.97,
+      "metric": "rouge_l",
+      "n": 50,
+      "wall_time_s": 913.9
+    },
+    "trec": {
+      "score": 60.0,
+      "metric": "classification",
+      "n": 50,
+      "wall_time_s": 135.9
+    },
+    "passage_retrieval_en": {
+      "score": 66.0,
+      "metric": "retrieval",
+      "n": 50,
+      "wall_time_s": 76.3
+    },
+    "lcc": {
+      "score": 43.74,
+      "metric": "code_sim",
+      "n": 50,
+      "wall_time_s": 96.6
+    }
+  },
+  "avg_normalized": 43.35
+}

@@ -1,0 +1,86 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "block_gtq",
+  "method_label": "Block-GTQ-K2V2",
+  "max_input": 8192,
+  "max_samples": 1,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "blockgtq_commit": "3fe14e7d4b8a6c85402818f7e22052527ed42e93",
+  "blockgtq_local_changes": [
+    " M bench/bench_decode_e2e.py",
+    "M  bench/bench_longbench.py",
+    " M examples/build_calib_cache.py",
+    " M examples/quickstart_basic.py",
+    " M examples/wikitext_ppl.py",
+    "?? bench/bench_longbench.py.bak",
+    "?? examples/build_calib_cache.py.bak",
+    "?? examples/quickstart_compare.py",
+    "?? examples/quickstart_compare_official.py",
+    "?? examples/quickstart_layer_sensitivity.py"
+  ],
+  "model_weights_modified": false,
+  "projection_modules_wrapped": false,
+  "num_hidden_layers": 32,
+  "num_attention_heads": 32,
+  "num_key_value_heads": 8,
+  "head_dim": 128,
+  "gqa_groups": 4,
+  "torch_dtype": "torch.float16",
+  "transformers_version": "4.46.3",
+  "key_effective_bits_min": 2.0,
+  "key_effective_bits_max": 2.0,
+  "key_effective_bits_avg": 2.0,
+  "key_bit_allocation_histogram": {
+    "1": 3431,
+    "2": 10187,
+    "3": 2171,
+    "4": 525,
+    "5": 70
+  },
+  "key_first_layer_head0_histogram": {
+    "1": 8,
+    "2": 48,
+    "3": 8
+  },
+  "calib_cache_path": "/root/autodl-tmp/hierarchical-gtq/calib_caches/llama31_8b_instruct_wt2_test_2k.pt",
+  "calib_cache_size_bytes": 1342179368,
+  "calib_cache_sha256": "8c05063789a5854c2150279a2e57a1f7cf0a3f28ec5f1d1ccaa92d002cb8d4ed",
+  "calib_k_shape": [
+    32,
+    8,
+    2048,
+    128
+  ],
+  "calib_q_shape": [
+    32,
+    8,
+    8192,
+    128
+  ],
+  "key_bits_requested": 2.0,
+  "value_bits": 2,
+  "value_quantizer": "TurboQuantMSE",
+  "key_quantizer": "BlockGTQPipeline",
+  "key_rope_block_dim": 2,
+  "key_min_bits": 1,
+  "key_max_bits": 8,
+  "key_rotation_threshold": 1,
+  "calibration_post_rope": false,
+  "cache_quantization_post_rope": true,
+  "cache_patch": "patch_model_kv_buffered",
+  "cache_creation": "model.generate creates a fresh DynamicCache per sample; the Block-GTQ buffered hook is reset before every sample",
+  "cache_rebuilt_per_sample": true,
+  "past_key_values_reused_across_samples": false,
+  "cache_block_size": 128,
+  "recent_window": 128,
+  "n_sink_token": 4,
+  "subtasks": {
+    "qasper": {
+      "score": 29.41,
+      "metric": "qa_f1",
+      "n": 1,
+      "wall_time_s": 4.4
+    }
+  },
+  "avg_normalized": 29.41
+}

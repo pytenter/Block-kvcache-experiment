@@ -1,0 +1,3 @@
+[longbench] model=/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct method=Block-GTQ-K2V2 subtasks=['qasper'] max_input=8192 max_samples=1 pin=2e00731f8d0bff23dc4325161044d0ed8af94c1e
+[model] layers=32 heads=32 kv_heads=8 head_dim=128 dtype=torch.float16
+[validate] configuration, dtype, GQA, calibration cache, and cache reset contract passed

@@ -1,0 +1,24 @@
+nohup: ignoring input
+/root/autodl-tmp/hierarchical-gtq/third_party/aquakv/aquakv/edenn.py:35: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  GRIDS[dim][size] = torch.load(file, map_location='cpu')
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.06s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.05s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.05s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.30it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.15it/s]
+/root/autodl-tmp/envs/aquakv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/root/autodl-tmp/envs/aquakv/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+[aquakv] predictors
+  path=results/aquakv/predictors/llama31_8b_wikitext2_n8_s2048_higgs2bit_smoke_fixed.pt
+  size_bytes=390379770
+  sha256=c09d62a77c6db972f8c9f755e1daec139f91af9ab379eb4d26c2ed632be1036f
+  key_predictors=31 layers=1..31
+  value_predictors=31 layers=1..31
+  key[1] weight=[1024, 1024] dtype=torch.float32 bias=[1024] dtype=torch.float32
+  value[1] weight=[1024, 2048] dtype=torch.float32 bias=[1024] dtype=torch.float32
+[aquakv] first_layer_quantization=HIGGS d=2,n=256; prefix tokens are unquantized
+[longbench] model=/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct method=AQUA-KV-HIGGS-d2n16 subtasks=['qasper', 'hotpotqa', 'multifieldqa_en', 'passage_retrieval_en'] max_input=8192 max_samples=50 pin=2e00731f8d0bff23dc4325161044d0ed8af94c1e
+  [qasper] 45.01 (qa_f1, n=50) 123.9s
+  [hotpotqa] 42.49 (qa_f1, n=50) 162.6s
+  [multifieldqa_en] 60.43 (qa_f1, n=50) 143.8s
+  [passage_retrieval_en] 76.0 (retrieval, n=50) 152.9s
+  -> avg_normalized = 55.98
+Saved /root/autodl-tmp/hierarchical-gtq/results/longbench/aquakv/longbench_aquakv_4tasks_50.json

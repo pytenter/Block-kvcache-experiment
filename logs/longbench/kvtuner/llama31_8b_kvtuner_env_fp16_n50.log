@@ -1,0 +1,16 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.08it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.13it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.17it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.41it/s]
+/root/autodl-tmp/envs/kvtuner/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/root/autodl-tmp/envs/kvtuner/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+[longbench] model=/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct method=fp16 subtasks=['qasper', 'multifieldqa_en', 'hotpotqa', '2wikimqa', 'gov_report', 'trec', 'passage_retrieval_en', 'lcc'] max_input=8192 max_samples=50 pin=2e00731f8d0bff23dc4325161044d0ed8af94c1e
+  [qasper] 43.14 (qa_f1, n=50) 65.7s
+  [multifieldqa_en] 58.55 (qa_f1, n=50) 67.4s
+  [hotpotqa] 42.52 (qa_f1, n=50) 69.4s
+  [2wikimqa] 51.29 (qa_f1, n=50) 51.6s
+  [gov_report] 34.61 (rouge_l, n=50) 769.6s
+  [trec] 72.0 (classification, n=50) 126.9s
+  [passage_retrieval_en] 76.0 (retrieval, n=50) 66.7s
+  [lcc] 65.64 (code_sim, n=50) 91.9s
+  -> avg_normalized = 55.47
+Saved /root/autodl-tmp/hierarchical-gtq/results/longbench/kvtuner/longbench_llama31_8b_kvtuner_env_fp16_n50.json

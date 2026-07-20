@@ -1,0 +1,8 @@
+[longbench] model=/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct method=Block-GTQ-K2V2 subtasks=['qasper', 'hotpotqa', 'multifieldqa_en', 'passage_retrieval_en'] max_input=8192 max_samples=5 pin=2e00731f8d0bff23dc4325161044d0ed8af94c1e
+[model] layers=32 heads=32 kv_heads=8 head_dim=128 dtype=torch.float16
+  [qasper] 46.02 (qa_f1, n=5) 19.7s
+  [hotpotqa] 34.67 (qa_f1, n=5) 34.7s
+  [multifieldqa_en] 41.78 (qa_f1, n=5) 29.5s
+  [passage_retrieval_en] 20.0 (retrieval, n=5) 34.5s
+  -> avg_normalized = 35.62
+Saved /root/autodl-tmp/hierarchical-gtq/results/longbench/blockgtq/longbench_blockgtq_k2v2_4tasks_5_smoke.json

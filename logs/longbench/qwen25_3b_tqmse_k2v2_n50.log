@@ -1,0 +1,13 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<04:26,  1.63it/s]Loading weights:  23%|██▎       | 99/434 [00:00<00:02, 161.32it/s]Loading weights:  30%|███       | 131/434 [00:00<00:01, 186.43it/s]Loading weights:  37%|███▋      | 162/434 [00:01<00:01, 173.67it/s]Loading weights:  43%|████▎     | 187/434 [00:01<00:01, 139.63it/s]Loading weights:  48%|████▊     | 207/434 [00:01<00:01, 147.22it/s]Loading weights:  52%|█████▏    | 226/434 [00:01<00:01, 152.98it/s]Loading weights:  56%|█████▋    | 245/434 [00:01<00:01, 136.88it/s]Loading weights:  60%|██████    | 261/434 [00:01<00:01, 141.13it/s]Loading weights:  65%|██████▍   | 281/434 [00:02<00:00, 154.16it/s]Loading weights:  69%|██████▊   | 298/434 [00:02<00:00, 154.52it/s]Loading weights:  73%|███████▎  | 315/434 [00:02<00:00, 155.86it/s]Loading weights:  76%|███████▋  | 332/434 [00:02<00:00, 127.41it/s]Loading weights:  81%|████████  | 351/434 [00:02<00:00, 118.56it/s]Loading weights:  86%|████████▋ | 375/434 [00:02<00:00, 141.76it/s]Loading weights:  91%|█████████ | 396/434 [00:02<00:00, 157.59it/s]Loading weights:  95%|█████████▌| 414/434 [00:02<00:00, 160.93it/s]Loading weights: 100%|██████████| 434/434 [00:03<00:00, 144.36it/s]
+[longbench] model=Qwen/Qwen2.5-3B-Instruct method=TQ-MSE-K2V2 subtasks=['qasper', 'multifieldqa_en', 'hotpotqa', '2wikimqa', 'gov_report', 'trec', 'passage_retrieval_en', 'lcc'] max_input=8192 max_samples=50 pin=2e00731f8d0bff23dc4325161044d0ed8af94c1e
+  [qasper] 1.08 (qa_f1, n=50) 250.1s
+  [multifieldqa_en] 1.6 (qa_f1, n=50) 142.2s
+  [hotpotqa] 0.39 (qa_f1, n=50) 86.7s
+  [2wikimqa] 0.5 (qa_f1, n=50) 79.4s
+  [gov_report] 3.56 (rouge_l, n=50) 997.8s
+  [trec] 0.0 (classification, n=50) 139.0s
+  [passage_retrieval_en] 0.4 (retrieval, n=50) 87.4s
+  [lcc] 12.04 (code_sim, n=50) 126.1s
+  -> avg_normalized = 2.45
+Saved /root/autodl-tmp/hierarchical-gtq/results/longbench/blockgtq/longbench_qwen25_3b_tqmse_k2v2_n50.json

@@ -1,0 +1,75 @@
+diff --git a/aquakv/linear_utils.py b/aquakv/linear_utils.py
+index 250e005..de6b19f 100644
+--- a/aquakv/linear_utils.py
++++ b/aquakv/linear_utils.py
+@@ -5,6 +5,31 @@ import torch.nn as nn
+ from tqdm import trange
+ 
+ 
++
++def _assert_finite(name: str, tensor: Optional[torch.Tensor]) -> None:
++    if tensor is None:
++        return
++    finite = torch.isfinite(tensor)
++    if bool(finite.all()):
++        return
++    nan_count = torch.isnan(tensor).sum().item()
++    inf_count = torch.isinf(tensor).sum().item()
++    finite_values = tensor[finite].float()
++    if finite_values.numel():
++        min_value = finite_values.min().item()
++        max_value = finite_values.max().item()
++        mean_value = finite_values.mean().item()
++        std_value = finite_values.std(unbiased=False).item()
++    else:
++        min_value = max_value = mean_value = std_value = float("nan")
++    raise ValueError(
++        f"Non-finite linear regression tensor {name}: "
++        f"shape={tuple(tensor.shape)} dtype={tensor.dtype} device={tensor.device} "
++        f"min={min_value} max={max_value} mean={mean_value} std={std_value} "
++        f"nan_count={nan_count} inf_count={inf_count}"
++    )
++
++
+ @torch.no_grad()
+ def fit_linear_regression(
+         X: torch.Tensor,
+@@ -49,12 +74,16 @@ def fit_linear_regression(
+             CXX = torch.addmm(CXX, xb.T, xb, out=CXX)
+             del xb
+ 
++    _assert_finite("CXX before dampening", CXX)
++
+     if reg_rate > 0:
+         ix = torch.arange(len(CXX), device=compute_device or source_device)
+         CXX[ix, ix] += reg_rate * abs(torch.diag(CXX)).mean()
+         del ix
++    _assert_finite("CXX after dampening", CXX)
+ 
+     CXX_pinv = torch.pinverse(CXX)
++    _assert_finite("CXX_pinv", CXX_pinv)
+     del CXX
+ 
+     if chunk_size is None:
+@@ -73,7 +102,11 @@ def fit_linear_regression(
+             del xb, yb
+         del X, Y
+ 
+-    W = (CXX_pinv @ CXY).T.to(source_device, dtype=orig_dtype)
++    _assert_finite("CXY", CXY)
++    W = (CXX_pinv @ CXY).T
++    _assert_finite("W before output cast", W)
++    W = W.to(source_device, dtype=orig_dtype)
++    _assert_finite("W after output cast", W)
+ 
+     if fit_intercept:
+         W, bias = W[:, :-1], W[:, -1]
+@@ -135,6 +168,8 @@ def reduced_rank_regression(
+             CXX = torch.addmm(CXX, xb.T, xb, out=CXX)
+             del xb
+ 
++    _assert_finite("CXX before dampening", CXX)
++
+     if reg_rate > 0:
+         ix = torch.arange(len(CXX), device=CXX.device)
+         CXX[ix, ix] += reg_rate * abs(torch.diag(CXX)).mean()

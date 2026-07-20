@@ -1,0 +1,36 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "method": "TQ-MSE-K3V3",
+  "k_bits": 3.0,
+  "v_bits": 3,
+  "max_input": 8192,
+  "max_samples": 5,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "subtasks": {
+    "qasper": {
+      "score": 1.95,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 16.2
+    },
+    "hotpotqa": {
+      "score": 0.0,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 9.2
+    },
+    "multifieldqa_en": {
+      "score": 3.58,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 11.8
+    },
+    "passage_retrieval_en": {
+      "score": 0.0,
+      "metric": "retrieval",
+      "n": 5,
+      "wall_time_s": 9.2
+    }
+  },
+  "avg_normalized": 1.38
+}

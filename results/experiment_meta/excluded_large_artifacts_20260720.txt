@@ -1,0 +1,14 @@
+Large binary artifacts intentionally excluded from Git commit on 2026-07-20.
+Reason: ordinary GitHub pushes reject files over 100 MB and these artifacts are reproducible caches/predictors/dataset archives.
+
+sha256                                                            size_bytes  path
+8c05063789a5854c2150279a2e57a1f7cf0a3f28ec5f1d1ccaa92d002cb8d4ed  1342179368  results/reproduction/blockgtq_llama31_8b/llama31_8b_instruct_wt2_test_2k.pt
+c09d62a77c6db972f8c9f755e1daec139f91af9ab379eb4d26c2ed632be1036f   390379770  results/reproduction/aquakv_smoke/llama31_8b_wikitext2_n8_s2048_higgs2bit_smoke_fixed.pt
+299172915e6c3ff30ae79ce646e417d8b84abc3c82de9b35441e6000ac07c8d4   390376314  results/aquakv/predictors/llama31_8b_debug_n4_s512.pt
+c09d62a77c6db972f8c9f755e1daec139f91af9ab379eb4d26c2ed632be1036f   390379770  results/aquakv/predictors/llama31_8b_wikitext2_n8_s2048_higgs2bit_smoke_fixed.pt
+cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64   113932529  data/LongBench/data.zip
+7f5be672fc4548f312364be879e7900a2145a4df5da4662abc2b0e25965cb2a4   679479236  calib_caches/qwen25_3b_instruct_wt2_2k.pt
+8c05063789a5854c2150279a2e57a1f7cf0a3f28ec5f1d1ccaa92d002cb8d4ed  1342179368  calib_caches/llama31_8b_instruct_wt2_test_2k.pt
+
+Additional excluded data:
+- data/LongBench/data/ raw benchmark JSONL files are kept locally but excluded from Git to keep repository pushes practical.
