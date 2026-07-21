@@ -18,6 +18,7 @@ Algorithm:
 import math
 import torch
 import numpy as np
+from dataclasses import dataclass
 from typing import Optional
 
 
@@ -268,6 +269,16 @@ def _qjl_projection_torch(d: int, seed: int, device: torch.device) -> torch.Tens
     return torch.tensor(S, dtype=torch.float32, device=device)
 
 
+@dataclass(frozen=True)
+class TurboQuantProdState:
+    mse_indices: torch.Tensor
+    qjl_signs: torch.Tensor
+    norms: torch.Tensor
+    residual_norms: torch.Tensor
+    original_shape: tuple[int, ...]
+    metadata: dict
+
+
 class TurboQuantFull:
     """GPU-native TurboQuant FULL: PolarQuant at (b-1) bits + QJL at 1 bit.
 
@@ -284,89 +295,314 @@ class TurboQuantFull:
       - residual norm: 1 fp16
     matching the bit budget b per coordinate (excluding norm overhead).
 
-    For b=1 we fall back to QJL-only (sign(R x)). For b>=2 we use (b-1)+1 split.
+    This unaccelerated implementation reconstructs fp tensors for quality
+    validation. It is not a packed KV cache and does not provide speedups.
     """
 
     def __init__(self, d: int, bit_width: int, seed: int = 42,
+                 qjl_seed: Optional[int] = None,
                  norm_correction: bool = True,
                  device: Optional[torch.device] = None):
-        assert bit_width >= 1, f"bit_width must be >=1, got {bit_width}"
+        assert bit_width >= 2, f"bit_width must be >=2, got {bit_width}"
         self.d = d
         self.bit_width = bit_width
+        self.total_nominal_bits = bit_width
+        self.mse_bits = bit_width - 1
+        self.qjl_bits = 1
+        assert self.mse_bits == bit_width - 1
         self.norm_correction = norm_correction
         self.device = device or torch.device('cpu')
+        self.seed = seed
+        self.qjl_seed = seed + 1000 if qjl_seed is None else qjl_seed
 
         # Stage-1 rotation R (same as TurboQuantMSE)
         self.rotation = _random_rotation_dense_torch(d, seed, self.device)
         self.rotation_T = self.rotation.T.contiguous()
 
-        # Stage-1 centroids at (b-1) bits if b>=2, else degenerate (no MSE stage)
-        self.has_mse_stage = bit_width >= 2
-        if self.has_mse_stage:
-            self.mse_bits = bit_width - 1
-            self.n_centroids = 1 << self.mse_bits
-            self.centroids = _optimal_centroids_torch(self.mse_bits, d, self.device)
-            self.boundaries = (self.centroids[:-1] + self.centroids[1:]) / 2.0
-        else:
-            self.mse_bits = 0
-            self.n_centroids = 1
-            self.centroids = torch.zeros(1, dtype=torch.float32, device=self.device)
-            self.boundaries = torch.empty(0, dtype=torch.float32, device=self.device)
+        # Stage-1 centroids at (b-1) bits.
+        self.n_centroids = 1 << self.mse_bits
+        self.centroids = _optimal_centroids_torch(self.mse_bits, d, self.device)
+        self.boundaries = (self.centroids[:-1] + self.centroids[1:]) / 2.0
 
         # Stage-2 QJL projection (separate seed so it's uncorrelated with R)
-        self.qjl_S = _qjl_projection_torch(d, seed + 1000, self.device)
+        self.qjl_S = _qjl_projection_torch(d, self.qjl_seed, self.device)
         self.qjl_S_T = self.qjl_S.T.contiguous()
         self.qjl_const = QJL_CONST_TORCH / d
 
+    def _flatten(self, x: torch.Tensor) -> tuple[torch.Tensor, tuple[int, ...]]:
+        original_shape = tuple(x.shape)
+        if not original_shape or original_shape[-1] != self.d:
+            raise ValueError(f"last dimension {original_shape[-1] if original_shape else None} != d={self.d}")
+        return x.reshape(-1, self.d), original_shape
+
+    def _metadata(self, original_shape: tuple[int, ...]) -> dict:
+        return {
+            "quantizer": "TurboQuant-Prod",
+            "total_nominal_bits": self.total_nominal_bits,
+            "mse_bits": self.mse_bits,
+            "qjl_bits": self.qjl_bits,
+            "rotation_dim": self.d,
+            "qjl_projection_dim": self.qjl_S.shape[1],
+            "original_shape": original_shape,
+            "padding": 0,
+            "seed": self.seed,
+            "qjl_seed": self.qjl_seed,
+            "simulation_mode": "fp_reconstruct_not_packed_cache",
+            "qjl_sign_values": "-1,+1",
+        }
+
+    @torch.no_grad()
+    def prod_quantize(self, x: torch.Tensor) -> TurboQuantProdState:
+        flat, original_shape = self._flatten(x.float())
+
+        norms = torch.norm(flat, dim=1, keepdim=True)
+        safe_norms = torch.where(norms > 0, norms, torch.ones_like(norms))
+        x_normalized = flat / safe_norms
+
+        y = x_normalized @ self.rotation_T
+        mse_indices = torch.searchsorted(self.boundaries, y.contiguous())
+        y_hat_mse = self.centroids[mse_indices]
+        if self.norm_correction:
+            yh_norms = torch.norm(y_hat_mse, dim=1, keepdim=True)
+            yh_norms = torch.where(yh_norms > 1e-10, yh_norms,
+                                   torch.ones_like(yh_norms))
+            y_hat_mse = y_hat_mse / yh_norms
+
+        residual = y - y_hat_mse
+        residual_proj = residual @ self.qjl_S_T
+        qjl_signs = torch.sign(residual_proj)
+        qjl_signs = torch.where(qjl_signs == 0, torch.ones_like(qjl_signs),
+                                qjl_signs)
+        residual_norms = torch.norm(residual, dim=1, keepdim=True)
+
+        return TurboQuantProdState(
+            mse_indices=mse_indices,
+            qjl_signs=qjl_signs.to(torch.int8),
+            norms=norms,
+            residual_norms=residual_norms,
+            original_shape=original_shape,
+            metadata=self._metadata(original_shape),
+        )
+
+    @torch.no_grad()
+    def _mse_reconstruct_rotated(self, state: TurboQuantProdState) -> torch.Tensor:
+        y_hat_mse = self.centroids[state.mse_indices]
+        if self.norm_correction:
+            yh_norms = torch.norm(y_hat_mse, dim=1, keepdim=True)
+            yh_norms = torch.where(yh_norms > 1e-10, yh_norms,
+                                   torch.ones_like(yh_norms))
+            y_hat_mse = y_hat_mse / yh_norms
+        return y_hat_mse
+
+    @torch.no_grad()
+    def prod_reconstruct(self, state: TurboQuantProdState) -> torch.Tensor:
+        y_hat_mse = self._mse_reconstruct_rotated(state)
+        signs = state.qjl_signs.to(torch.float32)
+        r_hat_unit = signs @ self.qjl_S * self.qjl_const
+        r_hat = r_hat_unit * state.residual_norms.float()
+        y_hat = y_hat_mse + r_hat
+        result = (y_hat @ self.rotation) * state.norms.float()
+        return result.reshape(state.original_shape)
+
+    @torch.no_grad()
+    def prod_inner_product_estimate(self, query: torch.Tensor,
+                                    state: TurboQuantProdState) -> torch.Tensor:
+        q_flat, query_shape = self._flatten(query.float())
+        if query_shape != state.original_shape:
+            raise ValueError(f"query shape {query_shape} != key shape {state.original_shape}")
+        y_hat_mse = self._mse_reconstruct_rotated(state)
+        key_mse_hat = (y_hat_mse @ self.rotation) * state.norms.float()
+        signs = state.qjl_signs.to(torch.float32)
+        r_hat_unit = signs @ self.qjl_S * self.qjl_const
+        residual_hat = (r_hat_unit @ self.rotation) * (
+            state.residual_norms.float() * state.norms.float())
+        return (q_flat * key_mse_hat).sum(dim=1) + (
+            q_flat * residual_hat).sum(dim=1)
+
     @torch.no_grad()
     def quantize_dequantize(self, x: torch.Tensor) -> torch.Tensor:
-        """Full Alg-2 round-trip. x: (batch, d). Returns (batch, d)."""
-        single = x.ndim == 1
-        if single:
-            x = x.unsqueeze(0)
-
-        # Norm extraction
-        norms = torch.norm(x, dim=1, keepdim=True)
-        safe_norms = torch.where(norms > 0, norms, torch.ones_like(norms))
-        x_normalized = x / safe_norms
-
-        # Rotate to y on unit sphere
-        y = x_normalized @ self.rotation_T
-
-        # Stage 1: scalar MSE quant at (b-1) bits → ŷ_mse
-        if self.has_mse_stage:
-            indices = torch.searchsorted(self.boundaries, y.contiguous())
-            y_hat_mse = self.centroids[indices]
-            if self.norm_correction:
-                yh_norms = torch.norm(y_hat_mse, dim=1, keepdim=True)
-                yh_norms = torch.where(yh_norms > 1e-10, yh_norms,
-                                       torch.ones_like(yh_norms))
-                y_hat_mse = y_hat_mse / yh_norms
-        else:
-            y_hat_mse = torch.zeros_like(y)
-
-        # Stage 2: QJL on residual r = y - ŷ_mse
-        r = y - y_hat_mse                                     # (batch, d)
-        r_proj = r @ self.qjl_S_T                              # (batch, d)
-        signs = torch.sign(r_proj)                             # (batch, d), {±1}
-        # zeros -> +1 (matches QJL convention)
-        signs = torch.where(signs == 0, torch.ones_like(signs), signs)
-        r_norms = torch.norm(r, dim=1, keepdim=True)           # (batch, 1)
-        # Reconstruct residual: r̂ = (√(π/2) / d) · S^T · signs · ||r||
-        r_hat_unit = signs @ self.qjl_S * self.qjl_const       # (batch, d)
-        # r_hat_unit is approx r / ||r||; rescale by ||r||
-        r_hat = r_hat_unit * r_norms
-
-        # Combine
-        y_hat = y_hat_mse + r_hat
-
-        # Inverse rotate, rescale
-        x_hat_unit = y_hat @ self.rotation
-        result = x_hat_unit * norms
-
-        if single:
-            return result.squeeze(0)
-        return result
+        """Full Alg-2 round-trip. x: (..., d). Returns (..., d)."""
+        return self.prod_reconstruct(self.prod_quantize(x))
 
     def compress_decompress(self, x: torch.Tensor) -> torch.Tensor:
         return self.quantize_dequantize(x)
+
+
+def prod_quantize(quantizer: TurboQuantFull, x: torch.Tensor) -> TurboQuantProdState:
+    return quantizer.prod_quantize(x)
+
+
+def prod_reconstruct(quantizer: TurboQuantFull,
+                     state: TurboQuantProdState) -> torch.Tensor:
+    return quantizer.prod_reconstruct(state)
+
+
+def prod_inner_product_estimate(quantizer: TurboQuantFull, query: torch.Tensor,
+                                compressed_key: TurboQuantProdState) -> torch.Tensor:
+    return quantizer.prod_inner_product_estimate(query, compressed_key)
+
+
+class OutlierAwareTurboQuantMSE:
+    """Artifact-recovered OA TurboQuant-MSE K3.5 simulation for one layer.
+
+    This is a floating-point reconstruction simulation. It splits original
+    pre-RoPE K channels per KV head, applies independent TurboQuantMSE
+    instances to the 32 outlier and 96 normal channels, then scatters the
+    reconstructed subvectors back to the original channel order.
+    """
+
+    method_name = "Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2"
+    provenance = "based on recovered/reported artifact specification"
+
+    def __init__(self, layer_idx: int, num_kv_heads: int, head_dim: int,
+                 outlier_indices, outlier_bits: int = 4, normal_bits: int = 3,
+                 base_seed: int = 42, device: Optional[torch.device] = None,
+                 quantizer_cls=None):
+        self.layer_idx = int(layer_idx)
+        self.num_kv_heads = int(num_kv_heads)
+        self.head_dim = int(head_dim)
+        self.outlier_bits = int(outlier_bits)
+        self.normal_bits = int(normal_bits)
+        self.base_seed = int(base_seed)
+        self.device = torch.device("cpu") if device is None else torch.device(device)
+        self.quantizer_cls = TurboQuantMSE if quantizer_cls is None else quantizer_cls
+
+        layer_indices = self._extract_layer_indices(outlier_indices)
+        self.outlier_indices = []
+        self.normal_indices = []
+        self.outlier_quantizers = []
+        self.normal_quantizers = []
+        for head_idx in range(self.num_kv_heads):
+            top = self._validate_head_indices(layer_indices[head_idx], head_idx)
+            top_set = set(top)
+            remaining = [i for i in range(self.head_dim) if i not in top_set]
+            if len(remaining) != self.head_dim - len(top):
+                raise ValueError(
+                    f"layer {self.layer_idx} head {head_idx}: bad remaining split")
+            outlier_seed = self.base_seed + self.layer_idx * 10000 + head_idx * 10 + 1
+            normal_seed = self.base_seed + self.layer_idx * 10000 + head_idx * 10 + 2
+            self.outlier_indices.append(torch.tensor(top, dtype=torch.long,
+                                                     device=self.device))
+            self.normal_indices.append(torch.tensor(remaining, dtype=torch.long,
+                                                    device=self.device))
+            self.outlier_quantizers.append(self.quantizer_cls(
+                d=len(top), bit_width=self.outlier_bits, seed=outlier_seed,
+                device=self.device))
+            self.normal_quantizers.append(self.quantizer_cls(
+                d=len(remaining), bit_width=self.normal_bits, seed=normal_seed,
+                device=self.device))
+
+    def _extract_layer_indices(self, outlier_indices):
+        if isinstance(outlier_indices, dict) and "per_layer_head" in outlier_indices:
+            layer_entries = {
+                int(e["kv_head"]): list(e["top_indices"])
+                for e in outlier_indices["per_layer_head"]
+                if int(e["layer"]) == self.layer_idx
+            }
+        elif isinstance(outlier_indices, dict):
+            layer = outlier_indices.get(str(self.layer_idx), outlier_indices.get(self.layer_idx))
+            if layer is None:
+                raise ValueError(f"missing outlier indices for layer {self.layer_idx}")
+            layer_entries = {
+                int(k): list(v.get("top_indices", v) if isinstance(v, dict) else v)
+                for k, v in layer.items()
+            }
+        else:
+            layer = outlier_indices[self.layer_idx]
+            layer_entries = {
+                head_idx: list(values)
+                for head_idx, values in enumerate(layer)
+            }
+        missing = [h for h in range(self.num_kv_heads) if h not in layer_entries]
+        if missing:
+            raise ValueError(f"missing outlier indices for layer {self.layer_idx} heads {missing}")
+        return layer_entries
+
+    def _validate_head_indices(self, values, head_idx: int) -> list[int]:
+        top = [int(v) for v in values]
+        if len(top) != 32:
+            raise ValueError(
+                f"layer {self.layer_idx} head {head_idx}: expected 32 outlier indices, got {len(top)}")
+        if len(set(top)) != len(top):
+            raise ValueError(f"layer {self.layer_idx} head {head_idx}: duplicate outlier indices")
+        bad = [v for v in top if v < 0 or v >= self.head_dim]
+        if bad:
+            raise ValueError(
+                f"layer {self.layer_idx} head {head_idx}: outlier indices out of range {bad[:5]}")
+        if self.head_dim != 128:
+            raise ValueError(f"expected head_dim=128 for recovered artifact, got {self.head_dim}")
+        return top
+
+    def _reshape_to_kv(self, x: torch.Tensor):
+        original_shape = tuple(x.shape)
+        if x.ndim >= 2 and x.shape[-2:] == (self.num_kv_heads, self.head_dim):
+            return x.float().reshape(-1, self.num_kv_heads, self.head_dim), original_shape, "kv_last"
+        if x.ndim >= 1 and x.shape[-1] == self.num_kv_heads * self.head_dim:
+            kv = x.float().reshape(*x.shape[:-1], self.num_kv_heads, self.head_dim)
+            return kv.reshape(-1, self.num_kv_heads, self.head_dim), original_shape, "projection"
+        if x.ndim >= 3 and x.shape[-3] == self.num_kv_heads and x.shape[-1] == self.head_dim:
+            moved = x.float().movedim(-3, -2).contiguous()
+            return moved.reshape(-1, self.num_kv_heads, self.head_dim), original_shape, "kv_head_major"
+        raise ValueError(
+            f"cannot interpret shape {original_shape} as K with "
+            f"num_kv_heads={self.num_kv_heads}, head_dim={self.head_dim}")
+
+    def _restore_shape(self, rec: torch.Tensor, original_shape: tuple[int, ...],
+                       layout: str) -> torch.Tensor:
+        if layout == "kv_last":
+            return rec.reshape(original_shape)
+        if layout == "projection":
+            return rec.reshape(*original_shape[:-1],
+                               self.num_kv_heads * self.head_dim)
+        if layout == "kv_head_major":
+            kv_last = rec.reshape(*original_shape[:-3], original_shape[-2],
+                                  self.num_kv_heads, self.head_dim)
+            return kv_last.movedim(-2, -3).contiguous()
+        raise AssertionError(f"unknown layout {layout}")
+
+    @torch.no_grad()
+    def quantize_dequantize(self, x: torch.Tensor) -> torch.Tensor:
+        flat, original_shape, layout = self._reshape_to_kv(x)
+        rec = torch.empty_like(flat)
+        for head_idx in range(self.num_kv_heads):
+            head = flat[:, head_idx, :]
+            out_idx = self.outlier_indices[head_idx]
+            norm_idx = self.normal_indices[head_idx]
+            outlier_sub = head.index_select(-1, out_idx)
+            normal_sub = head.index_select(-1, norm_idx)
+            rec_head = torch.empty_like(head)
+            rec_head.index_copy_(
+                -1, out_idx,
+                self.outlier_quantizers[head_idx].compress_decompress(outlier_sub))
+            rec_head.index_copy_(
+                -1, norm_idx,
+                self.normal_quantizers[head_idx].compress_decompress(normal_sub))
+            rec[:, head_idx, :] = rec_head
+        return self._restore_shape(rec, original_shape, layout).to(x.dtype)
+
+    def compress_decompress(self, x: torch.Tensor) -> torch.Tensor:
+        return self.quantize_dequantize(x)
+
+    def metadata(self) -> dict:
+        return {
+            "method_name": self.method_name,
+            "specification_provenance": self.provenance,
+            "official_reproduction": False,
+            "simulation_mode": "pre-RoPE FP reconstruction simulation",
+            "packed_kv_cache": False,
+            "fused_kernel": False,
+            "speedup_or_real_memory_reduction_claim": False,
+            "layer_idx": self.layer_idx,
+            "num_kv_heads": self.num_kv_heads,
+            "head_dim": self.head_dim,
+            "indices_scope": "per-layer/per-KV-head static",
+            "calibration_position": "pre-RoPE",
+            "evaluation_position": "pre-RoPE",
+            "outlier_bits": self.outlier_bits,
+            "normal_bits": self.normal_bits,
+            "outlier_channels": 32,
+            "normal_channels": self.head_dim - 32,
+            "key_nominal_bits_per_channel": 3.5,
+            "key_simulated_bits_including_norms": 3.5,
+            "base_seed": self.base_seed,
+        }

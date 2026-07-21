@@ -1,0 +1,53 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2",
+  "k_bits": 3.5,
+  "v_bits": 2,
+  "max_input": 8192,
+  "max_samples": 1,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "quantization_metadata": {
+    "method_name": "Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2",
+    "specification_provenance": "based on recovered/reported artifact specification",
+    "official_reproduction": false,
+    "official_reproduction_note": "not an unambiguous official reproduction",
+    "outlier_indices_path": "/root/autodl-tmp/hierarchical-gtq/results/experiment_records/turboquant_oa_stage_b_20260721/random32_model_control_indices.json",
+    "outlier_indices_sha256": "a15e468ccd10705911a5eed7639f35a9f407c37a10582217ab001a8c593a209e",
+    "outlier_bits": 4,
+    "normal_bits": 3,
+    "value_bits": 2,
+    "number_of_layers": 32,
+    "number_of_kv_heads": 8,
+    "head_dim": 128,
+    "indices_scope": "per-layer/per-KV-head static",
+    "calibration_position": "pre-RoPE",
+    "evaluation_position": "pre-RoPE",
+    "base_seeds": {
+      "k_base_seed": 42,
+      "v_seed_base": 1000
+    },
+    "nominal_k_bits": 3.5,
+    "simulated_k_bits_including_norms": 3.5,
+    "nominal_v_bits": 2.0,
+    "simulated_v_bits_including_norm": 2.125,
+    "combined_bit_conventions": {
+      "recovered_nominal_convention": 2.75,
+      "including_value_fp16_norm": 2.8125,
+      "including_key_and_value_fp16_norms": 2.8125
+    },
+    "simulation_only": true,
+    "simulation_mode": "pre-RoPE FP reconstruction simulation",
+    "packed_kv_cache": false,
+    "fused_kernel": false,
+    "speedup_or_memory_reduction_claim": false
+  },
+  "subtasks": {
+    "qasper": {
+      "score": 32.26,
+      "metric": "qa_f1",
+      "n": 1,
+      "wall_time_s": 4.1
+    }
+  },
+  "avg_normalized": 32.26
+}

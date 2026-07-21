@@ -1,0 +1,172 @@
+{
+  "combined": {
+    "actual_simulated_combined_if_value_norm_included": 2.8125,
+    "paper_recovered_nominal_combined_if_value_norm_excluded": 2.75,
+    "warning": "Do not state overall KV as 2.75 bits without naming the value-norm convention."
+  },
+  "key": {
+    "bits_per_key_channel": 3.5,
+    "formula": "(32*4 + 96*3 + 2*16) / 128",
+    "metadata_bits_per_key_vector": 32,
+    "normal_channels": 96,
+    "normal_payload_bits": 288,
+    "outlier_channels": 32,
+    "outlier_payload_bits": 128,
+    "payload_bits_per_key_vector": 416,
+    "total_bits_per_key_vector": 448
+  },
+  "static_indices": [
+    {
+      "amortized_bits_per_key_channel": 0.015625,
+      "amortized_bits_per_key_vector": 2.0,
+      "context_tokens": 128,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "uint8_indices",
+      "top_k": 32,
+      "total_metadata_bits": 65536,
+      "total_metadata_bytes": 8192
+    },
+    {
+      "amortized_bits_per_key_channel": 0.00390625,
+      "amortized_bits_per_key_vector": 0.5,
+      "context_tokens": 512,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "uint8_indices",
+      "top_k": 32,
+      "total_metadata_bits": 65536,
+      "total_metadata_bytes": 8192
+    },
+    {
+      "amortized_bits_per_key_channel": 0.0009765625,
+      "amortized_bits_per_key_vector": 0.125,
+      "context_tokens": 2048,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "uint8_indices",
+      "top_k": 32,
+      "total_metadata_bits": 65536,
+      "total_metadata_bytes": 8192
+    },
+    {
+      "amortized_bits_per_key_channel": 0.000244140625,
+      "amortized_bits_per_key_vector": 0.03125,
+      "context_tokens": 8192,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "uint8_indices",
+      "top_k": 32,
+      "total_metadata_bits": 65536,
+      "total_metadata_bytes": 8192
+    },
+    {
+      "amortized_bits_per_key_channel": 0.03125,
+      "amortized_bits_per_key_vector": 4.0,
+      "context_tokens": 128,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "int16_indices",
+      "top_k": 32,
+      "total_metadata_bits": 131072,
+      "total_metadata_bytes": 16384
+    },
+    {
+      "amortized_bits_per_key_channel": 0.0078125,
+      "amortized_bits_per_key_vector": 1.0,
+      "context_tokens": 512,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "int16_indices",
+      "top_k": 32,
+      "total_metadata_bits": 131072,
+      "total_metadata_bytes": 16384
+    },
+    {
+      "amortized_bits_per_key_channel": 0.001953125,
+      "amortized_bits_per_key_vector": 0.25,
+      "context_tokens": 2048,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "int16_indices",
+      "top_k": 32,
+      "total_metadata_bits": 131072,
+      "total_metadata_bytes": 16384
+    },
+    {
+      "amortized_bits_per_key_channel": 0.00048828125,
+      "amortized_bits_per_key_vector": 0.0625,
+      "context_tokens": 8192,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "int16_indices",
+      "top_k": 32,
+      "total_metadata_bits": 131072,
+      "total_metadata_bytes": 16384
+    },
+    {
+      "amortized_bits_per_key_channel": 0.0078125,
+      "amortized_bits_per_key_vector": 1.0,
+      "context_tokens": 128,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "bitmask_128bit",
+      "top_k": 32,
+      "total_metadata_bits": 32768,
+      "total_metadata_bytes": 4096
+    },
+    {
+      "amortized_bits_per_key_channel": 0.001953125,
+      "amortized_bits_per_key_vector": 0.25,
+      "context_tokens": 512,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "bitmask_128bit",
+      "top_k": 32,
+      "total_metadata_bits": 32768,
+      "total_metadata_bytes": 4096
+    },
+    {
+      "amortized_bits_per_key_channel": 0.00048828125,
+      "amortized_bits_per_key_vector": 0.0625,
+      "context_tokens": 2048,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "bitmask_128bit",
+      "top_k": 32,
+      "total_metadata_bits": 32768,
+      "total_metadata_bytes": 4096
+    },
+    {
+      "amortized_bits_per_key_channel": 0.0001220703125,
+      "amortized_bits_per_key_vector": 0.015625,
+      "context_tokens": 8192,
+      "head_dim": 128,
+      "kv_heads": 8,
+      "layers": 32,
+      "representation": "bitmask_128bit",
+      "top_k": 32,
+      "total_metadata_bits": 32768,
+      "total_metadata_bytes": 4096
+    }
+  ],
+  "value": {
+    "actual_simulated_bits_per_value_channel_including_one_fp16_norm": 2.125,
+    "norm_metadata_bits_per_value_vector": 16,
+    "padding": 0,
+    "paper_recovered_nominal_bits_per_value_channel_excluding_norm": 2.0,
+    "payload_bits_per_value_vector": 256,
+    "rotation_seed_matrix_storage": "amortized per quantizer, not charged per token in nominal accounting"
+  }
+}

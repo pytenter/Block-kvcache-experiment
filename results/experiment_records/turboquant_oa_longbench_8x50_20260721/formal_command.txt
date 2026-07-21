@@ -1,0 +1,1 @@
+CUDA_VISIBLE_DEVICES=0  third_party/blockgtq/bench/bench_longbench.py --model  --device cuda:0 --method tq_oa_mse --outlier-indices-path  --outlier-bits 4 --normal-bits 3 --v-bits 2 --subtasks qasper hotpotqa multifieldqa_en 2wikimqa gov_report trec passage_retrieval_en lcc --max-samples 50 --max-input 8192 --out-tag tq_oa_mse_k35_v2_longbench_8tasks_50

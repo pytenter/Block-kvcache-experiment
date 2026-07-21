@@ -1,0 +1,32 @@
+{
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "method": "TurboQuant-Prod-K3/MSE-V3",
+  "k_bits": 3.0,
+  "v_bits": 3,
+  "max_input": 8192,
+  "max_samples": 5,
+  "longbench_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "quantization_metadata": {
+    "key_quantizer": "TurboQuant-Prod",
+    "key_total_bits": 3,
+    "key_mse_bits": 2,
+    "key_qjl_bits": 1,
+    "value_quantizer": "TurboQuant-MSE",
+    "value_bits": 3,
+    "simulation_mode": "FP reconstruct, not packed cache",
+    "key_quantization_position": "pre-RoPE k_proj output",
+    "value_quantization_position": "pre-RoPE v_proj output",
+    "tq_seed_base": 45,
+    "qjl_seed_base": 1042,
+    "qjl_projection_dim": 128
+  },
+  "subtasks": {
+    "qasper": {
+      "score": 12.31,
+      "metric": "qa_f1",
+      "n": 5,
+      "wall_time_s": 7.6
+    }
+  },
+  "avg_normalized": 12.31
+}

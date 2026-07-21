@@ -1,0 +1,11 @@
+{
+  "method_name": "Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2",
+  "indices_integrity_ok": true,
+  "unit_tests_passed": true,
+  "calibration_gate_passed": true,
+  "ppl_gate_passed": true,
+  "longbench_smoke_completed": true,
+  "nan_inf_oom_traceback": {},
+  "no_longbench_8x50_started": true,
+  "conclusion_boundary": "based on recovered/reported artifact specification; not an unambiguous official reproduction; FP reconstruction simulation only; no packed KV cache, fused kernel, speedup, or real memory reduction claim"
+}

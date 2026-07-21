@@ -1,0 +1,73 @@
+comparison_method,source_path,baseline_average,oa_average,average_diff_oa_minus_baseline,task,baseline_score,oa_score,task_diff_oa_minus_baseline,relative_change_vs_baseline
+FP16,results/longbench/blockgtq/longbench_llama31_8b_fp16_n50.json,55.54,53.21,-2.33,__average__,55.54,53.21,-2.33,-0.041952
+FP16,results/longbench/blockgtq/longbench_llama31_8b_fp16_n50.json,55.54,53.21,-2.33,qasper,43.4,46.89,3.49,0.080415
+FP16,results/longbench/blockgtq/longbench_llama31_8b_fp16_n50.json,55.54,53.21,-2.33,hotpotqa,42.52,38.16,-4.36,-0.10254
+FP16,results/longbench/blockgtq/longbench_llama31_8b_fp16_n50.json,55.54,53.21,-2.33,multifieldqa_en,58.55,53.25,-5.3,-0.090521
+FP16,results/longbench/blockgtq/longbench_llama31_8b_fp16_n50.json,55.54,53.21,-2.33,2wikimqa,51.29,43.97,-7.32,-0.142718
+FP16,results/longbench/blockgtq/longbench_llama31_8b_fp16_n50.json,55.54,53.21,-2.33,gov_report,34.89,33.59,-1.3,-0.03726
+FP16,results/longbench/blockgtq/longbench_llama31_8b_fp16_n50.json,55.54,53.21,-2.33,trec,72.0,70.0,-2.0,-0.027778
+FP16,results/longbench/blockgtq/longbench_llama31_8b_fp16_n50.json,55.54,53.21,-2.33,passage_retrieval_en,76.0,76.0,0.0,0.0
+FP16,results/longbench/blockgtq/longbench_llama31_8b_fp16_n50.json,55.54,53.21,-2.33,lcc,65.64,63.8,-1.84,-0.028032
+Uniform TurboQuant-MSE K3V3,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k3v3_n50.json,53.65,53.21,-0.44,__average__,53.65,53.21,-0.44,-0.008201
+Uniform TurboQuant-MSE K3V3,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k3v3_n50.json,53.65,53.21,-0.44,qasper,41.86,46.89,5.03,0.120162
+Uniform TurboQuant-MSE K3V3,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k3v3_n50.json,53.65,53.21,-0.44,hotpotqa,45.99,38.16,-7.83,-0.170254
+Uniform TurboQuant-MSE K3V3,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k3v3_n50.json,53.65,53.21,-0.44,multifieldqa_en,55.08,53.25,-1.83,-0.033224
+Uniform TurboQuant-MSE K3V3,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k3v3_n50.json,53.65,53.21,-0.44,2wikimqa,42.13,43.97,1.84,0.043674
+Uniform TurboQuant-MSE K3V3,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k3v3_n50.json,53.65,53.21,-0.44,gov_report,32.78,33.59,0.81,0.02471
+Uniform TurboQuant-MSE K3V3,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k3v3_n50.json,53.65,53.21,-0.44,trec,74.0,70.0,-4.0,-0.054054
+Uniform TurboQuant-MSE K3V3,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k3v3_n50.json,53.65,53.21,-0.44,passage_retrieval_en,74.0,76.0,2.0,0.027027
+Uniform TurboQuant-MSE K3V3,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k3v3_n50.json,53.65,53.21,-0.44,lcc,63.32,63.8,0.48,0.007581
+Uniform TurboQuant-MSE K2V2,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k2v2_n50.json,37.86,53.21,15.35,__average__,37.86,53.21,15.35,0.405441
+Uniform TurboQuant-MSE K2V2,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k2v2_n50.json,37.86,53.21,15.35,qasper,37.06,46.89,9.83,0.265246
+Uniform TurboQuant-MSE K2V2,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k2v2_n50.json,37.86,53.21,15.35,hotpotqa,29.45,38.16,8.71,0.295756
+Uniform TurboQuant-MSE K2V2,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k2v2_n50.json,37.86,53.21,15.35,multifieldqa_en,44.46,53.25,8.79,0.197706
+Uniform TurboQuant-MSE K2V2,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k2v2_n50.json,37.86,53.21,15.35,2wikimqa,22.47,43.97,21.5,0.956831
+Uniform TurboQuant-MSE K2V2,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k2v2_n50.json,37.86,53.21,15.35,gov_report,29.1,33.59,4.49,0.154296
+Uniform TurboQuant-MSE K2V2,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k2v2_n50.json,37.86,53.21,15.35,trec,66.0,70.0,4.0,0.060606
+Uniform TurboQuant-MSE K2V2,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k2v2_n50.json,37.86,53.21,15.35,passage_retrieval_en,34.0,76.0,42.0,1.235294
+Uniform TurboQuant-MSE K2V2,results/longbench/blockgtq/longbench_llama31_8b_tqmse_k2v2_n50.json,37.86,53.21,15.35,lcc,40.36,63.8,23.44,0.580773
+Block-GTQ K3V3,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k3v3_n50.json,54.01,53.21,-0.8,__average__,54.01,53.21,-0.8,-0.014812
+Block-GTQ K3V3,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k3v3_n50.json,54.01,53.21,-0.8,qasper,43.33,46.89,3.56,0.08216
+Block-GTQ K3V3,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k3v3_n50.json,54.01,53.21,-0.8,hotpotqa,44.04,38.16,-5.88,-0.133515
+Block-GTQ K3V3,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k3v3_n50.json,54.01,53.21,-0.8,multifieldqa_en,53.88,53.25,-0.63,-0.011693
+Block-GTQ K3V3,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k3v3_n50.json,54.01,53.21,-0.8,2wikimqa,43.36,43.97,0.61,0.014068
+Block-GTQ K3V3,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k3v3_n50.json,54.01,53.21,-0.8,gov_report,34.27,33.59,-0.68,-0.019842
+Block-GTQ K3V3,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k3v3_n50.json,54.01,53.21,-0.8,trec,68.0,70.0,2.0,0.029412
+Block-GTQ K3V3,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k3v3_n50.json,54.01,53.21,-0.8,passage_retrieval_en,76.0,76.0,0.0,0.0
+Block-GTQ K3V3,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k3v3_n50.json,54.01,53.21,-0.8,lcc,69.18,63.8,-5.38,-0.077768
+Block-GTQ K2V2,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_n50.json,50.34,53.21,2.87,__average__,50.34,53.21,2.87,0.057012
+Block-GTQ K2V2,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_n50.json,50.34,53.21,2.87,qasper,41.55,46.89,5.34,0.12852
+Block-GTQ K2V2,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_n50.json,50.34,53.21,2.87,hotpotqa,41.25,38.16,-3.09,-0.074909
+Block-GTQ K2V2,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_n50.json,50.34,53.21,2.87,multifieldqa_en,50.84,53.25,2.41,0.047404
+Block-GTQ K2V2,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_n50.json,50.34,53.21,2.87,2wikimqa,40.07,43.97,3.9,0.09733
+Block-GTQ K2V2,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_n50.json,50.34,53.21,2.87,gov_report,32.81,33.59,0.78,0.023773
+Block-GTQ K2V2,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_n50.json,50.34,53.21,2.87,trec,72.0,70.0,-2.0,-0.027778
+Block-GTQ K2V2,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_n50.json,50.34,53.21,2.87,passage_retrieval_en,68.0,76.0,8.0,0.117647
+Block-GTQ K2V2,results/longbench/blockgtq/longbench_llama31_8b_blockgtq_k2v2_n50.json,50.34,53.21,2.87,lcc,56.22,63.8,7.58,0.134827
+KIVI K2V2,results/longbench/kvtuner/longbench_llama31_8b_kivi_k2v2_n50.json,43.35,53.21,9.86,__average__,43.35,53.21,9.86,0.227451
+KIVI K2V2,results/longbench/kvtuner/longbench_llama31_8b_kivi_k2v2_n50.json,43.35,53.21,9.86,qasper,30.23,46.89,16.66,0.551108
+KIVI K2V2,results/longbench/kvtuner/longbench_llama31_8b_kivi_k2v2_n50.json,43.35,53.21,9.86,hotpotqa,33.34,38.16,4.82,0.144571
+KIVI K2V2,results/longbench/kvtuner/longbench_llama31_8b_kivi_k2v2_n50.json,43.35,53.21,9.86,multifieldqa_en,45.82,53.25,7.43,0.162156
+KIVI K2V2,results/longbench/kvtuner/longbench_llama31_8b_kivi_k2v2_n50.json,43.35,53.21,9.86,2wikimqa,39.72,43.97,4.25,0.106999
+KIVI K2V2,results/longbench/kvtuner/longbench_llama31_8b_kivi_k2v2_n50.json,43.35,53.21,9.86,gov_report,27.97,33.59,5.62,0.20093
+KIVI K2V2,results/longbench/kvtuner/longbench_llama31_8b_kivi_k2v2_n50.json,43.35,53.21,9.86,trec,60.0,70.0,10.0,0.166667
+KIVI K2V2,results/longbench/kvtuner/longbench_llama31_8b_kivi_k2v2_n50.json,43.35,53.21,9.86,passage_retrieval_en,66.0,76.0,10.0,0.151515
+KIVI K2V2,results/longbench/kvtuner/longbench_llama31_8b_kivi_k2v2_n50.json,43.35,53.21,9.86,lcc,43.74,63.8,20.06,0.458619
+KVTuner mixed,results/longbench/kvtuner/longbench_llama31_8b_kvtuner_kivi4_0_n50.json,54.08,53.21,-0.87,__average__,54.08,53.21,-0.87,-0.016087
+KVTuner mixed,results/longbench/kvtuner/longbench_llama31_8b_kvtuner_kivi4_0_n50.json,54.08,53.21,-0.87,qasper,45.15,46.89,1.74,0.038538
+KVTuner mixed,results/longbench/kvtuner/longbench_llama31_8b_kvtuner_kivi4_0_n50.json,54.08,53.21,-0.87,hotpotqa,42.26,38.16,-4.1,-0.097018
+KVTuner mixed,results/longbench/kvtuner/longbench_llama31_8b_kvtuner_kivi4_0_n50.json,54.08,53.21,-0.87,multifieldqa_en,58.62,53.25,-5.37,-0.091607
+KVTuner mixed,results/longbench/kvtuner/longbench_llama31_8b_kvtuner_kivi4_0_n50.json,54.08,53.21,-0.87,2wikimqa,45.45,43.97,-1.48,-0.032563
+KVTuner mixed,results/longbench/kvtuner/longbench_llama31_8b_kvtuner_kivi4_0_n50.json,54.08,53.21,-0.87,gov_report,32.67,33.59,0.92,0.02816
+KVTuner mixed,results/longbench/kvtuner/longbench_llama31_8b_kvtuner_kivi4_0_n50.json,54.08,53.21,-0.87,trec,72.0,70.0,-2.0,-0.027778
+KVTuner mixed,results/longbench/kvtuner/longbench_llama31_8b_kvtuner_kivi4_0_n50.json,54.08,53.21,-0.87,passage_retrieval_en,76.0,76.0,0.0,0.0
+KVTuner mixed,results/longbench/kvtuner/longbench_llama31_8b_kvtuner_kivi4_0_n50.json,54.08,53.21,-0.87,lcc,60.48,63.8,3.32,0.054894
+AQUA-KV,results/longbench/aquakv/longbench_aquakv_8tasks_50.json,55.55,53.21,-2.34,__average__,55.55,53.21,-2.34,-0.042124
+AQUA-KV,results/longbench/aquakv/longbench_aquakv_8tasks_50.json,55.55,53.21,-2.34,qasper,45.01,46.89,1.88,0.041768
+AQUA-KV,results/longbench/aquakv/longbench_aquakv_8tasks_50.json,55.55,53.21,-2.34,hotpotqa,42.49,38.16,-4.33,-0.101906
+AQUA-KV,results/longbench/aquakv/longbench_aquakv_8tasks_50.json,55.55,53.21,-2.34,multifieldqa_en,60.43,53.25,-7.18,-0.118815
+AQUA-KV,results/longbench/aquakv/longbench_aquakv_8tasks_50.json,55.55,53.21,-2.34,2wikimqa,50.55,43.97,-6.58,-0.130168
+AQUA-KV,results/longbench/aquakv/longbench_aquakv_8tasks_50.json,55.55,53.21,-2.34,gov_report,32.49,33.59,1.1,0.033857
+AQUA-KV,results/longbench/aquakv/longbench_aquakv_8tasks_50.json,55.55,53.21,-2.34,trec,72.0,70.0,-2.0,-0.027778
+AQUA-KV,results/longbench/aquakv/longbench_aquakv_8tasks_50.json,55.55,53.21,-2.34,passage_retrieval_en,76.0,76.0,0.0,0.0
+AQUA-KV,results/longbench/aquakv/longbench_aquakv_8tasks_50.json,55.55,53.21,-2.34,lcc,65.46,63.8,-1.66,-0.025359

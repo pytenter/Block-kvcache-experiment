@@ -47,6 +47,7 @@ import torch.nn as nn
 __all__ = [
     "build_unaccelerated_quantizers",
     "patch_model_kv",
+    "patch_model_kv_outlier_aware",
     "unpatch_model_kv",
     "patch_model_kv_buffered",
 ]
@@ -152,6 +153,43 @@ def patch_model_kv(model, k_quantizers, v_quantizers, head_dim, n_kv_heads):
         handles.append((attn, orig_k, orig_v))
     return handles
 
+
+
+class _OutlierAwareKProj(nn.Module):
+    """Wrap one layer's k_proj with a layer-aware OA TurboQuant simulation."""
+
+    def __init__(self, orig_proj, head_dim, n_kv_heads, layer_quantizer):
+        super().__init__()
+        self.orig = orig_proj
+        self.hd = head_dim
+        self.nkv = n_kv_heads
+        self.q = layer_quantizer
+
+    @torch.no_grad()
+    def forward(self, x, **kwargs):
+        out = self.orig(x, **kwargs)
+        batch_shape = out.shape[:-1]
+        kv = out.float().reshape(*batch_shape, self.nkv, self.hd)
+        rec = self.q.compress_decompress(kv)
+        return rec.reshape(*batch_shape, self.nkv * self.hd).to(out.dtype)
+
+
+def patch_model_kv_outlier_aware(model, k_layer_quantizers, v_quantizers,
+                                 head_dim, n_kv_heads):
+    """Wrap K with layer-aware OA TQ-MSE and V with uniform TQ-MSE.
+
+    This is a pre-RoPE floating-point reconstruction simulation only. It does
+    not create a packed KV cache, fused kernel, speedup, or memory reduction.
+    """
+    handles = []
+    for li, layer in enumerate(model.model.layers):
+        attn = layer.self_attn
+        orig_k, orig_v = attn.k_proj, attn.v_proj
+        attn.k_proj = _OutlierAwareKProj(
+            orig_k, head_dim, n_kv_heads, k_layer_quantizers[li])
+        attn.v_proj = _UnaccelProj(orig_v, head_dim, n_kv_heads, v_quantizers[li])
+        handles.append((attn, orig_k, orig_v))
+    return handles
 
 def unpatch_model_kv(handles):
     """Restore the original ``k_proj`` / ``v_proj`` modules."""

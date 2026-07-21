@@ -1,0 +1,28 @@
+{
+  "method_name": "Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2",
+  "result_completed": true,
+  "exactly_eight_tasks": true,
+  "all_tasks_n50": true,
+  "avg_normalized": 53.21,
+  "total_runtime_sec_task_sum": 3852.5,
+  "average_sample_runtime_sec_task_sum": 9.6312,
+  "indices_loaded_all_layers_heads": "metadata reports 32 layers x 8 KV heads; unit coverage from Stage B",
+  "split_quantizer_semantics": "32 channels x MSE4 and 96 channels x MSE3 independent TurboQuantMSE sub-quantizers",
+  "value_quantizer": "uniform TurboQuant-MSE V2",
+  "not_random32": true,
+  "not_uniform_fallback": true,
+  "dynamic_indices": false,
+  "stage_b_smoke_overwritten": false,
+  "log_problem_counts": {
+    "Traceback": 0,
+    "RuntimeError": 0,
+    "CUDA out of memory": 0,
+    "OOM": 0,
+    "NaN": 0,
+    "Inf": 0
+  },
+  "nan_inf_oom_traceback_detected": false,
+  "severe_task_degradation": [],
+  "per_sample_results": "not_available; runner did not save per-sample predictions",
+  "boundary": "based on recovered/reported artifact specification; not an unambiguous official TurboQuant reproduction; pre-RoPE FP reconstruction simulation; no packed KV cache; no fused kernel; no real memory-reduction or speedup claim"
+}

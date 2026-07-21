@@ -1,0 +1,39 @@
+completed layer 1/32
+completed layer 2/32
+completed layer 3/32
+completed layer 4/32
+completed layer 5/32
+completed layer 6/32
+completed layer 7/32
+completed layer 8/32
+completed layer 9/32
+completed layer 10/32
+completed layer 11/32
+completed layer 12/32
+completed layer 13/32
+completed layer 14/32
+completed layer 15/32
+completed layer 16/32
+completed layer 17/32
+completed layer 18/32
+completed layer 19/32
+completed layer 20/32
+completed layer 21/32
+completed layer 22/32
+completed layer 23/32
+completed layer 24/32
+completed layer 25/32
+completed layer 26/32
+completed layer 27/32
+completed layer 28/32
+completed layer 29/32
+completed layer 30/32
+completed layer 31/32
+completed layer 32/32
+{
+  "oa_lower_mse_than_uniform_mse3": true,
+  "oa_lower_mse_than_random32_mean": true,
+  "finite": true,
+  "indices_integrity": true
+}
+gate_passed=True

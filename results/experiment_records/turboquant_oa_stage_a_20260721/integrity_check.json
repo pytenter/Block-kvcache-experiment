@@ -1,0 +1,138 @@
+{
+  "all_outputs_finite": true,
+  "calib_k_position": "pre-RoPE",
+  "calib_k_shape": [
+    32,
+    8,
+    2048,
+    128
+  ],
+  "calibration_cache_semantics_clear": true,
+  "diagnostics": {
+    "channels_with_frequency_ge_0_75": [],
+    "channels_with_frequency_ge_0_90": [],
+    "inter_layer_same_head_jaccard": {
+      "max": 0.6410256410256411,
+      "median": 0.16363636363636364,
+      "min": 0.015873015873015872
+    },
+    "jaccard": {
+      "max": 1.0,
+      "median": 0.7777777777777778,
+      "min": 0.4222222222222222
+    },
+    "l2_rms_mismatch_layer_heads": 0,
+    "l2_rms_rankings_identical": true,
+    "max_global_channel_frequency": 0.46484375,
+    "same_layer_cross_head_jaccard": {
+      "max": 0.5609756097560976,
+      "median": 0.16363636363636364,
+      "min": 0.03225806451612903
+    },
+    "spearman_rank_correlation": {
+      "max": 0.9983405054019411,
+      "median": 0.9474398004028566,
+      "min": 0.6945271012635048
+    },
+    "top_k_energy_share": {
+      "max": 0.9151825298944545,
+      "median": 0.7350397330167935,
+      "min": 0.5911674039420795
+    },
+    "top_vs_remaining_energy_ratio": {
+      "max": 32.370054989135554,
+      "median": 8.322453248917451,
+      "min": 4.337965619196227
+    }
+  },
+  "expected_outlier_score_rows": 32768,
+  "expected_split_stability_rows": 768,
+  "formal_mixed_precision_quantizer_implemented": false,
+  "key_3_5_bit_accounting_exact": true,
+  "l2_rms_rankings_identical": true,
+  "longbench_run": false,
+  "longbench_runner_modified": false,
+  "method_name": "Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2",
+  "outlier_score_rows": 32768,
+  "post_rope_analysis": "not_available",
+  "ppl_run": false,
+  "shape_test": {
+    "results": [
+      {
+        "bits": 4,
+        "centroids": 16,
+        "deterministic_seed_supported": true,
+        "dimension": 32,
+        "random_all_finite": true,
+        "random_output_shape": [
+          7,
+          32
+        ],
+        "rotation_shape": [
+          32,
+          32
+        ],
+        "zero_all_finite": true,
+        "zero_output_shape": [
+          3,
+          32
+        ]
+      },
+      {
+        "bits": 3,
+        "centroids": 8,
+        "deterministic_seed_supported": true,
+        "dimension": 96,
+        "random_all_finite": true,
+        "random_output_shape": [
+          7,
+          96
+        ],
+        "rotation_shape": [
+          96,
+          96
+        ],
+        "zero_all_finite": true,
+        "zero_output_shape": [
+          3,
+          96
+        ]
+      },
+      {
+        "bits": 2,
+        "centroids": 4,
+        "deterministic_seed_supported": true,
+        "dimension": 128,
+        "random_all_finite": true,
+        "random_output_shape": [
+          7,
+          128
+        ],
+        "rotation_shape": [
+          128,
+          128
+        ],
+        "zero_all_finite": true,
+        "zero_output_shape": [
+          3,
+          128
+        ]
+      }
+    ],
+    "supported": true
+  },
+  "split_names": [
+    "A",
+    "B",
+    "C"
+  ],
+  "split_stability_rows": 768,
+  "split_token_counts": {
+    "A": 682,
+    "B": 682,
+    "C": 682
+  },
+  "splits_non_overlapping": true,
+  "top_k_indices_output": true,
+  "turboquant_mse_subvector_shapes_supported": true
+}

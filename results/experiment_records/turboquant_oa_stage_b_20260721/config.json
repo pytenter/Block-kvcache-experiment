@@ -1,0 +1,43 @@
+{
+  "method_name": "Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2",
+  "required_labels": [
+    "based on recovered/reported artifact specification",
+    "not an unambiguous official reproduction",
+    "pre-RoPE FP reconstruction simulation",
+    "no packed KV cache",
+    "no fused kernel",
+    "no real speedup or memory-reduction claim"
+  ],
+  "stage_a_outlier_indices": "results/experiment_records/turboquant_oa_stage_a_20260721/outlier_indices.json",
+  "calib_cache": "calib_caches/llama31_8b_instruct_wt2_test_2k.pt",
+  "key": {
+    "outlier_channels": 32,
+    "outlier_bits": 4,
+    "normal_channels": 96,
+    "normal_bits": 3,
+    "nominal_bits_per_channel": 3.5,
+    "simulated_bits_including_norms": 3.5,
+    "norms": "two FP16 norms"
+  },
+  "value": {
+    "channels": 128,
+    "bits": 2,
+    "nominal_bits_per_channel": 2.0,
+    "simulated_bits_including_norm": 2.125
+  },
+  "combined_bit_conventions": {
+    "recovered_nominal_convention": 2.75,
+    "including_value_fp16_norm": 2.8125,
+    "including_key_and_value_fp16_norms": 2.8125
+  },
+  "indices_scope": "per-layer/per-KV-head static",
+  "calibration_position": "pre-RoPE",
+  "evaluation_position": "pre-RoPE",
+  "base_seeds": {
+    "k_base_seed": 42,
+    "v_seed_base": 1000
+  },
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "longbench_max_input": 8192,
+  "not_run": "LongBench 8x50 intentionally not run"
+}

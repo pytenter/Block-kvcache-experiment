@@ -1,0 +1,6 @@
+method,loss,ppl,tokens,runtime_s,logits_finite,delta_ppl,relative_ppl_degradation,method_config,nan_or_inf
+FP16,4.88560390,132.37038030,46,0.42,True,0.00000000,0.00000000,K/V FP16,False
+Uniform TurboQuant-MSE K2V2,4.99748850,148.04088694,46,0.15,True,15.67050664,0.11838378,"K=uniform MSE2, V=uniform MSE2",False
+Uniform TurboQuant-MSE K3V3,4.92486095,137.67019786,46,0.09,True,5.29981756,0.04003779,"K=uniform MSE3, V=uniform MSE3",False
+Uniform TurboQuant-MSE K3V2,4.96601772,143.45447293,46,0.08,True,11.08409263,0.08373544,"K=uniform MSE3, V=uniform MSE2",False
+Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2,4.87255478,130.65428370,46,0.14,True,-1.71609660,-0.01296435,"K=top32 MSE4 + remaining96 MSE3, V=uniform MSE2",False

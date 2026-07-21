@@ -1,0 +1,35 @@
+{
+  "arch": "gqa",
+  "calib_k_dtype": "torch.float32",
+  "calib_k_semantics": "[layer, kv_head, token, head_dim]",
+  "calib_k_shape": [
+    32,
+    8,
+    2048,
+    128
+  ],
+  "calib_q_dtype": "torch.float32",
+  "calib_q_semantics": "[layer, kv_head, grouped_query_sample, head_dim]",
+  "calib_q_shape": [
+    32,
+    8,
+    8192,
+    128
+  ],
+  "calibration_cache_path": "calib_caches/llama31_8b_instruct_wt2_test_2k.pt",
+  "calibration_cache_sha256": "8c05063789a5854c2150279a2e57a1f7cf0a3f28ec5f1d1ccaa92d002cb8d4ed",
+  "finite_calib_k": true,
+  "head_dim": 128,
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "n_kv": 8,
+  "n_layer": 32,
+  "n_q": 32,
+  "n_samples_q": 8192,
+  "n_tokens": 2048,
+  "position": "pre-RoPE projection activations from build_calib_cache.py",
+  "q_convention": "all_heads_per_kv_group",
+  "q_per_kv": 4,
+  "score": "energy",
+  "source": "wikitext2_calib_2k.txt first 2048 tokens",
+  "valid_token_count": 2048
+}

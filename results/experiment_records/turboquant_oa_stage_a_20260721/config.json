@@ -1,0 +1,36 @@
+{
+  "calib_cache": "calib_caches/llama31_8b_instruct_wt2_test_2k.pt",
+  "channel_split_semantics": "A: split original channels first, then quantize each subvector independently",
+  "dynamic_indices": "not implemented; Stage A outputs static per-layer/per-KV-head calibration indices",
+  "method_name": "Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2",
+  "num_samples": null,
+  "output_dir": "results/experiment_records/turboquant_oa_stage_a_20260721",
+  "rotation_split_semantics_rejected": "B: rotate full 128-vector before selecting top channels is not used without evidence",
+  "sample_offset": 0,
+  "score_type": "channel_l2",
+  "seed": 20260721,
+  "split_ranges": {
+    "A": {
+      "count": 682,
+      "first_token": 0,
+      "last_token": 681
+    },
+    "B": {
+      "count": 682,
+      "first_token": 682,
+      "last_token": 1363
+    },
+    "C": {
+      "count": 682,
+      "first_token": 1364,
+      "last_token": 2045
+    },
+    "combined": {
+      "count": 2046,
+      "first_token": 0,
+      "last_token": 2045
+    }
+  },
+  "token_limit": null,
+  "top_k": 32
+}

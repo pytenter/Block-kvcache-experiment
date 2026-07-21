@@ -1,0 +1,49 @@
+usage: bench_longbench.py [-h] [--model MODEL] [--device DEVICE]
+                          [--method {fp16,tq_mse,tq_prod,tq_oa_mse,block_gtq}]
+                          [--calib-cache CALIB_CACHE] [--k-bits K_BITS]
+                          [--v-bits V_BITS]
+                          [--outlier-indices-path OUTLIER_INDICES_PATH]
+                          [--outlier-bits OUTLIER_BITS]
+                          [--normal-bits NORMAL_BITS]
+                          [--k-base-seed K_BASE_SEED]
+                          [--tq-target {kv,k_only,v_only}] [--tq-seed TQ_SEED]
+                          [--qjl-seed QJL_SEED]
+                          [--subtasks {2wikimqa,gov_report,hotpotqa,lcc,multi_news,multifieldqa_en,passage_retrieval_en,qasper,qmsum,repobench-p,samsum,trec,triviaqa} [{2wikimqa,gov_report,hotpotqa,lcc,multi_news,multifieldqa_en,passage_retrieval_en,qasper,qmsum,repobench-p,samsum,trec,triviaqa} ...]]
+                          [--max-samples MAX_SAMPLES] [--max-input MAX_INPUT]
+                          [--fp16] [--out-tag OUT_TAG]
+
+options:
+  -h, --help            show this help message and exit
+  --model MODEL
+  --device DEVICE
+  --method {fp16,tq_mse,tq_prod,tq_oa_mse,block_gtq}
+                        KV-cache method (default: block_gtq).
+  --calib-cache CALIB_CACHE
+                        Path to the .pt from examples/build_calib_cache.py
+                        (required only for --method block_gtq).
+  --k-bits K_BITS       K bits/dim (uniform for tq_mse; average for
+                        block_gtq).
+  --v-bits V_BITS
+  --outlier-indices-path OUTLIER_INDICES_PATH
+                        Stage A outlier indices JSON; used only with --method
+                        tq_oa_mse.
+  --outlier-bits OUTLIER_BITS
+                        Outlier channel bit width; used only with --method
+                        tq_oa_mse.
+  --normal-bits NORMAL_BITS
+                        Normal channel bit width; used only with --method
+                        tq_oa_mse.
+  --k-base-seed K_BASE_SEED
+                        Base seed for OA K rotations; used only with --method
+                        tq_oa_mse.
+  --tq-target {kv,k_only,v_only}
+                        TQ-MSE quantization target; only valid with --method
+                        tq_mse.
+  --tq-seed TQ_SEED     Base seed for TurboQuant rotations in tq_prod.
+  --qjl-seed QJL_SEED   Base seed for QJL projections in tq_prod.
+  --subtasks {2wikimqa,gov_report,hotpotqa,lcc,multi_news,multifieldqa_en,passage_retrieval_en,qasper,qmsum,repobench-p,samsum,trec,triviaqa} [{2wikimqa,gov_report,hotpotqa,lcc,multi_news,multifieldqa_en,passage_retrieval_en,qasper,qmsum,repobench-p,samsum,trec,triviaqa} ...]
+  --max-samples MAX_SAMPLES
+                        Cap samples per subtask (smoke / quick validation).
+  --max-input MAX_INPUT
+  --fp16                Legacy alias for --method fp16.
+  --out-tag OUT_TAG

@@ -26,6 +26,7 @@ output, so the calibrate point matches the apply point). Pass ``--fp16`` to
 score the uncompressed baseline.
 """
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -44,9 +45,12 @@ from bench.longbench_config import (
     DEFAULT_INPUT_CAP, LONGBENCH_PIN,
 )
 from bench._longbench_scorer import score_subtask
-from blockgtq.tq import TurboQuantMSE
+from blockgtq.tq import (
+    OutlierAwareTurboQuantMSE, TurboQuantFull, TurboQuantMSE,
+)
 from blockgtq.unaccelerated import (
-    build_unaccelerated_quantizers, patch_model_kv, unpatch_model_kv,
+    build_unaccelerated_quantizers, patch_model_kv,
+    patch_model_kv_outlier_aware, unpatch_model_kv,
 )
 
 _LB_DATA_DIR = Path(os.environ.get(
@@ -164,6 +168,58 @@ def build_uniform_tq_quantizers(n_layers, nkv, hd, k_bits, v_bits, device):
     )
 
 
+def build_tq_prod_k_quantizers(n_layers, nkv, hd, k_bits, tq_seed, qjl_seed, device):
+    """Build full-head TurboQuant-Prod quantizers for K only."""
+    dev = torch.device(device)
+    return [
+        [TurboQuantFull(
+            d=hd, bit_width=k_bits, seed=tq_seed + li * nkv + hi,
+            qjl_seed=qjl_seed + li * nkv + hi, device=dev)
+         for hi in range(nkv)]
+        for li in range(n_layers)
+    ]
+
+
+def build_tq_prod_quantizers(n_layers, nkv, hd, k_bits, v_bits,
+                             tq_seed, qjl_seed, device):
+    """Build K=TurboQuant-Prod and V=TurboQuant-MSE quantizers."""
+    return (
+        build_tq_prod_k_quantizers(
+            n_layers, nkv, hd, k_bits, tq_seed, qjl_seed, device),
+        build_uniform_tq_v_quantizers(n_layers, nkv, hd, v_bits, device),
+    )
+
+
+def file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_outlier_indices(path):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    return data
+
+
+def build_oa_tq_quantizers(n_layers, nkv, hd, outlier_indices,
+                           outlier_bits, normal_bits, k_base_seed,
+                           v_bits, device):
+    """Build OA K layer quantizers and uniform TQ-MSE V quantizers."""
+    dev = torch.device(device)
+    kq = [
+        OutlierAwareTurboQuantMSE(
+            layer_idx=li, num_kv_heads=nkv, head_dim=hd,
+            outlier_indices=outlier_indices, outlier_bits=outlier_bits,
+            normal_bits=normal_bits, base_seed=k_base_seed, device=dev)
+        for li in range(n_layers)
+    ]
+    vq = build_uniform_tq_v_quantizers(n_layers, nkv, hd, v_bits, device)
+    return kq, vq
+
+
 def build_identity_quantizers(n_layers, nkv):
     return [[IdentityQuantizer() for _ in range(nkv)] for _ in range(n_layers)]
 
@@ -172,7 +228,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="meta-llama/Llama-3.1-8B-Instruct")
     ap.add_argument("--device", default="cuda:0")
-    ap.add_argument("--method", choices=("fp16", "tq_mse", "block_gtq"),
+    ap.add_argument("--method", choices=("fp16", "tq_mse", "tq_prod", "tq_oa_mse", "block_gtq"),
                     default="block_gtq",
                     help="KV-cache method (default: block_gtq).")
     ap.add_argument("--calib-cache", default=None,
@@ -181,9 +237,23 @@ def main():
     ap.add_argument("--k-bits", type=float, default=3.0,
                     help="K bits/dim (uniform for tq_mse; average for block_gtq).")
     ap.add_argument("--v-bits", type=int, default=3)
+    ap.add_argument("--outlier-indices-path", default=str(
+        Path(__file__).resolve().parents[3]
+        / "results/experiment_records/turboquant_oa_stage_a_20260721/outlier_indices.json"),
+        help="Stage A outlier indices JSON; used only with --method tq_oa_mse.")
+    ap.add_argument("--outlier-bits", type=int, default=4,
+                    help="Outlier channel bit width; used only with --method tq_oa_mse.")
+    ap.add_argument("--normal-bits", type=int, default=3,
+                    help="Normal channel bit width; used only with --method tq_oa_mse.")
+    ap.add_argument("--k-base-seed", type=int, default=42,
+                    help="Base seed for OA K rotations; used only with --method tq_oa_mse.")
     ap.add_argument("--tq-target", choices=("kv", "k_only", "v_only"),
                     default="kv",
                     help="TQ-MSE quantization target; only valid with --method tq_mse.")
+    ap.add_argument("--tq-seed", type=int, default=42,
+                    help="Base seed for TurboQuant rotations in tq_prod.")
+    ap.add_argument("--qjl-seed", type=int, default=1042,
+                    help="Base seed for QJL projections in tq_prod.")
     ap.add_argument("--subtasks", nargs="+", default=list(SUBTASKS),
                     choices=sorted(PROMPT_TEMPLATES))
     ap.add_argument("--max-samples", type=int, default=None,
@@ -202,6 +272,15 @@ def main():
     if (selected_method == "tq_mse" and args.tq_target in ("kv", "k_only")
             and int(args.k_bits) != args.k_bits):
         ap.error("--method tq_mse requires integer --k-bits when quantizing K")
+    if selected_method == "tq_prod" and int(args.k_bits) != args.k_bits:
+        ap.error("--method tq_prod requires integer --k-bits")
+    if selected_method == "tq_prod" and int(args.k_bits) < 2:
+        ap.error("--method tq_prod requires --k-bits >= 2")
+
+    if selected_method == "tq_oa_mse" and not args.outlier_indices_path:
+        ap.error("--outlier-indices-path is required for --method tq_oa_mse")
+    if selected_method == "tq_oa_mse" and (args.outlier_bits, args.normal_bits, args.v_bits) != (4, 3, 2):
+        print("[warning] tq_oa_mse requested with non-Stage-B default bits; metadata will record the explicit values.")
 
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     if tokenizer.pad_token is None:
@@ -217,6 +296,7 @@ def main():
 
     method = "fp16"
     hooks = None
+    quantization_metadata = {}
     if selected_method == "tq_mse":
         k_bits = int(args.k_bits) if args.tq_target in ("kv", "k_only") else None
         kq = vq = None
@@ -235,6 +315,93 @@ def main():
         else:
             method = f"TQ-MSE-K{k_bits}V{args.v_bits}"
         hooks = patch_model_kv(model, kq, vq, hd, nkv)
+    elif selected_method == "tq_prod":
+        k_bits = int(args.k_bits)
+        kq, vq = build_tq_prod_quantizers(
+            n_layers, nkv, hd, k_bits, args.v_bits,
+            args.tq_seed, args.qjl_seed, args.device)
+        hooks = patch_model_kv(model, kq, vq, hd, nkv)
+        method = f"TurboQuant-Prod-K{k_bits}/MSE-V{args.v_bits}"
+        quantization_metadata = {
+            "key_quantizer": "TurboQuant-Prod",
+            "key_total_bits": k_bits,
+            "key_mse_bits": k_bits - 1,
+            "key_qjl_bits": 1,
+            "value_quantizer": "TurboQuant-MSE",
+            "value_bits": args.v_bits,
+            "simulation_mode": "FP reconstruct, not packed cache",
+            "key_quantization_position": "pre-RoPE k_proj output",
+            "value_quantization_position": "pre-RoPE v_proj output",
+            "tq_seed_base": args.tq_seed,
+            "qjl_seed_base": args.qjl_seed,
+            "qjl_projection_dim": hd,
+        }
+        print("Key quantizer: TurboQuant-Prod")
+        print(f"Key total bits: {k_bits}")
+        print(f"Key MSE bits: {k_bits - 1}")
+        print("Key QJL bits: 1")
+        print("Value quantizer: TurboQuant-MSE")
+        print(f"Value bits: {args.v_bits}")
+        print("Simulation mode: FP reconstruct, not packed cache")
+    elif selected_method == "tq_oa_mse":
+        outlier_path = Path(args.outlier_indices_path)
+        outlier_indices = load_outlier_indices(outlier_path)
+        kq, vq = build_oa_tq_quantizers(
+            n_layers, nkv, hd, outlier_indices,
+            args.outlier_bits, args.normal_bits, args.k_base_seed,
+            args.v_bits, args.device)
+        hooks = patch_model_kv_outlier_aware(model, kq, vq, hd, nkv)
+        method = OutlierAwareTurboQuantMSE.method_name
+        key_nominal_bits = 3.5
+        key_sim_bits = 3.5
+        value_nominal_bits = float(args.v_bits)
+        value_sim_bits = value_nominal_bits + 16 / 128
+        quantization_metadata = {
+            "method_name": method,
+            "specification_provenance": "based on recovered/reported artifact specification",
+            "official_reproduction": False,
+            "official_reproduction_note": "not an unambiguous official reproduction",
+            "outlier_indices_path": str(outlier_path),
+            "outlier_indices_sha256": file_sha256(outlier_path),
+            "outlier_bits": args.outlier_bits,
+            "normal_bits": args.normal_bits,
+            "value_bits": args.v_bits,
+            "number_of_layers": n_layers,
+            "number_of_kv_heads": nkv,
+            "head_dim": hd,
+            "indices_scope": "per-layer/per-KV-head static",
+            "calibration_position": "pre-RoPE",
+            "evaluation_position": "pre-RoPE",
+            "base_seeds": {"k_base_seed": args.k_base_seed, "v_seed_base": 1000},
+            "nominal_k_bits": key_nominal_bits,
+            "simulated_k_bits_including_norms": key_sim_bits,
+            "nominal_v_bits": value_nominal_bits,
+            "simulated_v_bits_including_norm": value_sim_bits,
+            "combined_bit_conventions": {
+                "recovered_nominal_convention": (key_nominal_bits + value_nominal_bits) / 2,
+                "including_value_fp16_norm": (key_nominal_bits + value_sim_bits) / 2,
+                "including_key_and_value_fp16_norms": (key_sim_bits + value_sim_bits) / 2,
+            },
+            "simulation_only": True,
+            "simulation_mode": "pre-RoPE FP reconstruction simulation",
+            "packed_kv_cache": False,
+            "fused_kernel": False,
+            "speedup_or_memory_reduction_claim": False,
+        }
+        print("Method:")
+        print("Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2")
+        print("Key:")
+        print(f"32 channels x {args.outlier_bits} bit")
+        print(f"96 channels x {args.normal_bits} bit")
+        print("2 FP16 norms")
+        print(f"{key_nominal_bits:g} nominal bits/channel")
+        print("Value:")
+        print(f"128 channels x {args.v_bits} bit")
+        print("1 FP16 norm in simulation")
+        print(f"{value_sim_bits:g} bits/channel including norm")
+        print("Mode:")
+        print("pre-RoPE FP reconstruction simulation")
+        print("not packed cache")
     elif selected_method == "block_gtq":
         # Build Block-GTQ (K) + TurboQuant-MSE (V) per (layer, head) from the
         # calib cache, then patch. calib_q holds all GQA query heads as samples;
@@ -276,9 +443,10 @@ def main():
     with open(out_json, "w") as f:
         json.dump({
             "model": args.model, "method": method,
-            "k_bits": args.k_bits, "v_bits": args.v_bits,
+            "k_bits": (3.5 if selected_method == "tq_oa_mse" else args.k_bits), "v_bits": args.v_bits,
             "max_input": args.max_input, "max_samples": args.max_samples,
             "longbench_pin": LONGBENCH_PIN,
+            "quantization_metadata": quantization_metadata,
             "subtasks": subtask_scores, "avg_normalized": avg,
         }, f, indent=2, default=str)
     print(f"Saved {out_json}")

@@ -1,0 +1,179 @@
+{
+  "method_name": "Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2",
+  "specification_provenance": "based on recovered/reported artifact specification",
+  "official_reproduction_note": "not an unambiguous official reproduction",
+  "simulation_mode": "pre-RoPE FP reconstruction simulation",
+  "packed_kv_cache": false,
+  "fused_kernel": false,
+  "speedup_or_memory_reduction_claim": false,
+  "global_mean_mse": {
+    "uniform_mse3": 0.15511192167468835,
+    "uniform_mse4": 0.04225152813887689,
+    "outlier_aware_k3_5": 0.06807076113909716,
+    "random32_k3_5_mean": 0.12459854368062225
+  },
+  "oa_vs_uniform_mse3_reduction": 0.5611506813650342,
+  "oa_vs_uniform_mse4_reduction": -0.6110840042365998,
+  "oa_vs_random32_reduction": 0.45367931977134635,
+  "gate_passed": true,
+  "gate_criteria": {
+    "oa_lower_mse_than_uniform_mse3": true,
+    "oa_lower_mse_than_random32_mean": true,
+    "finite": true,
+    "indices_integrity": true
+  },
+  "best_oa_improvements_vs_uniform_mse3": [
+    {
+      "layer": 29,
+      "kv_head": 6,
+      "uniform_mse3_minus_oa": 0.29230548441410065,
+      "oa_mse": 0.10221098363399506,
+      "top32_energy_share": "0.9151825298944545",
+      "min_jaccard": "0.9393939393939394"
+    },
+    {
+      "layer": 9,
+      "kv_head": 2,
+      "uniform_mse3_minus_oa": 0.2338022142648697,
+      "oa_mse": 0.07994936406612396,
+      "top32_energy_share": "0.7830230652567481",
+      "min_jaccard": "0.7777777777777778"
+    },
+    {
+      "layer": 14,
+      "kv_head": 2,
+      "uniform_mse3_minus_oa": 0.16593001782894135,
+      "oa_mse": 0.06652744114398956,
+      "top32_energy_share": "0.809356421037136",
+      "min_jaccard": "0.8823529411764706"
+    },
+    {
+      "layer": 23,
+      "kv_head": 7,
+      "uniform_mse3_minus_oa": 0.15728877112269402,
+      "oa_mse": 0.05551477149128914,
+      "top32_energy_share": "0.8071674171768144",
+      "min_jaccard": "0.7297297297297297"
+    },
+    {
+      "layer": 4,
+      "kv_head": 3,
+      "uniform_mse3_minus_oa": 0.15575944632291794,
+      "oa_mse": 0.0791991725564003,
+      "top32_energy_share": "0.8174406058241233",
+      "min_jaccard": "0.8823529411764706"
+    },
+    {
+      "layer": 11,
+      "kv_head": 1,
+      "uniform_mse3_minus_oa": 0.14750762283802032,
+      "oa_mse": 0.07911230623722076,
+      "top32_energy_share": "0.6783860752626246",
+      "min_jaccard": "0.6842105263157895"
+    },
+    {
+      "layer": 21,
+      "kv_head": 1,
+      "uniform_mse3_minus_oa": 0.1443648263812065,
+      "oa_mse": 0.055609144270420074,
+      "top32_energy_share": "0.8562083829011186",
+      "min_jaccard": "1.0"
+    },
+    {
+      "layer": 28,
+      "kv_head": 7,
+      "uniform_mse3_minus_oa": 0.1388503760099411,
+      "oa_mse": 0.06446315348148346,
+      "top32_energy_share": "0.770873077376909",
+      "min_jaccard": "0.6410256410256411"
+    },
+    {
+      "layer": 31,
+      "kv_head": 3,
+      "uniform_mse3_minus_oa": 0.1376546323299408,
+      "oa_mse": 0.07616069912910461,
+      "top32_energy_share": "0.7851346098908116",
+      "min_jaccard": "0.7777777777777778"
+    },
+    {
+      "layer": 3,
+      "kv_head": 2,
+      "uniform_mse3_minus_oa": 0.1365233063697815,
+      "oa_mse": 0.06687802076339722,
+      "top32_energy_share": "0.788415021709224",
+      "min_jaccard": "0.8823529411764706"
+    }
+  ],
+  "worst_low_stability_heads_by_oa_mse": [
+    {
+      "layer": 10,
+      "kv_head": 7,
+      "oa_mse": 0.10373827815055847,
+      "top32_energy_share": "0.6596300620185724",
+      "min_jaccard": "0.6"
+    },
+    {
+      "layer": 16,
+      "kv_head": 5,
+      "oa_mse": 0.0913589596748352,
+      "top32_energy_share": "0.6876873739078185",
+      "min_jaccard": "0.5609756097560976"
+    },
+    {
+      "layer": 15,
+      "kv_head": 7,
+      "oa_mse": 0.09027720242738724,
+      "top32_energy_share": "0.6696779642809492",
+      "min_jaccard": "0.5609756097560976"
+    },
+    {
+      "layer": 10,
+      "kv_head": 4,
+      "oa_mse": 0.08962336927652359,
+      "top32_energy_share": "0.6543834658399943",
+      "min_jaccard": "0.6"
+    },
+    {
+      "layer": 17,
+      "kv_head": 7,
+      "oa_mse": 0.08800025284290314,
+      "top32_energy_share": "0.6878035852208028",
+      "min_jaccard": "0.5609756097560976"
+    },
+    {
+      "layer": 16,
+      "kv_head": 2,
+      "oa_mse": 0.08676828444004059,
+      "top32_energy_share": "0.6780183759526552",
+      "min_jaccard": "0.5609756097560976"
+    },
+    {
+      "layer": 27,
+      "kv_head": 4,
+      "oa_mse": 0.08287627249956131,
+      "top32_energy_share": "0.6776762162551228",
+      "min_jaccard": "0.4883720930232558"
+    },
+    {
+      "layer": 26,
+      "kv_head": 6,
+      "oa_mse": 0.08217346668243408,
+      "top32_energy_share": "0.6755099010873346",
+      "min_jaccard": "0.5238095238095238"
+    },
+    {
+      "layer": 9,
+      "kv_head": 0,
+      "oa_mse": 0.08150702714920044,
+      "top32_energy_share": "0.682431076194848",
+      "min_jaccard": "0.6"
+    },
+    {
+      "layer": 9,
+      "kv_head": 3,
+      "oa_mse": 0.07977563142776489,
+      "top32_energy_share": "0.7146290429260311",
+      "min_jaccard": "0.6"
+    }
+  ]
+}

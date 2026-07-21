@@ -1,0 +1,24 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<04:44,  1.02it/s]Loading weights:   1%|          | 2/291 [00:01<02:15,  2.14it/s]Loading weights:  14%|█▍        | 42/291 [00:01<00:04, 53.91it/s]Loading weights:  18%|█▊        | 52/291 [00:01<00:03, 61.11it/s]Loading weights:  21%|██▏       | 62/291 [00:01<00:04, 50.71it/s]Loading weights:  24%|██▍       | 70/291 [00:01<00:04, 47.66it/s]Loading weights:  26%|██▋       | 77/291 [00:01<00:04, 50.98it/s]Loading weights:  29%|██▉       | 85/291 [00:02<00:03, 55.77it/s]Loading weights:  32%|███▏      | 94/291 [00:02<00:03, 53.83it/s]Loading weights:  35%|███▌      | 103/291 [00:02<00:03, 60.99it/s]Loading weights:  38%|███▊      | 112/291 [00:02<00:03, 54.65it/s]Loading weights:  42%|████▏     | 121/291 [00:02<00:03, 52.04it/s]Loading weights:  44%|████▎     | 127/291 [00:02<00:03, 53.36it/s]Loading weights:  46%|████▌     | 133/291 [00:02<00:02, 54.56it/s]Loading weights:  48%|████▊     | 139/291 [00:03<00:02, 54.78it/s]Loading weights:  51%|█████     | 148/291 [00:03<00:02, 51.62it/s]Loading weights:  54%|█████▍    | 157/291 [00:03<00:02, 59.05it/s]Loading weights:  57%|█████▋    | 166/291 [00:03<00:02, 55.43it/s]Loading weights:  60%|██████    | 175/291 [00:03<00:01, 60.82it/s]Loading weights:  63%|██████▎   | 184/291 [00:03<00:01, 55.54it/s]Loading weights:  66%|██████▋   | 193/291 [00:04<00:01, 52.21it/s]Loading weights:  69%|██████▉   | 202/291 [00:04<00:01, 58.03it/s]Loading weights:  73%|███████▎  | 211/291 [00:04<00:01, 54.58it/s]Loading weights:  76%|███████▌  | 220/291 [00:04<00:01, 51.77it/s]Loading weights:  79%|███████▊  | 229/291 [00:04<00:01, 48.57it/s]Loading weights:  82%|████████▏ | 238/291 [00:04<00:00, 55.91it/s]Loading weights:  85%|████████▍ | 247/291 [00:05<00:00, 54.07it/s]Loading weights:  88%|████████▊ | 256/291 [00:05<00:00, 59.28it/s]Loading weights:  91%|█████████ | 265/291 [00:05<00:00, 55.28it/s]Loading weights:  94%|█████████▍| 274/291 [00:05<00:00, 51.73it/s]Loading weights:  97%|█████████▋| 283/291 [00:05<00:00, 57.27it/s]Loading weights: 100%|██████████| 291/291 [00:05<00:00, 50.33it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Method:
+Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2
+Key:
+32 channels x 4 bit
+96 channels x 3 bit
+2 FP16 norms
+3.5 nominal bits/channel
+Value:
+128 channels x 2 bit
+1 FP16 norm in simulation
+2.125 bits/channel including norm
+Mode:
+pre-RoPE FP reconstruction simulation
+not packed cache
+[longbench] model=/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct method=Artifact-recovered Outlier-Aware TurboQuant-MSE K3.5 / V2 subtasks=['qasper', 'hotpotqa', 'multifieldqa_en', 'passage_retrieval_en'] max_input=8192 max_samples=1 pin=2e00731f8d0bff23dc4325161044d0ed8af94c1e
+  [qasper] 29.41 (qa_f1, n=1) 4.6s
+  [hotpotqa] 33.33 (qa_f1, n=1) 1.9s
+  [multifieldqa_en] 75.0 (qa_f1, n=1) 0.7s
+  [passage_retrieval_en] 0.0 (retrieval, n=1) 1.5s
+  -> avg_normalized = 34.44
+Saved /root/autodl-tmp/hierarchical-gtq/results/experiment_records/turboquant_oa_stage_b_20260721/longbench_results/longbench_oa_4tasks_n1.json
