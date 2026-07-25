@@ -1,0 +1,61 @@
+diff --git a/bench/bench_decode_e2e.py b/bench/bench_decode_e2e.py
+index e14937e..ca2b1ff 100644
+--- a/bench/bench_decode_e2e.py
++++ b/bench/bench_decode_e2e.py
+@@ -68,7 +68,7 @@ def get_tokens(tokenizer, max_tokens):
+     TQ-MSE calibrate on the first ``--n-calib`` tokens of THIS same stream
+     (the leakage-free n=1000 PPL protocol)."""
+     from datasets import load_dataset
+-    ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="train")
++    ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="train")
+     text = "\n".join([t for t in ds["text"] if len(t) > 50])
+     enc = tokenizer(text, return_tensors="pt", truncation=False)["input_ids"]
+     n = enc.size(1)
+diff --git a/examples/build_calib_cache.py b/examples/build_calib_cache.py
+index 65b3a76..c94ad8d 100644
+--- a/examples/build_calib_cache.py
++++ b/examples/build_calib_cache.py
+@@ -163,7 +163,7 @@ def main():
+ 
+     model = AutoModelForCausalLM.from_pretrained(
+         args.model, torch_dtype=torch.float16, trust_remote_code=True,
+-        attn_implementation="flash_attention_2",
++        attn_implementation="sdpa",
+     ).to(args.device).eval()
+ 
+     config = model.config
+@@ -201,7 +201,7 @@ def main():
+         # --hf-split train avoids the leakage of the bundled txt (which is
+         # WT2-test) for WT2-test eval windows.
+         from datasets import load_dataset
+-        ds = load_dataset("wikitext", "wikitext-2-raw-v1", split=args.hf_split)
++        ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split=args.hf_split)
+         text = "\n".join([t for t in ds["text"] if len(t) > 50])
+         ids = tok.encode(text, add_special_tokens=False)[:args.n_tokens]
+         source_label = (f"HF wikitext-2-raw-v1 {args.hf_split} (len>50), "
+diff --git a/examples/quickstart_basic.py b/examples/quickstart_basic.py
+index f13b7e7..32d8685 100644
+--- a/examples/quickstart_basic.py
++++ b/examples/quickstart_basic.py
+@@ -102,7 +102,7 @@ def main():
+ 
+     # ── Evaluation corpus: WikiText-2 test ──
+     from datasets import load_dataset
+-    ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
++    ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
+     eval_ids = tok("\n\n".join(ds["text"]), return_tensors="pt").input_ids[0]
+ 
+     # ── fp16 baseline ──
+diff --git a/examples/wikitext_ppl.py b/examples/wikitext_ppl.py
+index 59392b3..3bc848d 100644
+--- a/examples/wikitext_ppl.py
++++ b/examples/wikitext_ppl.py
+@@ -36,7 +36,7 @@ def main():
+         args.model, torch_dtype=torch.float16,
+     ).to(device).eval()
+ 
+-    ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
++    ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
+     text = "\n\n".join(ds["text"])
+     ids = tok(text, return_tensors="pt").input_ids[0].to(device)
+ 

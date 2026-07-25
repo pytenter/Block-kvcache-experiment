@@ -1,0 +1,11 @@
+task,metric,n,score,wall_time_s
+qasper,qa_f1,50,45.01,119.5
+hotpotqa,qa_f1,50,42.49,151.1
+multifieldqa_en,qa_f1,50,60.43,135.7
+2wikimqa,qa_f1,50,50.55,114.7
+gov_report,rouge_l,50,32.49,925.8
+trec,classification,50,72.00,195.6
+passage_retrieval_en,retrieval,50,76.00,149.2
+lcc,code_sim,50,65.46,128.1
+avg_normalized_exact,,400,55.55375,1919.7
+avg_normalized_display,,400,55.55,1919.7

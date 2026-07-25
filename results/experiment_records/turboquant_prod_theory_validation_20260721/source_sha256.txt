@@ -1,0 +1,2 @@
+2c2ba06bce8a8cc70dc3960c0a6ea0d44399aea9374a7a78748a3cfe7fd92ec2  third_party/blockgtq/blockgtq/tq.py
+9809059f9cd2c842643709af49bb7482ecfad460a4acd91dc536192925662469  tests/test_turboquant_prod.py

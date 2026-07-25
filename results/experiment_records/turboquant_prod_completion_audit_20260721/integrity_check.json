@@ -1,0 +1,53 @@
+{
+  "status": "partial",
+  "checked_at_utc": "2026-07-21",
+  "search_paths": [
+    "results/experiment_records/",
+    "results/",
+    "logs/",
+    "tests/",
+    "scripts/",
+    "third_party/blockgtq/"
+  ],
+  "readable_artifacts": true,
+  "runtime_error_scan": {
+    "paths": [
+      "logs/longbench/turboquant_prod_correctness/",
+      "results/experiment_records/turboquant_prod_correctness_20260721/"
+    ],
+    "observed_error_hits": [
+      "Expected source-code strings such as FileNotFoundError and ValueError appeared in saved .before/.patch files only."
+    ],
+    "available_smoke_logs_had_recorded_failures": false,
+    "traceback": false,
+    "cuda_oom": false,
+    "killed": false
+  },
+  "finite_values": {
+    "synthetic_metrics_all_finite": true,
+    "longbench_scores_all_finite": true,
+    "inner_product_consistency_all_finite": true,
+    "missing_theory_mc_finite_check": "not_applicable"
+  },
+  "seed_counts": {
+    "qjl_only_monte_carlo": 0,
+    "prod3_monte_carlo": 0,
+    "qasper_n5_qjl_seed_sweep": 1,
+    "rotation_seed_sweep": 0
+  },
+  "summary_only": {
+    "qjl_only_monte_carlo": false,
+    "prod3_monte_carlo": false,
+    "qasper_n5_seed_sweep": true,
+    "available_smoke_results": true
+  },
+  "raw_trial_data_saved": false,
+  "readme_matches_available_summaries": true,
+  "blocking_gaps": [
+    "No QJL-only fixed-vector Monte Carlo artifact.",
+    "No full Prod3 fixed-vector Monte Carlo artifact.",
+    "No qasper n=5 multi-seed QJL sweep artifact.",
+    "No rotation-seed sweep artifact.",
+    "No raw per-trial or per-seed rows for theory validation."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "not_found",
+  "required_experiment": "Full Prod3 Monte Carlo with fixed unit x/y, varying rotation and QJL seeds, and MSE2/MSE3/Prod3 inner-product error comparison",
+  "required_fields": [
+    "mean_error",
+    "bias",
+    "squared_bias",
+    "variance",
+    "mean_squared_inner_product_error",
+    "normalized_inner_product_mse",
+    "reconstruction_mse",
+    "num_trials",
+    "dimension"
+  ],
+  "required_reference": {
+    "formula": "0.18 / d * ||y||^2",
+    "d": 128,
+    "norm_y": 1,
+    "value": 0.00140625
+  },
+  "observed_monte_carlo": {
+    "num_trials": 0,
+    "dimension": null,
+    "mean_error": null,
+    "bias": null,
+    "squared_bias": null,
+    "variance": null,
+    "mean_squared_inner_product_error": null,
+    "normalized_inner_product_mse": null,
+    "reconstruction_mse": null,
+    "difference_from_0_18_over_d": null,
+    "raw_trial_data_saved": false
+  },
+  "available_non_monte_carlo_smoke": {
+    "path": "results/experiment_records/turboquant_prod_correctness_20260721/synthetic_metrics.csv",
+    "method": "Prod3",
+    "reconstruction_mse": 0.1848136783,
+    "qk_inner_product_mse": 23.8643283844,
+    "qk_inner_product_bias": 0.1604906619,
+    "qk_inner_product_variance": 23.8385715485,
+    "dimension_assumed_from_model_head": 128,
+    "qk_inner_product_mse_per_dimension": 0.186440065503125,
+    "comparison_valid_for_0_18_over_d": false,
+    "reason_not_comparable": "The synthetic smoke used random tensors and saved unnormalized QK inner-product metrics; it did not record fixed unit vectors, trial seeds, or normalized_inner_product_mse."
+  }
+}

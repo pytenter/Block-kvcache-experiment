@@ -1,0 +1,35 @@
+{
+  "status": "not_found",
+  "artifact_paths_checked": [
+    "results/",
+    "results/experiment_records/",
+    "logs/",
+    "tests/",
+    "scripts/",
+    "third_party/blockgtq/"
+  ],
+  "required_experiment": "QJL-only fixed-vector Monte Carlo with fixed x/y and varying QJL seed or S matrix",
+  "required_formula": {
+    "Q_qjl": "sign(Sx)",
+    "S_distribution": "N(0,1)",
+    "inverse": "sqrt(pi/2) / d * S^T z",
+    "residual_inverse": "sqrt(pi/2) / d * gamma * S^T sign(Sr)",
+    "theoretical_bound": "pi / (2d) * ||y||^2"
+  },
+  "observed": {
+    "num_seed_artifacts": 0,
+    "num_seeds": null,
+    "dimension": null,
+    "vector_relationships": [],
+    "true_inner_product": null,
+    "mean_estimate": null,
+    "bias": null,
+    "variance": null,
+    "normalized_variance": null,
+    "theoretical_bound": null,
+    "variance_to_bound_ratio": null,
+    "finite_result": null,
+    "raw_trial_data_saved": false
+  },
+  "reason": "No files containing qjl_monte_carlo, theory_validation, variance_to_bound, theoretical_bound, normalized_variance, or equivalent QJL-only fixed-vector statistics were found in the requested search paths."
+}

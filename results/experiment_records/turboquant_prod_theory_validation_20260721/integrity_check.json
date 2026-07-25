@@ -1,0 +1,35 @@
+{
+  "qjl_trial_rows": 10000,
+  "qjl_expected_rows": 10000,
+  "qjl_rows_match_expected": true,
+  "qjl_unique_seed_count_per_case": {
+    "cosine_0_5": 2000,
+    "cosine_0_9": 2000,
+    "orthogonal": 2000,
+    "random_fixed": 2000,
+    "same": 2000
+  },
+  "prod3_trial_rows": 5000,
+  "prod3_expected_rows": 5000,
+  "prod3_rows_match_expected": true,
+  "prod3_unique_seed_pairs_per_case": {
+    "cosine_0_5": 1000,
+    "cosine_0_9": 1000,
+    "orthogonal": 1000,
+    "random_fixed": 1000,
+    "same": 1000
+  },
+  "qjl_summary_status": "passed",
+  "prod3_summary_status": "passed",
+  "consistency_all_finite": true,
+  "longbench_8x50_started": false,
+  "qasper_seed_sweep_rows": 10,
+  "qasper_seed_sweep_expected_rows": 10,
+  "qasper_seed_sweep_rows_match_expected": true,
+  "qasper_all_configs_verified": true,
+  "qasper_any_traceback": false,
+  "qasper_any_oom": false,
+  "qasper_nan_count_total": 0,
+  "qasper_inf_count_total": 0,
+  "old_smoke_result_reused_not_overwritten": true
+}

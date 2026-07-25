@@ -1,0 +1,18 @@
+[
+  {
+    "log": "/root/autodl-tmp/hierarchical-gtq/logs/longbench/turboquant_prod_correctness/tq_prod_k3_v3_qasper_n1.log",
+    "hits": []
+  },
+  {
+    "log": "/root/autodl-tmp/hierarchical-gtq/logs/longbench/turboquant_prod_correctness/tq_prod_k3_v3_qasper_n5.log",
+    "hits": []
+  },
+  {
+    "log": "/root/autodl-tmp/hierarchical-gtq/logs/longbench/turboquant_prod_correctness/tq_prod_k3_v3_4tasks_n1.log",
+    "hits": []
+  },
+  {
+    "log": "/root/autodl-tmp/hierarchical-gtq/results/experiment_records/turboquant_prod_correctness_20260721/model_forward_ppl_smoke.log",
+    "hits": []
+  }
+]

@@ -1,0 +1,19 @@
+Artifact,Path,Type,Size,Modified_Time,Readable,Purpose
+TurboQuant correctness README,results/experiment_records/turboquant_prod_correctness_20260721/README.md,markdown,2407,2026-07-21T12:27:25,true,Prior correctness-smoke summary and scope statement
+Prior formula audit,results/experiment_records/turboquant_prod_correctness_20260721/formula_audit.md,markdown,2906,2026-07-21T12:13:35,true,Code-to-formula mapping for TurboQuantFull
+Synthetic metrics,results/experiment_records/turboquant_prod_correctness_20260721/synthetic_metrics.csv,csv,405,2026-07-21T12:15:10,true,Random-tensor reconstruction and inner-product smoke metrics
+PPL smoke,results/experiment_records/turboquant_prod_correctness_20260721/ppl_smoke.csv,csv,209,2026-07-21T12:18:45,true,Short-text PPL smoke summary
+PPL smoke log,results/experiment_records/turboquant_prod_correctness_20260721/model_forward_ppl_smoke.log,log,486,2026-07-21T12:18:45,true,Finite-logit smoke execution log
+Log scan,results/experiment_records/turboquant_prod_correctness_20260721/log_scan.json,json,595,2026-07-21T12:27:25,true,Failure-keyword scan for available smoke logs
+LongBench smoke summary,results/experiment_records/turboquant_prod_correctness_20260721/longbench_smoke_summary.csv,csv,1329,2026-07-21T12:27:25,true,Summary of qasper n=1/n=5 and four-task n=1 smoke results
+LongBench commands,results/experiment_records/turboquant_prod_correctness_20260721/longbench_smoke_commands.sh,shell,1349,2026-07-21T12:27:25,true,Commands used for available smoke runs
+Inner-product consistency,results/experiment_records/turboquant_prod_correctness_20260721/inner_product_consistency.txt,text,161,2026-07-21T12:29:49,true,Explicit reconstruction vs estimator consistency summary
+qasper n=1 JSON,results/longbench/blockgtq/longbench_tq_prod_k3_v3_qasper_n1.json,json,869,2026-07-21T12:20:12,true,Single-sample qasper TurboQuant-Prod smoke result
+qasper n=5 JSON,results/longbench/blockgtq/longbench_tq_prod_k3_v3_qasper_n5.json,json,873,2026-07-21T12:23:09,true,Single-seed qasper n=5 TurboQuant-Prod smoke result
+four-task n=1 JSON,results/longbench/blockgtq/longbench_tq_prod_k3_v3_4tasks_n1.json,json,1224,2026-07-21T12:25:08,true,Four-task one-sample TurboQuant-Prod smoke result
+qasper n=1 log,logs/longbench/turboquant_prod_correctness/tq_prod_k3_v3_qasper_n1.log,log,1687,2026-07-21T12:20:12,true,Execution log for qasper n=1
+qasper n=5 log,logs/longbench/turboquant_prod_correctness/tq_prod_k3_v3_qasper_n5.log,log,1691,2026-07-21T12:23:09,true,Execution log for qasper n=5
+four-task n=1 log,logs/longbench/turboquant_prod_correctness/tq_prod_k3_v3_4tasks_n1.log,log,1875,2026-07-21T12:25:08,true,Execution log for four-task n=1
+Current TurboQuant implementation,third_party/blockgtq/blockgtq/tq.py,python,17291,2026-07-21T12:11:44,true,Formula and bit-mapping implementation under audit
+Current LongBench runner,third_party/blockgtq/bench/bench_longbench.py,python,15069,2026-07-21T12:12:48,true,Seed plumbing and metadata for tq_prod runner
+TurboQuant Prod tests,tests/test_turboquant_prod.py,python,4145,2026-07-21T12:14:10,true,Unit tests for bit mapping, determinism, finiteness, and consistency

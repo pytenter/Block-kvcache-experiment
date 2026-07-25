@@ -1,0 +1,2 @@
+status,result_path,task,n,qjl_seed,rotation_seed,qasper_score,runtime_s,NaN_count,Inf_count,empty_output_count,logits_mse,mean_score,std_score,min_score,max_score,score_range,notes
+partial,results/longbench/blockgtq/longbench_tq_prod_k3_v3_qasper_n5.json,qasper,5,1042,42,12.16,8.9,not_recorded,not_recorded,not_recorded,not_recorded,12.16,,12.16,12.16,0.0,"Only one qasper n=5 seed was found; sample std is undefined and this is not a seed sweep."

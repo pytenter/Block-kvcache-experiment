@@ -1,0 +1,59 @@
+{
+  "result_path": "/root/autodl-tmp/hierarchical-gtq/results/longbench/aquakv/longbench_aquakv_8tasks_50.json",
+  "log_path": "/root/autodl-tmp/hierarchical-gtq/logs/longbench/aquakv_8tasks_50.log",
+  "result_exists": true,
+  "log_exists": true,
+  "tasks_expected": [
+    "qasper",
+    "hotpotqa",
+    "multifieldqa_en",
+    "2wikimqa",
+    "gov_report",
+    "trec",
+    "passage_retrieval_en",
+    "lcc"
+  ],
+  "tasks_present": [
+    "qasper",
+    "hotpotqa",
+    "multifieldqa_en",
+    "2wikimqa",
+    "gov_report",
+    "trec",
+    "passage_retrieval_en",
+    "lcc"
+  ],
+  "all_tasks_present": true,
+  "all_n_50": true,
+  "all_scores_finite": true,
+  "all_runtimes_finite": true,
+  "avg_recomputed_exact": 55.55375,
+  "avg_display": 55.55,
+  "json_avg_normalized": 55.55,
+  "total_runtime_s": 1919.7,
+  "log_scan": {
+    "traceback": false,
+    "cuda_oom": false,
+    "nan": false,
+    "inf": false,
+    "killed": false,
+    "error": false,
+    "abnormal_exit": false,
+    "normal_saved_line": true
+  },
+  "old_4task_parity": {
+    "qasper": 0.0,
+    "hotpotqa": 0.0,
+    "multifieldqa_en": 0.0,
+    "passage_retrieval_en": 0.0,
+    "all_deltas_zero": true,
+    "parity_level": "task-level scores only",
+    "per_sample_evidence_available": false
+  },
+  "old_4task_files_overwritten": false,
+  "runner_sample_level_outputs": false,
+  "blockgtq_buffered_hook_used": false,
+  "can_describe_as_uniform_2bit_all_layers_all_tokens": false,
+  "can_claim_same_budget_as_blockgtq_k2v2_without_memory_measurement": false,
+  "passed": true
+}

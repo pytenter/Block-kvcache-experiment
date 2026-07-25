@@ -1,0 +1,7 @@
+Python: 3.10.20
+PyTorch: 2.5.1+cu121
+Transformers: 4.46.3
+Datasets: 2.20.0
+CUDA available: True
+PyTorch CUDA: 12.1
+GPU: NVIDIA GeForce RTX 4090 D

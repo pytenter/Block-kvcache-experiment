@@ -1,0 +1,10 @@
+loading tokenizer
+loading model
+model_metadata layers=32 nkv=8 hd=128
+FP16 loss=5.638369 ppl=281.003916 tokens=42 finite=True
+TQ-MSE K3V3 loss=5.731324 ppl=308.377350 tokens=42 finite=True
+prod_k_type=TurboQuantFull mse_bits=2 qjl_bits=1 qjl_seed0=1042
+prod_v_type=TurboQuantMSE v_bits=3
+Prod3/MSE-V3 loss=6.149055 ppl=468.274437 tokens=42 finite=True
+elapsed_s=107.4
+wrote /root/autodl-tmp/hierarchical-gtq/results/experiment_records/turboquant_prod_correctness_20260721/ppl_smoke.csv

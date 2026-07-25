@@ -1,0 +1,10 @@
+{
+  "num_inputs": 100,
+  "dimension": 128,
+  "max_abs_error": 9.5367431640625e-06,
+  "mean_abs_error": 2.9921532131993445e-06,
+  "max_relative_error": 2.4912598746595904e-05,
+  "mean_relative_error": 8.104497624117357e-07,
+  "all_finite": true,
+  "interpretation_limit": "This only proves explicit reconstruction and the estimator path use the same implemented formula."
+}

@@ -1,0 +1,262 @@
+{
+  "model": {
+    "path": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+    "config_torch_dtype": "bfloat16",
+    "benchmark_cache_dtype": "torch.float16",
+    "num_hidden_layers": 32,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "gqa_groups": 4,
+    "head_dim": 128,
+    "rope_2d_blocks_per_head": 64,
+    "key_shape_per_layer_head_for_sequence_T": [
+      8192,
+      128
+    ],
+    "key_complete_rope_block_shape_for_sequence_T": [
+      8192,
+      2
+    ],
+    "key_complete_rope_block_scalars_for_sequence_T": 16384
+  },
+  "configuration": {
+    "k_bits": 2.0,
+    "v_bits": 2,
+    "current_custom_longbench_adapter": {
+      "cache_block_size": 128,
+      "recent_window": 128,
+      "n_sink_token": 4,
+      "sequence_length_example": 8192,
+      "note": "These buffer settings belong to the current custom LongBench DynamicCache adapter, not to the main Block-GTQ original-method theoretical bit-width."
+    },
+    "metadata_json": "/root/autodl-tmp/hierarchical-gtq/results/longbench/blockgtq/longbench_blockgtq_k2v2_4tasks_50.json",
+    "quantizer_log": "/root/autodl-tmp/hierarchical-gtq/logs/longbench/blockgtq_k2v2_4tasks_50.nohup.log"
+  },
+  "k_quantizer_groups": {
+    "count": 256,
+    "avg": 4.109375,
+    "min": 3,
+    "max": 5,
+    "histogram": {
+      "3": 12,
+      "4": 204,
+      "5": 40
+    },
+    "bit_allocation_histogram": {
+      "1": 3431,
+      "2": 10187,
+      "3": 2171,
+      "4": 525,
+      "5": 70
+    }
+  },
+  "fields": {
+    "current_quality_cache": [
+      {
+        "name": "past_key_values.key_cache[layer]",
+        "category": "current_quality_cache",
+        "shape": [
+          1,
+          8,
+          8192,
+          128
+        ],
+        "dtype": "torch.float16",
+        "numel": 8388608,
+        "bytes": 16777216,
+        "bits": 134217728,
+        "lifetime": "long-term HF DynamicCache field; flushed values are reconstructed fp16"
+      },
+      {
+        "name": "past_key_values.value_cache[layer]",
+        "category": "current_quality_cache",
+        "shape": [
+          1,
+          8,
+          8192,
+          128
+        ],
+        "dtype": "torch.float16",
+        "numel": 8388608,
+        "bytes": 16777216,
+        "bits": 134217728,
+        "lifetime": "long-term HF DynamicCache field; flushed values are reconstructed fp16"
+      }
+    ],
+    "static_quantizer_examples": [
+      {
+        "name": "BlockGTQPipeline.bit_allocation",
+        "category": "static",
+        "shape": [
+          64
+        ],
+        "dtype": "int64",
+        "numel": 64,
+        "bytes": 512,
+        "bits": 4096,
+        "lifetime": "static per layer/KV-head quantizer"
+      },
+      {
+        "name": "BlockGTQPipeline._head_perm",
+        "category": "static",
+        "shape": [
+          128
+        ],
+        "dtype": "int64",
+        "numel": 128,
+        "bytes": 1024,
+        "bits": 8192,
+        "lifetime": "static per layer/KV-head quantizer"
+      },
+      {
+        "name": "BlockGTQPipeline._block_rot_T",
+        "category": "static",
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "float32",
+        "numel": 16384,
+        "bytes": 65536,
+        "bits": 524288,
+        "lifetime": "static per layer/KV-head quantizer"
+      },
+      {
+        "name": "BlockGTQPipeline._pos_boundaries",
+        "category": "static",
+        "shape": [
+          128,
+          31
+        ],
+        "dtype": "float32",
+        "numel": 3968,
+        "bytes": 15872,
+        "bits": 126976,
+        "lifetime": "static example; max K bit in K2V2 run is 5"
+      },
+      {
+        "name": "BlockGTQPipeline._pos_centroids",
+        "category": "static",
+        "shape": [
+          128,
+          32
+        ],
+        "dtype": "float32",
+        "numel": 4096,
+        "bytes": 16384,
+        "bits": 131072,
+        "lifetime": "static example; max K bit in K2V2 run is 5"
+      },
+      {
+        "name": "BlockGTQPipeline._group_mask",
+        "category": "static",
+        "shape": [
+          128,
+          3
+        ],
+        "dtype": "float32",
+        "numel": 384,
+        "bytes": 1536,
+        "bits": 12288,
+        "lifetime": "static first quantizer example"
+      },
+      {
+        "name": "TurboQuantMSE.rotation",
+        "category": "static",
+        "shape": [
+          128,
+          128
+        ],
+        "dtype": "float32",
+        "numel": 16384,
+        "bytes": 65536,
+        "bits": 524288,
+        "lifetime": "static per layer/KV-head V quantizer"
+      },
+      {
+        "name": "TurboQuantMSE.centroids",
+        "category": "static",
+        "shape": [
+          4
+        ],
+        "dtype": "float32",
+        "numel": 4,
+        "bytes": 16,
+        "bits": 128,
+        "lifetime": "static per layer/KV-head V quantizer"
+      },
+      {
+        "name": "TurboQuantMSE.boundaries",
+        "category": "static",
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "numel": 3,
+        "bytes": 12,
+        "bits": 96,
+        "lifetime": "static per layer/KV-head V quantizer"
+      }
+    ]
+  },
+  "bitwidths": {
+    "nominal_index_bitwidth": {
+      "key": 2.0,
+      "value": 2.0,
+      "kv": 2.0,
+      "note": "Index-only nominal bit-width; excludes norms and static quantizer parameters."
+    },
+    "blockgtq_original_method_theoretical_effective_bitwidth": {
+      "included": [
+        "per-scalar quantization indices",
+        "per-token Key FP16 norms",
+        "per-token Value FP16 norms"
+      ],
+      "excluded": [
+        "current custom recent/sink/remainder buffers",
+        "offline calibration time",
+        "static bit allocation",
+        "static rotations",
+        "static centroids and boundaries",
+        "Python object overhead",
+        "CUDA allocator overhead"
+      ],
+      "key_index": 2.0,
+      "key_norm_metadata": 0.513671875,
+      "key_effective": 2.513671875,
+      "value_index": 2.0,
+      "value_norm_metadata": 0.125,
+      "value_effective": 2.125,
+      "kv_effective": 2.3193359375,
+      "fp16_relative_compression": 6.898526315789474
+    },
+    "current_custom_buffered_longbench_example": {
+      "T": 8192,
+      "flushed_tokens": 7936,
+      "sink_recent_remainder_tokens": 256,
+      "buffer_fraction": 0.03125,
+      "interpretation": "Length-specific theoretical example for the current 4-sink + 128-recent + remainder adapter, assuming the flushed region is stored with ideal packed Block-GTQ indices and norms. This is not the Block-GTQ original-method main theoretical bit-width and not the average over all LongBench samples.",
+      "key_effective": 2.93511962890625,
+      "value_effective": 2.55859375,
+      "kv_effective": 2.746856689453125,
+      "key_extra_bitwidth_over_fully_quantized_cache": 0.42144775390625,
+      "value_extra_bitwidth_over_fully_quantized_cache": 0.43359375,
+      "kv_extra_bitwidth_over_fully_quantized_cache": 0.427520751953125,
+      "fp16_relative_compression": 5.824839738248397
+    },
+    "current_longbench_quality_runtime_storage": {
+      "key_bits_per_scalar": 16,
+      "value_bits_per_scalar": 16,
+      "kv_bits_per_scalar": 16,
+      "fp16_relative_compression": 1.0,
+      "note": "The current patch_model_kv_buffered quality path writes quantize-dequantize reconstructions back into FP16 DynamicCache. It does not save compressed KV cache."
+    },
+    "static_bit_allocation_finite_length_amortization_optional": {
+      "assumed_bits_per_width_label": 3,
+      "total_bit_allocation_bits": 49152,
+      "amortized_over_all_kv_scalars_at_T": 9.1552734375e-05,
+      "formula": "b_alloc(T) = 0.75 / T for 32 layers, 8 KV heads, head_dim 128",
+      "include_in_main_theoretical_bitwidth": false
+    }
+  }
+}

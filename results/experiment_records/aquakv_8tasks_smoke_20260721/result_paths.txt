@@ -1,0 +1,4 @@
+/root/autodl-tmp/hierarchical-gtq/results/longbench/aquakv/longbench_aquakv_new4tasks_smoke_n1.json
+/root/autodl-tmp/hierarchical-gtq/results/longbench/aquakv/longbench_aquakv_qasper_parity_n5.json
+/root/autodl-tmp/hierarchical-gtq/logs/longbench/aquakv_smoke/new4tasks_n1.log
+/root/autodl-tmp/hierarchical-gtq/logs/longbench/aquakv_smoke/qasper_parity_n5.log

@@ -1,0 +1,4 @@
+method,loss,ppl,tokens,logits_finite
+FP16,5.63836861,281.00391639,42,True
+Uniform TurboQuant-MSE K3V3,5.73132420,308.37735014,42,True
+TurboQuant-Prod K3 / TurboQuant-MSE V3,6.14905453,468.27443671,42,True

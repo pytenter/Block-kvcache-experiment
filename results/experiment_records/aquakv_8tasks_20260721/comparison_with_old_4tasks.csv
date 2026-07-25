@@ -1,0 +1,5 @@
+task,old_4tasks_score,new_8tasks_score,delta
+qasper,45.01,45.01,0.00
+hotpotqa,42.49,42.49,0.00
+multifieldqa_en,60.43,60.43,0.00
+passage_retrieval_en,76.00,76.00,0.00
