@@ -1,0 +1,50 @@
+{
+  "fields_compared": [
+    "dataset_index",
+    "reference_answer",
+    "raw_prediction",
+    "extracted_answer",
+    "correct",
+    "prompt_tokens",
+    "generated_tokens"
+  ],
+  "methods": {
+    "baseline": {
+      "old_file": "/data/zypan/kvarn-repro/results/math500_50/fp16_samples.jsonl",
+      "new_file": "/data/zypan/kvarn-repro/results/math500_full/baseline_samples.jsonl",
+      "old_count": 50,
+      "new_first50_count": 50,
+      "exact_match_on_compared_fields": true,
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    "k4v2": {
+      "old_file": "/data/zypan/kvarn-repro/results/math500_50/k4v2_samples.jsonl",
+      "new_file": "/data/zypan/kvarn-repro/results/math500_full/k4v2_samples.jsonl",
+      "old_count": 50,
+      "new_first50_count": 50,
+      "exact_match_on_compared_fields": true,
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    "k2v2_fp16meta": {
+      "old_file": "/data/zypan/kvarn-repro/results/math500_50/k2v2_fp16meta_samples.jsonl",
+      "new_file": "/data/zypan/kvarn-repro/results/math500_full/k2v2_fp16meta_samples.jsonl",
+      "old_count": 50,
+      "new_first50_count": 50,
+      "exact_match_on_compared_fields": true,
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    "k2v2_fp8meta": {
+      "old_file": "/data/zypan/kvarn-repro/results/math500_50/k2v2_fp8meta_samples.jsonl",
+      "new_file": "/data/zypan/kvarn-repro/results/math500_full/k2v2_fp8meta_samples.jsonl",
+      "old_count": 50,
+      "new_first50_count": 50,
+      "exact_match_on_compared_fields": true,
+      "mismatch_count": 0,
+      "mismatches": []
+    }
+  },
+  "all_methods_exact_match_on_compared_fields": true
+}
