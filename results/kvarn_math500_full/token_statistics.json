@@ -1,0 +1,129 @@
+{
+  "source": "generated_tokens saved by bench/bench_math500_kvarn_50.py:418 as len(out.token_ids); output token_ids themselves were not persisted.",
+  "methods": {
+    "baseline": {
+      "label": "FP16 KV Cache baseline",
+      "record_count": 500,
+      "total_generated_tokens": 256000,
+      "mean": 512,
+      "std_population": 0.0,
+      "median": 512.0,
+      "min": 512,
+      "max": 512,
+      "p90": 512.0,
+      "p95": 512.0,
+      "finish_reason_counts": {
+        "length": 500
+      },
+      "finish_reason_length_count": 500,
+      "finish_reason_stop_count": 0,
+      "contains_think_open_count": 500,
+      "contains_think_close_count": 0,
+      "contains_boxed_count": 0,
+      "correct_count": 86,
+      "incorrect_count": 414,
+      "incorrect_length_count": 414,
+      "empty_extracted_count": 1,
+      "runtime_seconds": 664.9956097499962,
+      "end_to_end_generated_tokens_per_second": 384.96494750731165,
+      "prompt_tokens": {
+        "mean": 78.94,
+        "max": 799,
+        "min": 16
+      }
+    },
+    "k4v2": {
+      "label": "KVarN K4V2",
+      "record_count": 500,
+      "total_generated_tokens": 256000,
+      "mean": 512,
+      "std_population": 0.0,
+      "median": 512.0,
+      "min": 512,
+      "max": 512,
+      "p90": 512.0,
+      "p95": 512.0,
+      "finish_reason_counts": {
+        "length": 500
+      },
+      "finish_reason_length_count": 500,
+      "finish_reason_stop_count": 0,
+      "contains_think_open_count": 500,
+      "contains_think_close_count": 0,
+      "contains_boxed_count": 0,
+      "correct_count": 92,
+      "incorrect_count": 408,
+      "incorrect_length_count": 408,
+      "empty_extracted_count": 1,
+      "runtime_seconds": 1234.1993302159972,
+      "end_to_end_generated_tokens_per_second": 207.42192426501921,
+      "prompt_tokens": {
+        "mean": 78.94,
+        "max": 799,
+        "min": 16
+      }
+    },
+    "k2v2_fp16meta": {
+      "label": "K2V2 FP16meta",
+      "record_count": 500,
+      "total_generated_tokens": 256000,
+      "mean": 512,
+      "std_population": 0.0,
+      "median": 512.0,
+      "min": 512,
+      "max": 512,
+      "p90": 512.0,
+      "p95": 512.0,
+      "finish_reason_counts": {
+        "length": 500
+      },
+      "finish_reason_length_count": 500,
+      "finish_reason_stop_count": 0,
+      "contains_think_open_count": 500,
+      "contains_think_close_count": 0,
+      "contains_boxed_count": 0,
+      "correct_count": 95,
+      "incorrect_count": 405,
+      "incorrect_length_count": 405,
+      "empty_extracted_count": 1,
+      "runtime_seconds": 1193.2862481360062,
+      "end_to_end_generated_tokens_per_second": 214.5336044891905,
+      "prompt_tokens": {
+        "mean": 78.94,
+        "max": 799,
+        "min": 16
+      }
+    },
+    "k2v2_fp8meta": {
+      "label": "K2V2 FP8meta",
+      "record_count": 500,
+      "total_generated_tokens": 256000,
+      "mean": 512,
+      "std_population": 0.0,
+      "median": 512.0,
+      "min": 512,
+      "max": 512,
+      "p90": 512.0,
+      "p95": 512.0,
+      "finish_reason_counts": {
+        "length": 500
+      },
+      "finish_reason_length_count": 500,
+      "finish_reason_stop_count": 0,
+      "contains_think_open_count": 500,
+      "contains_think_close_count": 0,
+      "contains_boxed_count": 0,
+      "correct_count": 92,
+      "incorrect_count": 408,
+      "incorrect_length_count": 408,
+      "empty_extracted_count": 0,
+      "runtime_seconds": 1281.6715664499934,
+      "end_to_end_generated_tokens_per_second": 199.7391583782071,
+      "prompt_tokens": {
+        "mean": 78.94,
+        "max": 799,
+        "min": 16
+      }
+    }
+  }
+}
