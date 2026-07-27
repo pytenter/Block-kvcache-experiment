@@ -1,0 +1,53 @@
+{
+  "results_dir": "results/math500_full_8192",
+  "logs_dir": "logs/math500_full_8192",
+  "commands_file": "logs/math500_full_8192/commands_executed.txt",
+  "gpu_mapping": {
+    "baseline": [
+      0,
+      1
+    ],
+    "k4v2": [
+      2,
+      3
+    ],
+    "k2v2_fp16meta": [
+      4,
+      5
+    ],
+    "k2v2_fp8meta": [
+      6,
+      7
+    ]
+  },
+  "generation_parameters": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "do_sample": true,
+    "max_tokens": 8192,
+    "max_model_len": 9216,
+    "seed": 42
+  },
+  "model_path": "/data/zypan/kvarn-repro/models/Qwen3-4B",
+  "dataset_path": "/data/zypan/kvarn-repro/datasets/math500/test.jsonl",
+  "dataset_sha256": "28bc6670b1b24c125a4ce4fee4686745baf3506d79ae76f5054c3d74c49498b7",
+  "runner_path": "/data/zypan/kvarn-repro/bench/bench_math500_kvarn_50.py",
+  "runner_sha256": "0b8e7d03b4ca4fad7cbf52a19806cf87e7133ceb10b922c868e6b01e05426f7e",
+  "outer_commit_at_run": "e923ee8281ce9893ce62dfe414dc68d1731ed748",
+  "inner_kvarn_commit_at_run": "e6dbd0fc930d3cead936150ea5b1873dd9799d1b",
+  "outer_commit_current": "e923ee8281ce9893ce62dfe414dc68d1731ed748",
+  "inner_kvarn_commit_current": "e6dbd0fc930d3cead936150ea5b1873dd9799d1b",
+  "outer_status_current": "## master\n M bench/bench_math500_kvarn_50.py\n?? reports/kvarn_math500_protocol_audit.md\n?? reports/kvarn_math500_smoke_8192_report.md\n?? scripts/run_math500_full_4gpu_8192.sh\n?? scripts/run_math500_full_8gpu_8192.sh\n?? scripts/summarize_math500_8192.py",
+  "inner_status_current": "## repro/kvarn-k2v2-fp8meta",
+  "vllm_runtime_binary_sha256_after_math500_full": "77027c372e75f318b9084ed380254b62e3a882405e118d2bfbe69d99d0e36cd3  vllm/_C.abi3.so\ne6c4ec769933eed073b58e259ffae8d48502328a24e25e678107707c10af7aed  vllm/_C_stable_libtorch.abi3.so\n2bc1bd9a13073660721c7e7853feffe8aefe38fa4e99c374af4543669d081bad  vllm/vllm_flash_attn/_vllm_fa2_C.abi3.so\nd9fb3ba50eb91fbb58d33c746b29b9507192b8d6257e78a8c20f9e1f85bbd508  vllm/vllm_flash_attn/_vllm_fa3_C.abi3.so\n",
+  "qwen_thinking_mode_enabled": true,
+  "chat_template_kwargs": {
+    "add_generation_prompt": true,
+    "enable_thinking": true
+  },
+  "stop_policy": "No explicit stop strings were passed to SamplingParams; vLLM/model EOS handling is used.",
+  "unsupported_or_implicit_parameters": {
+    "do_sample": "vLLM SamplingParams has no explicit do_sample flag here; temperature=0.6 implies sampling and the manifest records do_sample=true."
+  }
+}

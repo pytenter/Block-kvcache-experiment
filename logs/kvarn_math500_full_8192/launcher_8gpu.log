@@ -1,0 +1,93 @@
+launcher_start_utc=2026-07-26T16:46:13Z
+project_root=/data/zypan/kvarn-repro
+runner=/data/zypan/kvarn-repro/bench/bench_math500_kvarn_50.py
+dataset=/data/zypan/kvarn-repro/datasets/math500/test.jsonl
+model=/data/zypan/kvarn-repro/models/Qwen3-4B
+parallelism=8_processes_two_shards_per_method
+seed=42
+max_tokens=8192
+max_model_len=9216
+temperature=0.6
+top_p=0.95
+top_k=20
+batch_size=4
+gpu_memory_utilization=0.82
+--- git outer ---
+## master
+ M bench/bench_math500_kvarn_50.py
+?? reports/kvarn_math500_protocol_audit.md
+?? reports/kvarn_math500_smoke_8192_report.md
+?? scripts/run_math500_full_4gpu_8192.sh
+?? scripts/run_math500_full_8gpu_8192.sh
+?? scripts/summarize_math500_8192.py
+e923ee8281ce9893ce62dfe414dc68d1731ed748
+--- git inner ---
+## repro/kvarn-k2v2-fp8meta
+e6dbd0fc930d3cead936150ea5b1873dd9799d1b
+--- nvidia-smi before ---
+Mon Jul 27 00:46:13 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.173.02             Driver Version: 580.173.02     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090        Off |   00000000:1A:00.0 Off |                  N/A |
+| 30%   26C    P8             19W /  350W |      15MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA GeForce RTX 3090        Off |   00000000:1C:00.0 Off |                  N/A |
+| 30%   29C    P8             22W /  350W |      15MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA GeForce RTX 3090        Off |   00000000:1D:00.0 Off |                  N/A |
+| 30%   29C    P8             18W /  350W |      15MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA GeForce RTX 3090        Off |   00000000:1E:00.0 Off |                  N/A |
+| 30%   29C    P8             21W /  350W |      15MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA GeForce RTX 3090        Off |   00000000:3E:00.0 Off |                  N/A |
+| 30%   30C    P8             16W /  350W |      15MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA GeForce RTX 3090        Off |   00000000:3F:00.0 Off |                  N/A |
+| 30%   27C    P8             19W /  350W |      15MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA GeForce RTX 3090        Off |   00000000:40:00.0 Off |                  N/A |
+| 30%   29C    P8             15W /  350W |      15MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA GeForce RTX 3090        Off |   00000000:41:00.0 Off |                  N/A |
+| 30%   30C    P8             16W /  350W |      15MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            3731      G   /usr/lib/xorg/Xorg                        4MiB |
+|    1   N/A  N/A            3731      G   /usr/lib/xorg/Xorg                        4MiB |
+|    2   N/A  N/A            3731      G   /usr/lib/xorg/Xorg                        4MiB |
+|    3   N/A  N/A            3731      G   /usr/lib/xorg/Xorg                        4MiB |
+|    4   N/A  N/A            3731      G   /usr/lib/xorg/Xorg                        4MiB |
+|    5   N/A  N/A            3731      G   /usr/lib/xorg/Xorg                        4MiB |
+|    6   N/A  N/A            3731      G   /usr/lib/xorg/Xorg                        4MiB |
+|    7   N/A  N/A            3731      G   /usr/lib/xorg/Xorg                        4MiB |
++-----------------------------------------------------------------------------------------+
+--- df before ---
+Filesystem                   Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_data   11T  7.4T  2.9T  73% /data
+launched baseline_shard0 on physical_gpu=0 dataset_index=[0,250) pid=398070 log=/data/zypan/kvarn-repro/logs/math500_full_8192/baseline_shard0.log output=/data/zypan/kvarn-repro/results/math500_full_8192/baseline_shard0.json
+launched baseline_shard1 on physical_gpu=1 dataset_index=[250,500) pid=398244 log=/data/zypan/kvarn-repro/logs/math500_full_8192/baseline_shard1.log output=/data/zypan/kvarn-repro/results/math500_full_8192/baseline_shard1.json
+launched k4v2_shard0 on physical_gpu=2 dataset_index=[0,250) pid=398497 log=/data/zypan/kvarn-repro/logs/math500_full_8192/k4v2_shard0.log output=/data/zypan/kvarn-repro/results/math500_full_8192/k4v2_shard0.json
+launched k4v2_shard1 on physical_gpu=3 dataset_index=[250,500) pid=398762 log=/data/zypan/kvarn-repro/logs/math500_full_8192/k4v2_shard1.log output=/data/zypan/kvarn-repro/results/math500_full_8192/k4v2_shard1.json
+launched k2v2_fp16meta_shard0 on physical_gpu=4 dataset_index=[0,250) pid=399100 log=/data/zypan/kvarn-repro/logs/math500_full_8192/k2v2_fp16meta_shard0.log output=/data/zypan/kvarn-repro/results/math500_full_8192/k2v2_fp16meta_shard0.json
+launched k2v2_fp16meta_shard1 on physical_gpu=5 dataset_index=[250,500) pid=399540 log=/data/zypan/kvarn-repro/logs/math500_full_8192/k2v2_fp16meta_shard1.log output=/data/zypan/kvarn-repro/results/math500_full_8192/k2v2_fp16meta_shard1.json
+launched k2v2_fp8meta_shard0 on physical_gpu=6 dataset_index=[0,250) pid=399814 log=/data/zypan/kvarn-repro/logs/math500_full_8192/k2v2_fp8meta_shard0.log output=/data/zypan/kvarn-repro/results/math500_full_8192/k2v2_fp8meta_shard0.json
+launched k2v2_fp8meta_shard1 on physical_gpu=7 dataset_index=[250,500) pid=400174 log=/data/zypan/kvarn-repro/logs/math500_full_8192/k2v2_fp8meta_shard1.log output=/data/zypan/kvarn-repro/results/math500_full_8192/k2v2_fp8meta_shard1.json

@@ -1,0 +1,10 @@
+{
+  "baseline_shard0": {"pid": 398070, "physical_gpu": 0, "dataset_index_range": [0, 250], "log": "/data/zypan/kvarn-repro/logs/math500_full_8192/baseline_shard0.log", "output": "/data/zypan/kvarn-repro/results/math500_full_8192/baseline_shard0.json"},
+  "baseline_shard1": {"pid": 398244, "physical_gpu": 1, "dataset_index_range": [250, 500], "log": "/data/zypan/kvarn-repro/logs/math500_full_8192/baseline_shard1.log", "output": "/data/zypan/kvarn-repro/results/math500_full_8192/baseline_shard1.json"},
+  "k4v2_shard0": {"pid": 398497, "physical_gpu": 2, "dataset_index_range": [0, 250], "log": "/data/zypan/kvarn-repro/logs/math500_full_8192/k4v2_shard0.log", "output": "/data/zypan/kvarn-repro/results/math500_full_8192/k4v2_shard0.json"},
+  "k4v2_shard1": {"pid": 398762, "physical_gpu": 3, "dataset_index_range": [250, 500], "log": "/data/zypan/kvarn-repro/logs/math500_full_8192/k4v2_shard1.log", "output": "/data/zypan/kvarn-repro/results/math500_full_8192/k4v2_shard1.json"},
+  "k2v2_fp16meta_shard0": {"pid": 399100, "physical_gpu": 4, "dataset_index_range": [0, 250], "log": "/data/zypan/kvarn-repro/logs/math500_full_8192/k2v2_fp16meta_shard0.log", "output": "/data/zypan/kvarn-repro/results/math500_full_8192/k2v2_fp16meta_shard0.json"},
+  "k2v2_fp16meta_shard1": {"pid": 399540, "physical_gpu": 5, "dataset_index_range": [250, 500], "log": "/data/zypan/kvarn-repro/logs/math500_full_8192/k2v2_fp16meta_shard1.log", "output": "/data/zypan/kvarn-repro/results/math500_full_8192/k2v2_fp16meta_shard1.json"},
+  "k2v2_fp8meta_shard0": {"pid": 399814, "physical_gpu": 6, "dataset_index_range": [0, 250], "log": "/data/zypan/kvarn-repro/logs/math500_full_8192/k2v2_fp8meta_shard0.log", "output": "/data/zypan/kvarn-repro/results/math500_full_8192/k2v2_fp8meta_shard0.json"},
+  "k2v2_fp8meta_shard1": {"pid": 400174, "physical_gpu": 7, "dataset_index_range": [250, 500], "log": "/data/zypan/kvarn-repro/logs/math500_full_8192/k2v2_fp8meta_shard1.log", "output": "/data/zypan/kvarn-repro/results/math500_full_8192/k2v2_fp8meta_shard1.json"}
+}
