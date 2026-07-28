@@ -1,0 +1,5812 @@
+{
+  "schema_version": 1,
+  "method": "uniform_tqmse",
+  "method_label": "Uniform-TQ-MSE",
+  "model": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+  "model_config": {
+    "num_hidden_layers": 32,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "gqa_groups": 4,
+    "torch_dtype": "torch.float16"
+  },
+  "tokenizer": {
+    "class": "TokenizersBackend",
+    "name_or_path": "/root/autodl-tmp/models/meta-llama/Llama-3.1-8B-Instruct",
+    "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+  },
+  "manifest": "/root/autodl-tmp/hierarchical-gtq/results/niah/manifests/niah_smoke_4k_depth50_seed0.jsonl",
+  "manifest_sha256": "2d9683e9ddaf9cf34f3c11b363325a11c685f105a7dcdabf133248f0b09dbe1a",
+  "generation_params": {
+    "do_sample": false,
+    "use_cache": true,
+    "max_new_tokens": 30
+  },
+  "random_seeds": {
+    "allocation_seed": 42,
+    "calib_seed": 42
+  },
+  "cache_block_size": 128,
+  "recent_window": 0,
+  "n_sink_token": 0,
+  "K_target_bit_budget": 2.0,
+  "V_bit_width": 2,
+  "norm_dtype": "fp16",
+  "fp_reconstruction_quality_path": true,
+  "actual_packed_cache": false,
+  "rope_layout": "split_half",
+  "rope_pairs": [
+    [
+      0,
+      64
+    ],
+    [
+      1,
+      65
+    ],
+    [
+      2,
+      66
+    ],
+    [
+      3,
+      67
+    ],
+    [
+      4,
+      68
+    ],
+    [
+      5,
+      69
+    ],
+    [
+      6,
+      70
+    ],
+    [
+      7,
+      71
+    ],
+    [
+      8,
+      72
+    ],
+    [
+      9,
+      73
+    ],
+    [
+      10,
+      74
+    ],
+    [
+      11,
+      75
+    ],
+    [
+      12,
+      76
+    ],
+    [
+      13,
+      77
+    ],
+    [
+      14,
+      78
+    ],
+    [
+      15,
+      79
+    ],
+    [
+      16,
+      80
+    ],
+    [
+      17,
+      81
+    ],
+    [
+      18,
+      82
+    ],
+    [
+      19,
+      83
+    ],
+    [
+      20,
+      84
+    ],
+    [
+      21,
+      85
+    ],
+    [
+      22,
+      86
+    ],
+    [
+      23,
+      87
+    ],
+    [
+      24,
+      88
+    ],
+    [
+      25,
+      89
+    ],
+    [
+      26,
+      90
+    ],
+    [
+      27,
+      91
+    ],
+    [
+      28,
+      92
+    ],
+    [
+      29,
+      93
+    ],
+    [
+      30,
+      94
+    ],
+    [
+      31,
+      95
+    ],
+    [
+      32,
+      96
+    ],
+    [
+      33,
+      97
+    ],
+    [
+      34,
+      98
+    ],
+    [
+      35,
+      99
+    ],
+    [
+      36,
+      100
+    ],
+    [
+      37,
+      101
+    ],
+    [
+      38,
+      102
+    ],
+    [
+      39,
+      103
+    ],
+    [
+      40,
+      104
+    ],
+    [
+      41,
+      105
+    ],
+    [
+      42,
+      106
+    ],
+    [
+      43,
+      107
+    ],
+    [
+      44,
+      108
+    ],
+    [
+      45,
+      109
+    ],
+    [
+      46,
+      110
+    ],
+    [
+      47,
+      111
+    ],
+    [
+      48,
+      112
+    ],
+    [
+      49,
+      113
+    ],
+    [
+      50,
+      114
+    ],
+    [
+      51,
+      115
+    ],
+    [
+      52,
+      116
+    ],
+    [
+      53,
+      117
+    ],
+    [
+      54,
+      118
+    ],
+    [
+      55,
+      119
+    ],
+    [
+      56,
+      120
+    ],
+    [
+      57,
+      121
+    ],
+    [
+      58,
+      122
+    ],
+    [
+      59,
+      123
+    ],
+    [
+      60,
+      124
+    ],
+    [
+      61,
+      125
+    ],
+    [
+      62,
+      126
+    ],
+    [
+      63,
+      127
+    ]
+  ],
+  "allocation_config_hash": "dd4cd70d16d9eea22060f0b92677c2f85ae7a4f870a3c145c898e463fad61f57",
+  "calibration_config_hash": "55b73cb8908cbb19f3a611a54653b1f5adcc54de71d8130eaf2fa5d237c123d7",
+  "transformers_version": "5.14.1",
+  "key_effective_bits_min": 2.0,
+  "key_effective_bits_max": 2.0,
+  "key_effective_bits_avg": 2.0,
+  "key_expanded_channel_bit_histogram": {
+    "2": 32768
+  },
+  "key_first_layer_head0_histogram": {
+    "2": 128
+  },
+  "key_theoretical_code_bits_per_token_per_head_avg": 256.0,
+  "key_theoretical_packed_code_bytes_per_token_per_head_avg": 32.0,
+  "key_metadata_bits_per_token_per_head_avg": 16.0,
+  "key_same_bit_groups_min": 1,
+  "key_same_bit_groups_max": 1,
+  "key_same_bit_groups_avg": 1.0,
+  "key_actual_tensor_storage_bytes_per_token_per_head": 256,
+  "key_storage_note": "This runner is an unaccelerated fp reconstruction quality path. theoretical_code_bits and packed_code_bytes are bit-accounting estimates; the actual HF DynamicCache stores reconstructed fp16 tensors.",
+  "key_per_layer_head_allocation": [
+    {
+      "layer": 0,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 0,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 0,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 0,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 0,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 0,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 0,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 0,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 1,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 1,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 1,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 1,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 1,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 1,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 1,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 1,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 2,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 2,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 2,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 2,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 2,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 2,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 2,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 2,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 3,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 3,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 3,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 3,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 3,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 3,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 3,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 3,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 4,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 4,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 4,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 4,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 4,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 4,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 4,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 4,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 5,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 5,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 5,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 5,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 5,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 5,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 5,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 5,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 6,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 6,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 6,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 6,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 6,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 6,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 6,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 6,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 7,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 7,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 7,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 7,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 7,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 7,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 7,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 7,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 8,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 8,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 8,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 8,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 8,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 8,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 8,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 8,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 9,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 9,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 9,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 9,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 9,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 9,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 9,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 9,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 10,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 10,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 10,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 10,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 10,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 10,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 10,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 10,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 11,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 11,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 11,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 11,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 11,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 11,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 11,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 11,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 12,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 12,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 12,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 12,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 12,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 12,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 12,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 12,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 13,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 13,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 13,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 13,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 13,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 13,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 13,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 13,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 14,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 14,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 14,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 14,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 14,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 14,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 14,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 14,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 15,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 15,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 15,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 15,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 15,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 15,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 15,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 15,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 16,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 16,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 16,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 16,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 16,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 16,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 16,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 16,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 17,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 17,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 17,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 17,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 17,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 17,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 17,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 17,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 18,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 18,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 18,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 18,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 18,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 18,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 18,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 18,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 19,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 19,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 19,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 19,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 19,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 19,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 19,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 19,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 20,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 20,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 20,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 20,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 20,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 20,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 20,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 20,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 21,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 21,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 21,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 21,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 21,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 21,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 21,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 21,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 22,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 22,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 22,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 22,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 22,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 22,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 22,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 22,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 23,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 23,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 23,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 23,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 23,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 23,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 23,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 23,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 24,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 24,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 24,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 24,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 24,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 24,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 24,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 24,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 25,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 25,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 25,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 25,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 25,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 25,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 25,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 25,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 26,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 26,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 26,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 26,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 26,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 26,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 26,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 26,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 27,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 27,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 27,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 27,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 27,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 27,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 27,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 27,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 28,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 28,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 28,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 28,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 28,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 28,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 28,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 28,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 29,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 29,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 29,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 29,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 29,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 29,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 29,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 29,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 30,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 30,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 30,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 30,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 30,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 30,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 30,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 30,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 31,
+      "kv_head": 0,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 31,
+      "kv_head": 1,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 31,
+      "kv_head": 2,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 31,
+      "kv_head": 3,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 31,
+      "kv_head": 4,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 31,
+      "kv_head": 5,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 31,
+      "kv_head": 6,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    },
+    {
+      "layer": 31,
+      "kv_head": 7,
+      "allocation_unit": "channel",
+      "allocation_shape": [
+        128
+      ],
+      "bit_histogram": {
+        "2": 128
+      },
+      "expanded_channel_histogram": {
+        "2": 128
+      },
+      "effective_bits": 2.0,
+      "same_bit_groups": 1,
+      "norm_groups": 1,
+      "theoretical_code_bits_per_token": 256,
+      "theoretical_packed_code_bytes_per_token": 32,
+      "metadata_bits_per_token": 16,
+      "actual_tensor_storage_bytes_per_token": 256
+    }
+  ],
+  "calib_cache_path": "/root/autodl-tmp/hierarchical-gtq/calib_caches/llama31_8b_instruct_wt2_test_2k.pt",
+  "calib_cache_size_bytes": 1342179368,
+  "calib_cache_sha256": "8c05063789a5854c2150279a2e57a1f7cf0a3f28ec5f1d1ccaa92d002cb8d4ed",
+  "calib_k_shape": [
+    32,
+    8,
+    2048,
+    128
+  ],
+  "calib_q_shape": [
+    32,
+    8,
+    8192,
+    128
+  ],
+  "key_bits_requested": 2.0,
+  "value_bits": 2,
+  "value_quantizer": "TurboQuantMSE",
+  "key_quantizer": "TurboQuantMSE",
+  "key_allocation_seed": 42,
+  "calib_seed": 42,
+  "key_rope_block_dim": 2,
+  "key_min_bits": 1,
+  "key_max_bits": 8,
+  "key_rotation_threshold": 1,
+  "value_theoretical_code_bits_per_token_per_head": 256,
+  "value_theoretical_packed_code_bytes_per_token_per_head": 32,
+  "value_metadata_bits_per_token_per_head": 16,
+  "value_actual_tensor_storage_bytes_per_token_per_head": 256,
+  "calibration_post_rope": false,
+  "cache_quantization_post_rope": true,
+  "cache_patch": "patch_model_kv_buffered",
+  "cache_creation": "model.generate creates a fresh DynamicCache per sample; the Block-GTQ buffered hook is reset before every sample",
+  "cache_rebuilt_per_sample": true,
+  "past_key_values_reused_across_samples": false,
+  "cache_patch_runtime_stats": {
+    "hook_calls": 36,
+    "flush_calls": 3040,
+    "flushed_tokens": 247552,
+    "layer_flush_calls": [
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95
+    ],
+    "layer_flushed_tokens": [
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736,
+      7736
+    ],
+    "cache_api": "DynamicCache.layers.keys_values_or_legacy_key_cache",
+    "flushes_partial_tail_when_recent_window_is_zero": true
+  },
+  "cache_reset_per_sample": true,
+  "records_file": "/root/autodl-tmp/hierarchical-gtq/results/niah/niah_smoke_uniform_tqmse.jsonl",
+  "completed_samples": 2,
+  "expected_samples": 2,
+  "missing_sample_ids": [],
+  "complete": true,
+  "average_score": 0.5
+}

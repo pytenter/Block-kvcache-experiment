@@ -1,0 +1,9 @@
+method,sample_id,task,context_length,needle_depth,trial_seed,score,exact_match
+fp16,single_ctx4096_depth0.500_seed0,single,4096,0.5,0,1.0,True
+fp16,multikey_ctx4096_depth0.500_seed0,multikey,4096,0.5,0,1.0,True
+uniform_tqmse,single_ctx4096_depth0.500_seed0,single,4096,0.5,0,1.0,True
+uniform_tqmse,multikey_ctx4096_depth0.500_seed0,multikey,4096,0.5,0,0.0,False
+channel_gtq,single_ctx4096_depth0.500_seed0,single,4096,0.5,0,1.0,True
+channel_gtq,multikey_ctx4096_depth0.500_seed0,multikey,4096,0.5,0,1.0,True
+blockgtq,single_ctx4096_depth0.500_seed0,single,4096,0.5,0,1.0,True
+blockgtq,multikey_ctx4096_depth0.500_seed0,multikey,4096,0.5,0,1.0,True

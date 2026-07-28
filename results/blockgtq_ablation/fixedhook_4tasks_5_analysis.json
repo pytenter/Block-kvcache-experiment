@@ -1,0 +1,565 @@
+{
+  "config": {
+    "results_dir": "results/blockgtq_ablation",
+    "inputs": [
+      "results/blockgtq_ablation/fixedhook_fp16_4tasks_5.json",
+      "results/blockgtq_ablation/fixedhook_uniform_tqmse_k2v2_4tasks_5.json",
+      "results/blockgtq_ablation/fixedhook_random_alloc_k2v2_seed42_4tasks_5.json",
+      "results/blockgtq_ablation/fixedhook_shuffled_alloc_k2v2_seed42_4tasks_5.json",
+      "results/blockgtq_ablation/fixedhook_channel_gtq_k2v2_4tasks_5.json",
+      "results/blockgtq_ablation/fixedhook_blockgtq_k2v2_4tasks_5.json"
+    ],
+    "include_invalid": false,
+    "bootstrap_seed": 12345,
+    "n_bootstrap": 2000
+  },
+  "runs": {
+    "blockgtq": {
+      "method": "blockgtq",
+      "method_label": "Block-GTQ-K2V2",
+      "path": "results/blockgtq_ablation/fixedhook_blockgtq_k2v2_4tasks_5.json",
+      "scores": {
+        "qasper": 43.85,
+        "hotpotqa": 36.67,
+        "2wikimqa": 20.0,
+        "passage_retrieval_en": 100.0
+      },
+      "average": 50.13,
+      "runtime_s": 303.1,
+      "failures": 0,
+      "max_samples": 5,
+      "max_input": 16384,
+      "key_bits": 2.0,
+      "value_bits": 2,
+      "allocation_seed": 42,
+      "calib_seed": 42
+    },
+    "channel_gtq": {
+      "method": "channel_gtq",
+      "method_label": "Channel-GTQ-K2V2",
+      "path": "results/blockgtq_ablation/fixedhook_channel_gtq_k2v2_4tasks_5.json",
+      "scores": {
+        "qasper": 45.9,
+        "hotpotqa": 33.64,
+        "2wikimqa": 8.0,
+        "passage_retrieval_en": 100.0
+      },
+      "average": 46.88,
+      "runtime_s": 339.8,
+      "failures": 0,
+      "max_samples": 5,
+      "max_input": 16384,
+      "key_bits": 2.0,
+      "value_bits": 2,
+      "allocation_seed": 42,
+      "calib_seed": 42
+    },
+    "fp16": {
+      "method": "fp16",
+      "method_label": "fp16",
+      "path": "results/blockgtq_ablation/fixedhook_fp16_4tasks_5.json",
+      "scores": {
+        "qasper": 42.56,
+        "hotpotqa": 36.67,
+        "2wikimqa": 8.0,
+        "passage_retrieval_en": 100.0
+      },
+      "average": 46.81,
+      "runtime_s": 47.8,
+      "failures": 0,
+      "max_samples": 5,
+      "max_input": 16384,
+      "key_bits": null,
+      "value_bits": null,
+      "allocation_seed": null,
+      "calib_seed": null
+    },
+    "random_alloc": {
+      "method": "random_alloc",
+      "method_label": "RandomAlloc(seed=42)-K2V2",
+      "path": "results/blockgtq_ablation/fixedhook_random_alloc_k2v2_seed42_4tasks_5.json",
+      "scores": {
+        "qasper": 30.51,
+        "hotpotqa": 41.67,
+        "2wikimqa": 20.0,
+        "passage_retrieval_en": 100.0
+      },
+      "average": 48.05,
+      "runtime_s": 235.0,
+      "failures": 0,
+      "max_samples": 5,
+      "max_input": 16384,
+      "key_bits": 2.0,
+      "value_bits": 2,
+      "allocation_seed": 42,
+      "calib_seed": 42
+    },
+    "shuffled_alloc": {
+      "method": "shuffled_alloc",
+      "method_label": "ShuffledAlloc(seed=42)-K2V2",
+      "path": "results/blockgtq_ablation/fixedhook_shuffled_alloc_k2v2_seed42_4tasks_5.json",
+      "scores": {
+        "qasper": 33.2,
+        "hotpotqa": 36.67,
+        "2wikimqa": 20.0,
+        "passage_retrieval_en": 80.0
+      },
+      "average": 42.47,
+      "runtime_s": 314.6,
+      "failures": 0,
+      "max_samples": 5,
+      "max_input": 16384,
+      "key_bits": 2.0,
+      "value_bits": 2,
+      "allocation_seed": 42,
+      "calib_seed": 42
+    },
+    "uniform_tqmse": {
+      "method": "uniform_tqmse",
+      "method_label": "Uniform-TQ-MSE-K2V2",
+      "path": "results/blockgtq_ablation/fixedhook_uniform_tqmse_k2v2_4tasks_5.json",
+      "scores": {
+        "qasper": 37.39,
+        "hotpotqa": 43.33,
+        "2wikimqa": 20.0,
+        "passage_retrieval_en": 100.0
+      },
+      "average": 50.18,
+      "runtime_s": 170.1,
+      "failures": 0,
+      "max_samples": 5,
+      "max_input": 16384,
+      "key_bits": 2.0,
+      "value_bits": 2,
+      "allocation_seed": 42,
+      "calib_seed": 42
+    }
+  },
+  "comparisons": {
+    "blockgtq_minus_uniform_tqmse": {
+      "2wikimqa": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sample_keys": [
+          "2c952e3e1ca394df975103b3135b3c38e0ee16e25d860258",
+          "3924e4ac5039ce3fadda49604bfcb0f5238af81774616e53",
+          "41ac2a4beb0af8f58d01863a62b90692f7c7d74b5e3a58d9",
+          "4b28d517ce1c1e3cfec9282ca7b212c1cb87c254781d7c86",
+          "aec83da1f2faf6ec8badfd53d632f525c9ef2090d99d1c6c"
+        ]
+      },
+      "hotpotqa": {
+        "mean_delta": -6.666666600000001,
+        "ci95": [
+          -19.9999998,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 4,
+        "losses": 1,
+        "sample_keys": [
+          "105e7f4d337799315ddf870acc4ff2a62a1e6cdf489086cd",
+          "5ff08452b84748458e71d82a6d387599969311fd61cd8fd1",
+          "cb9214532284b8202912b1b75592832daef0b109593185a0",
+          "d542fcd45bbf5112eee9127f04ae060a887c8ef2050aa160",
+          "fc6267db9ba02bbb251960231bc87251c581110e4e2b5f3f"
+        ]
+      },
+      "passage_retrieval_en": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sample_keys": [
+          "4349c909bd2d20abdf107f11c32c821992e085f79e9de5bd",
+          "5096757b48e895ad15b31e620bedd26e5ba11406619bb23f",
+          "7d40e1fda479442b3036ee0eac74bfc78fb55f2078e861c1",
+          "8b64051664cb901d9bdb2496f545d7eee2afc4104b2cd70e",
+          "f440b317fe84ec87132b316031ad47925a6ae33e0ef0ee3a"
+        ]
+      },
+      "qasper": {
+        "mean_delta": 6.4595542,
+        "ci95": [
+          -3.8406594,
+          16.9391024
+        ],
+        "n": 5,
+        "wins": 3,
+        "ties": 1,
+        "losses": 1,
+        "sample_keys": [
+          "14e88916523197e066dbb743339685621db47c4beb503abb",
+          "3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12",
+          "9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9",
+          "db6c4d611b78c840972b57ee0b245003566b982feaff1084",
+          "e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818"
+        ]
+      },
+      "all_samples": {
+        "mean_delta": -0.05177810000000012,
+        "ci95": [
+          -4.677274100000001,
+          4.2347756
+        ],
+        "n": 20,
+        "wins": 3,
+        "ties": 15,
+        "losses": 2
+      }
+    },
+    "blockgtq_minus_random_alloc": {
+      "2wikimqa": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sample_keys": [
+          "2c952e3e1ca394df975103b3135b3c38e0ee16e25d860258",
+          "3924e4ac5039ce3fadda49604bfcb0f5238af81774616e53",
+          "41ac2a4beb0af8f58d01863a62b90692f7c7d74b5e3a58d9",
+          "4b28d517ce1c1e3cfec9282ca7b212c1cb87c254781d7c86",
+          "aec83da1f2faf6ec8badfd53d632f525c9ef2090d99d1c6c"
+        ]
+      },
+      "hotpotqa": {
+        "mean_delta": -5.0,
+        "ci95": [
+          -15.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 4,
+        "losses": 1,
+        "sample_keys": [
+          "105e7f4d337799315ddf870acc4ff2a62a1e6cdf489086cd",
+          "5ff08452b84748458e71d82a6d387599969311fd61cd8fd1",
+          "cb9214532284b8202912b1b75592832daef0b109593185a0",
+          "d542fcd45bbf5112eee9127f04ae060a887c8ef2050aa160",
+          "fc6267db9ba02bbb251960231bc87251c581110e4e2b5f3f"
+        ]
+      },
+      "passage_retrieval_en": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sample_keys": [
+          "4349c909bd2d20abdf107f11c32c821992e085f79e9de5bd",
+          "5096757b48e895ad15b31e620bedd26e5ba11406619bb23f",
+          "7d40e1fda479442b3036ee0eac74bfc78fb55f2078e861c1",
+          "8b64051664cb901d9bdb2496f545d7eee2afc4104b2cd70e",
+          "f440b317fe84ec87132b316031ad47925a6ae33e0ef0ee3a"
+        ]
+      },
+      "qasper": {
+        "mean_delta": 13.3428516,
+        "ci95": [
+          -6.7222224000000015,
+          47.5089356
+        ],
+        "n": 5,
+        "wins": 2,
+        "ties": 1,
+        "losses": 2,
+        "sample_keys": [
+          "14e88916523197e066dbb743339685621db47c4beb503abb",
+          "3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12",
+          "9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9",
+          "db6c4d611b78c840972b57ee0b245003566b982feaff1084",
+          "e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818"
+        ]
+      },
+      "all_samples": {
+        "mean_delta": 2.0857129,
+        "ci95": [
+          -4.1875,
+          11.1282537
+        ],
+        "n": 20,
+        "wins": 2,
+        "ties": 15,
+        "losses": 3
+      }
+    },
+    "blockgtq_minus_shuffled_alloc": {
+      "2wikimqa": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sample_keys": [
+          "2c952e3e1ca394df975103b3135b3c38e0ee16e25d860258",
+          "3924e4ac5039ce3fadda49604bfcb0f5238af81774616e53",
+          "41ac2a4beb0af8f58d01863a62b90692f7c7d74b5e3a58d9",
+          "4b28d517ce1c1e3cfec9282ca7b212c1cb87c254781d7c86",
+          "aec83da1f2faf6ec8badfd53d632f525c9ef2090d99d1c6c"
+        ]
+      },
+      "hotpotqa": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sample_keys": [
+          "105e7f4d337799315ddf870acc4ff2a62a1e6cdf489086cd",
+          "5ff08452b84748458e71d82a6d387599969311fd61cd8fd1",
+          "cb9214532284b8202912b1b75592832daef0b109593185a0",
+          "d542fcd45bbf5112eee9127f04ae060a887c8ef2050aa160",
+          "fc6267db9ba02bbb251960231bc87251c581110e4e2b5f3f"
+        ]
+      },
+      "passage_retrieval_en": {
+        "mean_delta": 20.0,
+        "ci95": [
+          0.0,
+          60.0
+        ],
+        "n": 5,
+        "wins": 1,
+        "ties": 4,
+        "losses": 0,
+        "sample_keys": [
+          "4349c909bd2d20abdf107f11c32c821992e085f79e9de5bd",
+          "5096757b48e895ad15b31e620bedd26e5ba11406619bb23f",
+          "7d40e1fda479442b3036ee0eac74bfc78fb55f2078e861c1",
+          "8b64051664cb901d9bdb2496f545d7eee2afc4104b2cd70e",
+          "f440b317fe84ec87132b316031ad47925a6ae33e0ef0ee3a"
+        ]
+      },
+      "qasper": {
+        "mean_delta": 10.6535112,
+        "ci95": [
+          4.713064600000001,
+          15.5204218
+        ],
+        "n": 5,
+        "wins": 4,
+        "ties": 1,
+        "losses": 0,
+        "sample_keys": [
+          "14e88916523197e066dbb743339685621db47c4beb503abb",
+          "3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12",
+          "9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9",
+          "db6c4d611b78c840972b57ee0b245003566b982feaff1084",
+          "e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818"
+        ]
+      },
+      "all_samples": {
+        "mean_delta": 7.6633778,
+        "ci95": [
+          1.1782661500000002,
+          18.50332815
+        ],
+        "n": 20,
+        "wins": 5,
+        "ties": 15,
+        "losses": 0
+      }
+    },
+    "blockgtq_minus_channel_gtq": {
+      "2wikimqa": {
+        "mean_delta": 12.0,
+        "ci95": [
+          0.0,
+          36.0
+        ],
+        "n": 5,
+        "wins": 1,
+        "ties": 4,
+        "losses": 0,
+        "sample_keys": [
+          "2c952e3e1ca394df975103b3135b3c38e0ee16e25d860258",
+          "3924e4ac5039ce3fadda49604bfcb0f5238af81774616e53",
+          "41ac2a4beb0af8f58d01863a62b90692f7c7d74b5e3a58d9",
+          "4b28d517ce1c1e3cfec9282ca7b212c1cb87c254781d7c86",
+          "aec83da1f2faf6ec8badfd53d632f525c9ef2090d99d1c6c"
+        ]
+      },
+      "hotpotqa": {
+        "mean_delta": 3.030303000000001,
+        "ci95": [
+          0.0,
+          9.090909000000002
+        ],
+        "n": 5,
+        "wins": 1,
+        "ties": 4,
+        "losses": 0,
+        "sample_keys": [
+          "105e7f4d337799315ddf870acc4ff2a62a1e6cdf489086cd",
+          "5ff08452b84748458e71d82a6d387599969311fd61cd8fd1",
+          "cb9214532284b8202912b1b75592832daef0b109593185a0",
+          "d542fcd45bbf5112eee9127f04ae060a887c8ef2050aa160",
+          "fc6267db9ba02bbb251960231bc87251c581110e4e2b5f3f"
+        ]
+      },
+      "passage_retrieval_en": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sample_keys": [
+          "4349c909bd2d20abdf107f11c32c821992e085f79e9de5bd",
+          "5096757b48e895ad15b31e620bedd26e5ba11406619bb23f",
+          "7d40e1fda479442b3036ee0eac74bfc78fb55f2078e861c1",
+          "8b64051664cb901d9bdb2496f545d7eee2afc4104b2cd70e",
+          "f440b317fe84ec87132b316031ad47925a6ae33e0ef0ee3a"
+        ]
+      },
+      "qasper": {
+        "mean_delta": -2.0451534000000002,
+        "ci95": [
+          -6.813139199999999,
+          3.6996331999999983
+        ],
+        "n": 5,
+        "wins": 1,
+        "ties": 1,
+        "losses": 3,
+        "sample_keys": [
+          "14e88916523197e066dbb743339685621db47c4beb503abb",
+          "3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12",
+          "9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9",
+          "db6c4d611b78c840972b57ee0b245003566b982feaff1084",
+          "e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818"
+        ]
+      },
+      "all_samples": {
+        "mean_delta": 3.2462874,
+        "ci95": [
+          -1.307477,
+          9.875103
+        ],
+        "n": 20,
+        "wins": 3,
+        "ties": 14,
+        "losses": 3
+      }
+    },
+    "channel_gtq_minus_random_alloc": {
+      "2wikimqa": {
+        "mean_delta": -12.0,
+        "ci95": [
+          -36.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 4,
+        "losses": 1,
+        "sample_keys": [
+          "2c952e3e1ca394df975103b3135b3c38e0ee16e25d860258",
+          "3924e4ac5039ce3fadda49604bfcb0f5238af81774616e53",
+          "41ac2a4beb0af8f58d01863a62b90692f7c7d74b5e3a58d9",
+          "4b28d517ce1c1e3cfec9282ca7b212c1cb87c254781d7c86",
+          "aec83da1f2faf6ec8badfd53d632f525c9ef2090d99d1c6c"
+        ]
+      },
+      "hotpotqa": {
+        "mean_delta": -8.030303,
+        "ci95": [
+          -18.030303,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 3,
+        "losses": 2,
+        "sample_keys": [
+          "105e7f4d337799315ddf870acc4ff2a62a1e6cdf489086cd",
+          "5ff08452b84748458e71d82a6d387599969311fd61cd8fd1",
+          "cb9214532284b8202912b1b75592832daef0b109593185a0",
+          "d542fcd45bbf5112eee9127f04ae060a887c8ef2050aa160",
+          "fc6267db9ba02bbb251960231bc87251c581110e4e2b5f3f"
+        ]
+      },
+      "passage_retrieval_en": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "wins": 0,
+        "ties": 5,
+        "losses": 0,
+        "sample_keys": [
+          "4349c909bd2d20abdf107f11c32c821992e085f79e9de5bd",
+          "5096757b48e895ad15b31e620bedd26e5ba11406619bb23f",
+          "7d40e1fda479442b3036ee0eac74bfc78fb55f2078e861c1",
+          "8b64051664cb901d9bdb2496f545d7eee2afc4104b2cd70e",
+          "f440b317fe84ec87132b316031ad47925a6ae33e0ef0ee3a"
+        ]
+      },
+      "qasper": {
+        "mean_delta": 15.388005,
+        "ci95": [
+          -6.685906399999999,
+          51.6996934
+        ],
+        "n": 5,
+        "wins": 2,
+        "ties": 1,
+        "losses": 2,
+        "sample_keys": [
+          "14e88916523197e066dbb743339685621db47c4beb503abb",
+          "3ac3eef636db11635a21a61804cb28e92c546a5686dd1e12",
+          "9fb085a1f47673d1907f2378c90843b4b6e8622a14fe1fa9",
+          "db6c4d611b78c840972b57ee0b245003566b982feaff1084",
+          "e419f2bff9d2ab7c3b60b3250caccd2d9ae1285ec3e8e818"
+        ]
+      },
+      "all_samples": {
+        "mean_delta": -1.1605745,
+        "ci95": [
+          -10.56241145,
+          9.82359315
+        ],
+        "n": 20,
+        "wins": 2,
+        "ties": 13,
+        "losses": 5
+      }
+    }
+  }
+}

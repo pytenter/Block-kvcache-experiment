@@ -1,0 +1,25 @@
+{
+  "method": "fp16",
+  "model": "/root/autodl-tmp/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "manifest": "/root/autodl-tmp/hierarchical-gtq/results/aime/manifests/aime24_smoke_1_seed20260728.json",
+  "manifest_sha256": "a1ef2b4079bb57ae9e496eace9586f0f178cdb110a9a671b1db7e5d486f917f5",
+  "generation_config": {
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_new_tokens": 32768,
+    "batch_size": 1,
+    "num_responses": 1
+  },
+  "cache_block_size": 128,
+  "recent_window": 0,
+  "n_sink_token": 0,
+  "K_target_bit_budget": null,
+  "V_bit_width": null,
+  "norm_dtype": "fp16",
+  "fp_reconstruction_quality_path": false,
+  "actual_packed_cache": false,
+  "cache_reset_per_problem": true,
+  "allocation_config_hash": "48db3dca0b2aa6890a02a5af7955d6ad6c587c6291cca2f639778fd30eb6a7d7",
+  "calibration_config_hash": "5aabdc1ac7f1a4448d439830818e5fba79b2fbc18ac6fb0cdfea392764f2e00a"
+}

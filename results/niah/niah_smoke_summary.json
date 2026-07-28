@@ -1,0 +1,113 @@
+{
+  "manifest_sha256": "2d9683e9ddaf9cf34f3c11b363325a11c685f105a7dcdabf133248f0b09dbe1a",
+  "paired_block_minus_channel": {
+    "all": {
+      "n": 2,
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_counts": {
+        "block_correct_channel_wrong": 0,
+        "channel_correct_block_wrong": 0,
+        "both_correct": 2,
+        "both_wrong": 0
+      }
+    },
+    "complex": {
+      "n": 1,
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_counts": {
+        "block_correct_channel_wrong": 0,
+        "channel_correct_block_wrong": 0,
+        "both_correct": 1,
+        "both_wrong": 0
+      }
+    },
+    "4k": {
+      "n": 2,
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_counts": {
+        "block_correct_channel_wrong": 0,
+        "channel_correct_block_wrong": 0,
+        "both_correct": 2,
+        "both_wrong": 0
+      }
+    },
+    "single": {
+      "n": 1,
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_counts": {
+        "block_correct_channel_wrong": 0,
+        "channel_correct_block_wrong": 0,
+        "both_correct": 1,
+        "both_wrong": 0
+      }
+    },
+    "distractor": {
+      "n": 0,
+      "mean_delta": null,
+      "ci95": null
+    },
+    "multi": {
+      "n": 0,
+      "mean_delta": null,
+      "ci95": null
+    },
+    "multikey": {
+      "n": 1,
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_counts": {
+        "block_correct_channel_wrong": 0,
+        "channel_correct_block_wrong": 0,
+        "both_correct": 1,
+        "both_wrong": 0
+      }
+    },
+    "multivalue": {
+      "n": 0,
+      "mean_delta": null,
+      "ci95": null
+    },
+    "multiquery": {
+      "n": 0,
+      "mean_delta": null,
+      "ci95": null
+    }
+  },
+  "runs": {
+    "fp16": {
+      "average": 1.0,
+      "n": 2
+    },
+    "uniform_tqmse": {
+      "average": 0.5,
+      "n": 2
+    },
+    "channel_gtq": {
+      "average": 1.0,
+      "n": 2
+    },
+    "blockgtq": {
+      "average": 1.0,
+      "n": 2
+    }
+  }
+}
