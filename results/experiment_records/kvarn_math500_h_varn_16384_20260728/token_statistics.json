@@ -1,0 +1,52 @@
+{
+  "fp16": {
+    "total_generated_tokens": 2518777,
+    "mean_generated_tokens": 5037.554,
+    "std_generated_tokens": 3834.02249277231,
+    "finish_reason_counts": {
+      "stop": 476,
+      "length": 24
+    },
+    "tokens_per_second": 81.77576090151489
+  },
+  "k2v2_plain": {
+    "total_generated_tokens": 2473378,
+    "mean_generated_tokens": 4946.756,
+    "std_generated_tokens": 3851.486206188982,
+    "finish_reason_counts": {
+      "stop": 479,
+      "length": 21
+    },
+    "tokens_per_second": 50.742804257378054
+  },
+  "k2v2_hadamard_only": {
+    "total_generated_tokens": 2540247,
+    "mean_generated_tokens": 5080.494,
+    "std_generated_tokens": 3885.692268047484,
+    "finish_reason_counts": {
+      "stop": 480,
+      "length": 20
+    },
+    "tokens_per_second": 46.80533146388757
+  },
+  "k2v2_varn_only": {
+    "total_generated_tokens": 2530698,
+    "mean_generated_tokens": 5061.396,
+    "std_generated_tokens": 3944.8807261036422,
+    "finish_reason_counts": {
+      "stop": 477,
+      "length": 23
+    },
+    "tokens_per_second": 51.180551950043515
+  },
+  "k2v2_kvarn": {
+    "total_generated_tokens": 2537448,
+    "mean_generated_tokens": 5074.896,
+    "std_generated_tokens": 3809.8076535678283,
+    "finish_reason_counts": {
+      "stop": 479,
+      "length": 21
+    },
+    "tokens_per_second": 47.14061303989601
+  }
+}

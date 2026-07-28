@@ -1,0 +1,398 @@
+{
+  "runs": [
+    {
+      "benchmark": "aime25",
+      "method": "fp16",
+      "seed": 42,
+      "total": 10,
+      "success_count": 10,
+      "error_count": 0,
+      "parse_failure_count": 0,
+      "correct_count": 6,
+      "accuracy": 0.6,
+      "stop_count": 9,
+      "length_count": 1,
+      "length_and_wrong": 1,
+      "length_and_correct": 0,
+      "stop_and_wrong": 3,
+      "stop_and_correct": 6,
+      "mean_generated_tokens": 16751,
+      "median_generated_tokens": 15896.5,
+      "p90_generated_tokens": 28260.8,
+      "p95_generated_tokens": 30514.4,
+      "p99_generated_tokens": 32317.28,
+      "max_generated_tokens": 32768,
+      "mean_wall_time_seconds": 438.5737935471028,
+      "mean_tokens_per_second": 38.23981990474908,
+      "total_generated_tokens": 167510,
+      "finish_reason_counts": {
+        "stop": 9,
+        "length": 1
+      },
+      "terminal_status_counts": {
+        "stop": 9,
+        "length": 1
+      },
+      "generation_parameters": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "do_sample": true,
+        "max_new_tokens": 32768,
+        "max_tokens": 32768,
+        "max_model_len": 33792,
+        "seed": 42,
+        "repetition_penalty": null,
+        "stop": null
+      },
+      "method_config": {
+        "cache_dtype": "auto",
+        "torch_dtype": "float16",
+        "attention_backend": "vllm default for fp16; KVarN backend for kvarn_* cache_dtype",
+        "key_bits": 16,
+        "value_bits": 16,
+        "block_size": null,
+        "group_size": null,
+        "metadata_scale_dtype": null,
+        "metadata_zero_point_dtype": null,
+        "metadata_format": null,
+        "hadamard_enabled": false,
+        "varn_enabled": false,
+        "effective_sinkhorn_iters": 0,
+        "physical_bits_per_element": 16.0,
+        "logical_bits_per_element": 16.0,
+        "k_quant_granularity": "fp16",
+        "v_quant_granularity": "fp16"
+      }
+    },
+    {
+      "benchmark": "aime25",
+      "method": "k2v2_plain",
+      "seed": 42,
+      "total": 10,
+      "success_count": 10,
+      "error_count": 0,
+      "parse_failure_count": 0,
+      "correct_count": 5,
+      "accuracy": 0.5,
+      "stop_count": 10,
+      "length_count": 0,
+      "length_and_wrong": 0,
+      "length_and_correct": 0,
+      "stop_and_wrong": 5,
+      "stop_and_correct": 5,
+      "mean_generated_tokens": 14701,
+      "median_generated_tokens": 13818.0,
+      "p90_generated_tokens": 23262.199999999997,
+      "p95_generated_tokens": 24622.100000000002,
+      "p99_generated_tokens": 25710.02,
+      "max_generated_tokens": 25982,
+      "mean_wall_time_seconds": 599.481243223697,
+      "mean_tokens_per_second": 24.469973821451113,
+      "total_generated_tokens": 147010,
+      "finish_reason_counts": {
+        "stop": 10
+      },
+      "terminal_status_counts": {
+        "stop": 10
+      },
+      "generation_parameters": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "do_sample": true,
+        "max_new_tokens": 32768,
+        "max_tokens": 32768,
+        "max_model_len": 33792,
+        "seed": 42,
+        "repetition_penalty": null,
+        "stop": null
+      },
+      "method_config": {
+        "cache_dtype": "kvarn_k2v2_g128_plain_fp16meta",
+        "torch_dtype": "float16",
+        "attention_backend": "vllm default for fp16; KVarN backend for kvarn_* cache_dtype",
+        "key_bits": 2,
+        "value_bits": 2,
+        "block_size": 128,
+        "group_size": 128,
+        "metadata_scale_dtype": "float16",
+        "metadata_zero_point_dtype": "float16",
+        "metadata_format": "fp16",
+        "hadamard_enabled": false,
+        "varn_enabled": false,
+        "effective_sinkhorn_iters": 0,
+        "physical_bits_per_element": 2.375,
+        "logical_bits_per_element": 2.375,
+        "k_quant_granularity": "per-channel asymmetric RTN over tile tokens",
+        "v_quant_granularity": "per-token asymmetric RTN over head_dim channels"
+      }
+    },
+    {
+      "benchmark": "aime25",
+      "method": "k2v2_hadamard_only",
+      "seed": 42,
+      "total": 10,
+      "success_count": 10,
+      "error_count": 0,
+      "parse_failure_count": 0,
+      "correct_count": 6,
+      "accuracy": 0.6,
+      "stop_count": 10,
+      "length_count": 0,
+      "length_and_wrong": 0,
+      "length_and_correct": 0,
+      "stop_and_wrong": 4,
+      "stop_and_correct": 6,
+      "mean_generated_tokens": 16764.9,
+      "median_generated_tokens": 13614.0,
+      "p90_generated_tokens": 28652.8,
+      "p95_generated_tokens": 29173.9,
+      "p99_generated_tokens": 29590.78,
+      "max_generated_tokens": 29695,
+      "mean_wall_time_seconds": 768.8028010875045,
+      "mean_tokens_per_second": 21.729981038847264,
+      "total_generated_tokens": 167649,
+      "finish_reason_counts": {
+        "stop": 10
+      },
+      "terminal_status_counts": {
+        "stop": 10
+      },
+      "generation_parameters": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "do_sample": true,
+        "max_new_tokens": 32768,
+        "max_tokens": 32768,
+        "max_model_len": 33792,
+        "seed": 42,
+        "repetition_penalty": null,
+        "stop": null
+      },
+      "method_config": {
+        "cache_dtype": "kvarn_k2v2_g128_hadamard_only_fp16meta",
+        "torch_dtype": "float16",
+        "attention_backend": "vllm default for fp16; KVarN backend for kvarn_* cache_dtype",
+        "key_bits": 2,
+        "value_bits": 2,
+        "block_size": 128,
+        "group_size": 128,
+        "metadata_scale_dtype": "float16",
+        "metadata_zero_point_dtype": "float16",
+        "metadata_format": "fp16",
+        "hadamard_enabled": true,
+        "varn_enabled": false,
+        "effective_sinkhorn_iters": 0,
+        "physical_bits_per_element": 2.375,
+        "logical_bits_per_element": 2.375,
+        "k_quant_granularity": "per-channel asymmetric RTN over tile tokens",
+        "v_quant_granularity": "per-token asymmetric RTN over head_dim channels"
+      }
+    },
+    {
+      "benchmark": "aime25",
+      "method": "k2v2_varn_only",
+      "seed": 42,
+      "total": 10,
+      "success_count": 10,
+      "error_count": 0,
+      "parse_failure_count": 0,
+      "correct_count": 6,
+      "accuracy": 0.6,
+      "stop_count": 10,
+      "length_count": 0,
+      "length_and_wrong": 0,
+      "length_and_correct": 0,
+      "stop_and_wrong": 4,
+      "stop_and_correct": 6,
+      "mean_generated_tokens": 16502.8,
+      "median_generated_tokens": 17034.0,
+      "p90_generated_tokens": 22538.699999999997,
+      "p95_generated_tokens": 25174.350000000006,
+      "p99_generated_tokens": 27282.87,
+      "max_generated_tokens": 27810,
+      "mean_wall_time_seconds": 687.7114624573093,
+      "mean_tokens_per_second": 23.92820403451404,
+      "total_generated_tokens": 165028,
+      "finish_reason_counts": {
+        "stop": 10
+      },
+      "terminal_status_counts": {
+        "stop": 10
+      },
+      "generation_parameters": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "do_sample": true,
+        "max_new_tokens": 32768,
+        "max_tokens": 32768,
+        "max_model_len": 33792,
+        "seed": 42,
+        "repetition_penalty": null,
+        "stop": null
+      },
+      "method_config": {
+        "cache_dtype": "kvarn_k2v2_g128_varn_only_fp16meta",
+        "torch_dtype": "float16",
+        "attention_backend": "vllm default for fp16; KVarN backend for kvarn_* cache_dtype",
+        "key_bits": 2,
+        "value_bits": 2,
+        "block_size": 128,
+        "group_size": 128,
+        "metadata_scale_dtype": "float16",
+        "metadata_zero_point_dtype": "float16",
+        "metadata_format": "fp16",
+        "hadamard_enabled": false,
+        "varn_enabled": true,
+        "effective_sinkhorn_iters": 8,
+        "physical_bits_per_element": 2.375,
+        "logical_bits_per_element": 2.375,
+        "k_quant_granularity": "per-channel asymmetric RTN over tile tokens",
+        "v_quant_granularity": "per-token asymmetric RTN over head_dim channels"
+      }
+    },
+    {
+      "benchmark": "aime25",
+      "method": "k2v2_kvarn",
+      "seed": 42,
+      "total": 10,
+      "success_count": 10,
+      "error_count": 0,
+      "parse_failure_count": 0,
+      "correct_count": 6,
+      "accuracy": 0.6,
+      "stop_count": 10,
+      "length_count": 0,
+      "length_and_wrong": 0,
+      "length_and_correct": 0,
+      "stop_and_wrong": 4,
+      "stop_and_correct": 6,
+      "mean_generated_tokens": 16389.8,
+      "median_generated_tokens": 14193.0,
+      "p90_generated_tokens": 28374.6,
+      "p95_generated_tokens": 30087.300000000003,
+      "p99_generated_tokens": 31457.46,
+      "max_generated_tokens": 31800,
+      "mean_wall_time_seconds": 751.1595790524938,
+      "mean_tokens_per_second": 21.743355198107288,
+      "total_generated_tokens": 163898,
+      "finish_reason_counts": {
+        "stop": 10
+      },
+      "terminal_status_counts": {
+        "stop": 10
+      },
+      "generation_parameters": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "do_sample": true,
+        "max_new_tokens": 32768,
+        "max_tokens": 32768,
+        "max_model_len": 33792,
+        "seed": 42,
+        "repetition_penalty": null,
+        "stop": null
+      },
+      "method_config": {
+        "cache_dtype": "kvarn_k2v2_g128_kvarn_fp16meta",
+        "torch_dtype": "float16",
+        "attention_backend": "vllm default for fp16; KVarN backend for kvarn_* cache_dtype",
+        "key_bits": 2,
+        "value_bits": 2,
+        "block_size": 128,
+        "group_size": 128,
+        "metadata_scale_dtype": "float16",
+        "metadata_zero_point_dtype": "float16",
+        "metadata_format": "fp16",
+        "hadamard_enabled": true,
+        "varn_enabled": true,
+        "effective_sinkhorn_iters": 8,
+        "physical_bits_per_element": 2.375,
+        "logical_bits_per_element": 2.375,
+        "k_quant_granularity": "per-channel asymmetric RTN over tile tokens",
+        "v_quant_granularity": "per-token asymmetric RTN over head_dim channels"
+      }
+    }
+  ],
+  "by_method": {
+    "fp16": {
+      "seeds": [
+        42
+      ],
+      "mean_accuracy": 0.6,
+      "std_accuracy": 0.0,
+      "min_accuracy": 0.6,
+      "max_accuracy": 0.6,
+      "correct_counts": [
+        6
+      ],
+      "totals": [
+        10
+      ]
+    },
+    "k2v2_plain": {
+      "seeds": [
+        42
+      ],
+      "mean_accuracy": 0.5,
+      "std_accuracy": 0.0,
+      "min_accuracy": 0.5,
+      "max_accuracy": 0.5,
+      "correct_counts": [
+        5
+      ],
+      "totals": [
+        10
+      ]
+    },
+    "k2v2_hadamard_only": {
+      "seeds": [
+        42
+      ],
+      "mean_accuracy": 0.6,
+      "std_accuracy": 0.0,
+      "min_accuracy": 0.6,
+      "max_accuracy": 0.6,
+      "correct_counts": [
+        6
+      ],
+      "totals": [
+        10
+      ]
+    },
+    "k2v2_varn_only": {
+      "seeds": [
+        42
+      ],
+      "mean_accuracy": 0.6,
+      "std_accuracy": 0.0,
+      "min_accuracy": 0.6,
+      "max_accuracy": 0.6,
+      "correct_counts": [
+        6
+      ],
+      "totals": [
+        10
+      ]
+    },
+    "k2v2_kvarn": {
+      "seeds": [
+        42
+      ],
+      "mean_accuracy": 0.6,
+      "std_accuracy": 0.0,
+      "min_accuracy": 0.6,
+      "max_accuracy": 0.6,
+      "correct_counts": [
+        6
+      ],
+      "totals": [
+        10
+      ]
+    }
+  }
+}

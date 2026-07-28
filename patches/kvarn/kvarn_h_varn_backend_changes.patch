@@ -1,0 +1,437 @@
+diff --git a/vllm/config/cache.py b/vllm/config/cache.py
+index 840ef5dbf1..b7d66244b7 100644
+--- a/vllm/config/cache.py
++++ b/vllm/config/cache.py
+@@ -30,6 +30,10 @@ CacheDType = Literal[
+     "turboquant_k3v4_nc",
+     "turboquant_3bit_nc",
+     "kvarn_k2v2_g128_fp16meta",
++    "kvarn_k2v2_g128_plain_fp16meta",
++    "kvarn_k2v2_g128_hadamard_only_fp16meta",
++    "kvarn_k2v2_g128_varn_only_fp16meta",
++    "kvarn_k2v2_g128_kvarn_fp16meta",
+     "kvarn_k2v2_g128_fp8meta",
+     "kvarn_k4v2_g128",
+     "kvarn_k4v4_g128",
+diff --git a/vllm/model_executor/layers/quantization/kvarn/config.py b/vllm/model_executor/layers/quantization/kvarn/config.py
+index 16bf27f7d4..d36d243d30 100644
+--- a/vllm/model_executor/layers/quantization/kvarn/config.py
++++ b/vllm/model_executor/layers/quantization/kvarn/config.py
+@@ -24,12 +24,54 @@ KVARN_PRESETS: dict[str, dict] = {
+         "metadata_scale_dtype": "float16",
+         "metadata_zero_point_dtype": "float16",
+         "metadata_format": "fp16",
++        "hadamard_enabled": True,
++        "varn_enabled": True,
++        "method_family": "k2v2_kvarn",
++    },
++    "kvarn_k2v2_g128_plain_fp16meta": {
++        "key_bits": 2, "value_bits": 2, "group": 128,
++        "metadata_scale_dtype": "float16",
++        "metadata_zero_point_dtype": "float16",
++        "metadata_format": "fp16",
++        "hadamard_enabled": False,
++        "varn_enabled": False,
++        "method_family": "k2v2_plain",
++    },
++    "kvarn_k2v2_g128_hadamard_only_fp16meta": {
++        "key_bits": 2, "value_bits": 2, "group": 128,
++        "metadata_scale_dtype": "float16",
++        "metadata_zero_point_dtype": "float16",
++        "metadata_format": "fp16",
++        "hadamard_enabled": True,
++        "varn_enabled": False,
++        "method_family": "k2v2_hadamard_only",
++    },
++    "kvarn_k2v2_g128_varn_only_fp16meta": {
++        "key_bits": 2, "value_bits": 2, "group": 128,
++        "metadata_scale_dtype": "float16",
++        "metadata_zero_point_dtype": "float16",
++        "metadata_format": "fp16",
++        "hadamard_enabled": False,
++        "varn_enabled": True,
++        "method_family": "k2v2_varn_only",
++    },
++    "kvarn_k2v2_g128_kvarn_fp16meta": {
++        "key_bits": 2, "value_bits": 2, "group": 128,
++        "metadata_scale_dtype": "float16",
++        "metadata_zero_point_dtype": "float16",
++        "metadata_format": "fp16",
++        "hadamard_enabled": True,
++        "varn_enabled": True,
++        "method_family": "k2v2_kvarn",
+     },
+     "kvarn_k2v2_g128_fp8meta": {
+         "key_bits": 2, "value_bits": 2, "group": 128,
+         "metadata_scale_dtype": "fp8_e4m3fn_uint8",
+         "metadata_zero_point_dtype": "float16",
+         "metadata_format": "PAPER_FP8_FORMAT_UNCONFIRMED:e4m3fn_uint8_candidate",
++        "hadamard_enabled": True,
++        "varn_enabled": True,
++        "method_family": "k2v2_kvarn_fp8meta",
+     },
+     "kvarn_k4v2_g128": {"key_bits": 4, "value_bits": 2, "group": 128},
+     "kvarn_k4v4_g128": {"key_bits": 4, "value_bits": 4, "group": 128},
+@@ -80,8 +122,32 @@ class KVarNConfig:
+     metadata_zero_point_dtype: str = "float16"
+     metadata_format: str = "fp16"
+     cache_dtype: str = ""
++    hadamard_enabled: bool = True
++    varn_enabled: bool = True
++    method_family: str = "kvarn"
+ 
+     # ── derived: storage layout ──────────────────────────────────────────────
++
++    @property
++    def effective_sinkhorn_iters(self) -> int:
++        return self.sinkhorn_iters if self.varn_enabled else 0
++
++    @property
++    def k_quant_granularity(self) -> str:
++        return "per-channel asymmetric RTN over tile tokens"
++
++    @property
++    def v_quant_granularity(self) -> str:
++        return "per-token asymmetric RTN over head_dim channels"
++
++    @property
++    def theoretical_body_bits_per_element(self) -> float:
++        return (self.key_bits + self.value_bits) / 2
++
++    @property
++    def metadata_bits_per_element(self) -> float:
++        return self.logical_bits_per_element - self.theoretical_body_bits_per_element
++
+     @property
+     def k_packed_bytes(self) -> int:
+         """Packed bytes for one K tile per head: D * group * key_bits / 8."""
+@@ -426,6 +492,8 @@ class KVarNConfig:
+         # Default 16 mirrors the paper; useful for testing convergence at large
+         # model scale (e.g. 48-layer 30B-A3B-Thinking-2507 may benefit from more).
+         iters = int(os.environ.get("KVARN_SINKHORN_ITERS", "8"))
++        if not preset.get("varn_enabled", True):
++            iters = 0
+         sink_tokens = int(os.environ.get("KVARN_SINK_TOKENS", "128"))
+         return KVarNConfig(
+             head_dim=head_dim,
+@@ -438,4 +506,7 @@ class KVarNConfig:
+             metadata_zero_point_dtype=preset.get("metadata_zero_point_dtype", "float16"),
+             metadata_format=preset.get("metadata_format", "fp16"),
+             cache_dtype=cache_dtype,
++            hadamard_enabled=preset.get("hadamard_enabled", True),
++            varn_enabled=preset.get("varn_enabled", True),
++            method_family=preset.get("method_family", "kvarn"),
+         )
+diff --git a/vllm/model_executor/layers/quantization/kvarn/debug.py b/vllm/model_executor/layers/quantization/kvarn/debug.py
+index e713c33296..2e5ef4e83a 100644
+--- a/vllm/model_executor/layers/quantization/kvarn/debug.py
++++ b/vllm/model_executor/layers/quantization/kvarn/debug.py
+@@ -61,6 +61,15 @@ def record_config(cache_dtype: str, cfg: Any, head_dim: int) -> None:
+         "metadata_scale_dtype": cfg.metadata_scale_dtype,
+         "metadata_zero_point_dtype": cfg.metadata_zero_point_dtype,
+         "metadata_format": cfg.metadata_format,
++        "hadamard_enabled": cfg.hadamard_enabled,
++        "varn_enabled": cfg.varn_enabled,
++        "sinkhorn_iters": cfg.sinkhorn_iters,
++        "effective_sinkhorn_iters": cfg.effective_sinkhorn_iters,
++        "method_family": cfg.method_family,
++        "k_quant_granularity": cfg.k_quant_granularity,
++        "v_quant_granularity": cfg.v_quant_granularity,
++        "theoretical_body_bits_per_element": cfg.theoretical_body_bits_per_element,
++        "metadata_bits_per_element": cfg.metadata_bits_per_element,
+         "logical_bits_per_element": cfg.logical_bits_per_element,
+         "physical_bits_per_element": cfg.physical_bits_per_element,
+         "sink_tokens": cfg.sink_tokens,
+@@ -81,6 +90,9 @@ def record_flush(cfg: Any, tile_count: int, block_count: int, head_count: int) -
+         "metadata_scale_dtype": cfg.metadata_scale_dtype,
+         "metadata_zero_point_dtype": cfg.metadata_zero_point_dtype,
+         "metadata_format": cfg.metadata_format,
++        "hadamard_enabled": cfg.hadamard_enabled,
++        "varn_enabled": cfg.varn_enabled,
++        "effective_sinkhorn_iters": cfg.effective_sinkhorn_iters,
+         "logical_bits_per_element": cfg.logical_bits_per_element,
+         "physical_bits_per_element": cfg.physical_bits_per_element,
+         "quantized_tile_count_delta": tile_count,
+@@ -101,6 +113,9 @@ def record_store(cfg: Any, tile_count: int) -> None:
+         "metadata_scale_dtype": cfg.metadata_scale_dtype,
+         "metadata_zero_point_dtype": cfg.metadata_zero_point_dtype,
+         "metadata_format": cfg.metadata_format,
++        "hadamard_enabled": cfg.hadamard_enabled,
++        "varn_enabled": cfg.varn_enabled,
++        "effective_sinkhorn_iters": cfg.effective_sinkhorn_iters,
+         "packed_store_tile_count_delta": tile_count,
+         "message": "KVarN packed store",
+     })
+@@ -120,6 +135,9 @@ def record_decode(cfg: Any, max_blocks_per_req: int, batch_size: int) -> None:
+         "metadata_scale_dtype": cfg.metadata_scale_dtype,
+         "metadata_zero_point_dtype": cfg.metadata_zero_point_dtype,
+         "metadata_format": cfg.metadata_format,
++        "hadamard_enabled": cfg.hadamard_enabled,
++        "varn_enabled": cfg.varn_enabled,
++        "effective_sinkhorn_iters": cfg.effective_sinkhorn_iters,
+         "logical_bits_per_element": cfg.logical_bits_per_element,
+         "physical_bits_per_element": cfg.physical_bits_per_element,
+         "max_blocks_per_req": max_blocks_per_req,
+diff --git a/vllm/utils/torch_utils.py b/vllm/utils/torch_utils.py
+index b29f90df23..15f00af227 100644
+--- a/vllm/utils/torch_utils.py
++++ b/vllm/utils/torch_utils.py
+@@ -48,6 +48,10 @@ STR_DTYPE_TO_TORCH_DTYPE = {
+     "turboquant_k3v4_nc": torch.uint8,
+     "turboquant_3bit_nc": torch.uint8,
+     "kvarn_k2v2_g128_fp16meta": torch.uint8,
++    "kvarn_k2v2_g128_plain_fp16meta": torch.uint8,
++    "kvarn_k2v2_g128_hadamard_only_fp16meta": torch.uint8,
++    "kvarn_k2v2_g128_varn_only_fp16meta": torch.uint8,
++    "kvarn_k2v2_g128_kvarn_fp16meta": torch.uint8,
+     "kvarn_k2v2_g128_fp8meta": torch.uint8,
+     "kvarn_k4v2_g128": torch.uint8,
+     "kvarn_k4v4_g128": torch.uint8,
+diff --git a/vllm/v1/attention/backends/kvarn_attn.py b/vllm/v1/attention/backends/kvarn_attn.py
+index 2437b06855..84a02b4dae 100644
+--- a/vllm/v1/attention/backends/kvarn_attn.py
++++ b/vllm/v1/attention/backends/kvarn_attn.py
+@@ -94,16 +94,33 @@ def _build_hadamard(d: int, device: torch.device) -> torch.Tensor:
+     return _hadamard_cached(d, str(torch.device(device)))
+ 
+ 
++def _identity_varn_scales(x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
++    rows, cols = x.shape[1], x.shape[2]
++    one_col = torch.ones(x.shape[0], cols, dtype=torch.float32, device=x.device)
++    one_row = torch.ones(x.shape[0], rows, dtype=torch.float32, device=x.device)
++    return x.float(), one_col, one_row
++
++
+ def _sinkhorn_pack_kv(K_tiles, V_tiles, cfg):
+-    """Sinkhorn-balance + pack a batch of K and V tiles into int4 stores.
++    """VarN-balance (or identity) + pack a batch of K and V tiles.
+ 
+     K_tiles is [N, D, group] (absorb axis = channel), V_tiles is [N, group, D]
+-    (absorb axis = token). When D == group (head_dim 128) the two have the same
+-    [R, C] shape, so we fuse them into ONE Triton Sinkhorn launch. When D != group
+-    (e.g. head_dim 256, group 128) the tiles are non-square and have different
+-    [R, C] — kvarn_sinkhorn_triton takes R, C as per-launch constexpr — so K and V
+-    must be balanced in SEPARATE launches. (A single torch.cat here assumed square
+-    and broke at head_dim=256.)"""
++    (absorb axis = token). When D == group (head_dim 128) and VarN is enabled,
++    the two have the same [R, C] shape, so we fuse them into ONE Triton Sinkhorn
++    launch. With VarN disabled, both logical second-scale axes are filled with
++    ones and the same RTN/pack layout is used.
++    """
++    if not cfg.varn_enabled:
++        kbal, ksc, ksr = _identity_varn_scales(K_tiles)
++        vbal, vsc, vsr = _identity_varn_scales(V_tiles)
++        K_out = kvarn_store_tile_k_batch_from_sinkhorn(
++            kbal, ksc, ksr, bits=cfg.key_bits,
++            metadata_scale_dtype=cfg.metadata_scale_dtype)
++        V_out = kvarn_store_tile_v_batch_from_sinkhorn(
++            vbal, vsc, vsr, bits=cfg.value_bits,
++            metadata_scale_dtype=cfg.metadata_scale_dtype)
++        return K_out, V_out
++
+     if K_tiles.shape[1:] == V_tiles.shape[1:]:
+         nk = K_tiles.shape[0]
+         bal, sc, sr = kvarn_sinkhorn_triton(
+@@ -144,6 +161,10 @@ class KVarNAttentionBackend(AttentionBackend):
+     ]
+     supported_kv_cache_dtypes: ClassVar[list[CacheDType]] = [
+         "kvarn_k2v2_g128_fp16meta",
++        "kvarn_k2v2_g128_plain_fp16meta",
++        "kvarn_k2v2_g128_hadamard_only_fp16meta",
++        "kvarn_k2v2_g128_varn_only_fp16meta",
++        "kvarn_k2v2_g128_kvarn_fp16meta",
+         "kvarn_k2v2_g128_fp8meta",
+         "kvarn_k4v4_g128",
+         "kvarn_k4v2_g128",
+@@ -1110,7 +1131,7 @@ class KVarNAttentionImpl(AttentionImpl["KVarNMetadata"]):
+         self._block_lookup_size = self._block_to_slot_t.shape[0]
+ 
+         # Cached fp16 Hadamard for the rotate-on-store matmul.
+-        if self._H_fp16 is None:
++        if cfg.hadamard_enabled and self._H_fp16 is None:
+             self._H_fp16 = self._hadamard(device).to(torch.float16).contiguous()
+ 
+         # One-time flush-kernel warmup (issue #15). The Sinkhorn + int4-store
+@@ -1468,7 +1489,7 @@ class KVarNAttentionImpl(AttentionImpl["KVarNMetadata"]):
+         K_out = torch.empty(group, self.num_kv_heads, D, dtype=torch.float16, device=device)
+         V_out = torch.empty(group, self.num_kv_heads, D, dtype=torch.float16, device=device)
+ 
+-        H = self._hadamard(device)  # [D, D] fp32
++        H = self._hadamard(device) if cfg.hadamard_enabled else None  # [D, D] fp32
+ 
+         for h in range(self.num_kv_heads):
+             flat = self._flat_block(kv_cache, block_id, h)
+@@ -1491,9 +1512,12 @@ class KVarNAttentionImpl(AttentionImpl["KVarNMetadata"]):
+             K_rot_DG = kvarn_dequant_tile_k(
+                 k_packed, s_col_K, zp_K, s_row_K, group=group, bits=cfg.key_bits,
+                 metadata_scale_dtype=cfg.metadata_scale_dtype)
+-            # Un-rotate: [D, group] → [group, D] (= K rows-tokens), then ⋅H to undo rotation
+-            K_unrot = K_rot_DG.T @ H  # [group, D]
+-            K_out[:, h, :] = K_unrot.to(torch.float16)
++            if cfg.hadamard_enabled:
++                # Un-rotate: [D, group] -> [group, D] (= K rows-tokens), then .H to undo rotation.
++                K_deq = K_rot_DG.T @ H
++            else:
++                K_deq = K_rot_DG.T
++            K_out[:, h, :] = K_deq.to(torch.float16)
+ 
+             # V side. V is packed at cfg.value_bits — for the default k4v2
+             # preset that is 2-bit (4 values per byte), so each token row holds
+@@ -1513,8 +1537,8 @@ class KVarNAttentionImpl(AttentionImpl["KVarNMetadata"]):
+             V_rot_GD = kvarn_dequant_tile_v(
+                 v_packed, s_col_V, s_row_V, zp_V, head_dim=D, bits=cfg.value_bits,
+                 metadata_scale_dtype=cfg.metadata_scale_dtype)
+-            V_unrot = V_rot_GD @ H  # [group, D]
+-            V_out[:, h, :] = V_unrot.to(torch.float16)
++            V_deq = V_rot_GD @ H if cfg.hadamard_enabled else V_rot_GD
++            V_out[:, h, :] = V_deq.to(torch.float16)
+ 
+         return K_out, V_out
+ 
+@@ -1786,8 +1810,12 @@ class KVarNAttentionImpl(AttentionImpl["KVarNMetadata"]):
+         # capture-friendly (uses the caching allocator's pool).
+         k_rot = self._k_rot_scratch[:N]
+         v_rot = self._v_rot_scratch[:N]
+-        torch.matmul(k_view, self._H_fp16, out=k_rot)
+-        torch.matmul(v_view, self._H_fp16, out=v_rot)
++        if cfg.hadamard_enabled:
++            torch.matmul(k_view, self._H_fp16, out=k_rot)
++            torch.matmul(v_view, self._H_fp16, out=v_rot)
++        else:
++            k_rot.copy_(k_view)
++            v_rot.copy_(v_view)
+ 
+         # Scatter via the sparse pool indirection. Slot lookup (block_id →
+         # pool slot) is done inside the kernel against the GPU
+@@ -1962,9 +1990,11 @@ class KVarNAttentionImpl(AttentionImpl["KVarNMetadata"]):
+         # Stage α-2: pool stores ROTATED K/V indexed by block_id directly.
+         # The slow fallback consumer (_decode_path_slow → SDPA) expects
+         # un-rotated K/V, so apply H^-1 (= H^T for orthonormal H).
+-        H = self._hadamard(device)                                # [D, D] fp32
++        H = self._hadamard(device) if cfg.hadamard_enabled else None  # [D, D] fp32
+ 
+         def _unrot_pool(x: torch.Tensor) -> torch.Tensor:
++            if not cfg.hadamard_enabled:
++                return x.to(torch.float16)
+             return (x.float() @ H.T).to(torch.float16)
+ 
+         # Stage α-2: a block lives in the fp16 pool iff it has a slot
+@@ -2232,23 +2262,26 @@ class KVarNAttentionImpl(AttentionImpl["KVarNMetadata"]):
+             num_warps=4, num_stages=2,
+         )
+ 
+-        # The packed K/V are in the rotated frame (the store path rotates before
+-        # quantizing / pooling), so rotate q in and un-rotate the output — same
+-        # fp16 Hadamard as the store side, so QK^T is invariant.
+-        H16 = (self._H_fp16 if self._H_fp16 is not None
+-               else self._hadamard(q.device).to(torch.float16))
+         n_tok = q.shape[0]
+-        q_rot = torch.mm(q.reshape(-1, D), H16).view(n_tok, self.num_heads, D)
++        if cfg.hadamard_enabled:
++            H16 = (self._H_fp16 if self._H_fp16 is not None
++                   else self._hadamard(q.device).to(torch.float16))
++            q_attn = torch.mm(q.reshape(-1, D), H16).view(n_tok, self.num_heads, D)
++        else:
++            H16 = None
++            q_attn = q
+         out_rot = self._flash_varlen(
+-            q_rot, K_packed[:total_k], V_packed[:total_k],
++            q_attn, K_packed[:total_k], V_packed[:total_k],
+             cu_q=md.query_start_loc[:B + 1],
+             cu_k=cu_k,
+             max_q=md.max_query_len,
+             max_k=max_k,
+             causal=getattr(md, "causal", True),
+         )
+-        return torch.mm(out_rot.reshape(-1, D), H16).view(
+-            n_tok, self.num_heads, D)
++        if cfg.hadamard_enabled:
++            return torch.mm(out_rot.reshape(-1, D), H16).view(
++                n_tok, self.num_heads, D)
++        return out_rot.view(n_tok, self.num_heads, D)
+ 
+     def _mixed_batch_path(
+         self, q: torch.Tensor, k_all: torch.Tensor, v_all: torch.Tensor,
+diff --git a/vllm/v1/attention/ops/triton_kvarn_decode.py b/vllm/v1/attention/ops/triton_kvarn_decode.py
+index 10ddd44d0b..810ef70feb 100644
+--- a/vllm/v1/attention/ops/triton_kvarn_decode.py
++++ b/vllm/v1/attention/ops/triton_kvarn_decode.py
+@@ -886,10 +886,14 @@ def kvarn_decode_attention(
+     #    Use the SAME fp16 Hadamard the K/V store used (_H_fp16) so QKᵀ stays
+     #    invariant; the old fp32 path added two [N,D] copies + a slower fp32 GEMM
+     #    per layer for no accuracy benefit (H is orthonormal, well-conditioned).
+-    H16 = impl._H_fp16 if impl._H_fp16 is not None else hadamard.to(torch.float16)
+     q_rot_fp16 = impl._q_rot_fp16_buf[:N]
+-    with torch.profiler.record_function("kvarn_q_rotation"):
+-        torch.mm(query.reshape(N, D), H16, out=q_rot_fp16)
++    if cfg.hadamard_enabled:
++        H16 = impl._H_fp16 if impl._H_fp16 is not None else hadamard.to(torch.float16)
++        with torch.profiler.record_function("kvarn_q_rotation"):
++            torch.mm(query.reshape(N, D), H16, out=q_rot_fp16)
++    else:
++        H16 = None
++        q_rot_fp16.copy_(query.reshape(N, D).to(torch.float16))
+ 
+     # 2+3. Attention. Two paths (KVARN_FUSED_DECODE, default fused):
+     #   FUSED      — one kernel reads int4/pool directly, dequants in registers,
+@@ -1028,11 +1032,12 @@ def kvarn_decode_attention(
+                 causal=False,
+             )
+ 
+-    # 4. Un-rotate output — single fp16 tensor-core matmul (V was rotated, so
+-    #    the attention output lives in the rotated frame). out = out_rot · H.
+-    with torch.profiler.record_function("kvarn_output_unrotation"):
+-        out_unrot = torch.mm(output_rot.reshape(N, D), H16)   # fresh fp16
+-        return out_unrot.view(B, Hq, D).to(out_dtype)
++    # 4. Un-rotate output when Hadamard was applied on the store side.
++    if cfg.hadamard_enabled:
++        with torch.profiler.record_function("kvarn_output_unrotation"):
++            out_unrot = torch.mm(output_rot.reshape(N, D), H16)   # fresh fp16
++            return out_unrot.view(B, Hq, D).to(out_dtype)
++    return output_rot.view(B, Hq, D).to(out_dtype)
+ 
+ 
+ def kvarn_verify_attention(
+@@ -1068,9 +1073,13 @@ def kvarn_verify_attention(
+     group = cfg.group
+     Nrows = NQ * Hq
+ 
+-    H16 = (impl._H_fp16 if impl._H_fp16 is not None
+-           else impl._hadamard(device).to(torch.float16))
+-    q_rot = torch.mm(query.reshape(Nrows, D).to(torch.float16), H16)
++    if cfg.hadamard_enabled:
++        H16 = (impl._H_fp16 if impl._H_fp16 is not None
++               else impl._hadamard(device).to(torch.float16))
++        q_rot = torch.mm(query.reshape(Nrows, D).to(torch.float16), H16)
++    else:
++        H16 = None
++        q_rot = query.reshape(Nrows, D).to(torch.float16)
+ 
+     _qpk = Hq // Hk
+     _qpk_pad = 1 << (_qpk - 1).bit_length() if _qpk > 1 else 1
+@@ -1133,8 +1142,10 @@ def kvarn_verify_attention(
+             out_flat.stride(0),
+             D=D, NUM_KV_SPLITS=SPLITS, num_warps=2,
+         )
+-        out_unrot = torch.mm(out_rot.reshape(Nrows, D), H16)
+-        return out_unrot.view(NQ, Hq, D).to(out_dtype)
++        if cfg.hadamard_enabled:
++            out_unrot = torch.mm(out_rot.reshape(Nrows, D), H16)
++            return out_unrot.view(NQ, Hq, D).to(out_dtype)
++        return out_rot.view(NQ, Hq, D).to(out_dtype)
+ 
+     common["VQ_INDIRECT"] = True
+ 
+@@ -1186,8 +1197,10 @@ def kvarn_verify_attention(
+             D=D, NUM_KV_SPLITS=SPLITS, num_warps=2,
+         )
+ 
+-    out_unrot = torch.mm(out_rot.reshape(Nrows, D), H16)
+-    return out_unrot.view(NQ, Hq, D).to(out_dtype)
++    if cfg.hadamard_enabled:
++        out_unrot = torch.mm(out_rot.reshape(Nrows, D), H16)
++        return out_unrot.view(NQ, Hq, D).to(out_dtype)
++    return out_rot.view(NQ, Hq, D).to(out_dtype)
+ 
+ 
+ # ──────────────────────────────────────────────────────────────────────────────

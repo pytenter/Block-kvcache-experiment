@@ -1,0 +1,98 @@
+{
+  "k2v2_plain_vs_k2v2_hadamard_only": {
+    "method_a": "k2v2_plain",
+    "method_b": "k2v2_hadamard_only",
+    "n_common": 500,
+    "both_correct": 444,
+    "both_wrong": 37,
+    "method_a_only": 10,
+    "method_b_only": 9,
+    "accuracy_diff_b_minus_a": -0.002,
+    "bootstrap_95_ci_b_minus_a": {
+      "mean": -0.002,
+      "low": -0.02,
+      "high": 0.016
+    },
+    "exact_mcnemar_p_value": 1.0
+  },
+  "k2v2_plain_vs_k2v2_varn_only": {
+    "method_a": "k2v2_plain",
+    "method_b": "k2v2_varn_only",
+    "n_common": 500,
+    "both_correct": 441,
+    "both_wrong": 35,
+    "method_a_only": 13,
+    "method_b_only": 11,
+    "accuracy_diff_b_minus_a": -0.004,
+    "bootstrap_95_ci_b_minus_a": {
+      "mean": -0.004,
+      "low": -0.024,
+      "high": 0.016
+    },
+    "exact_mcnemar_p_value": 0.8388197422027588
+  },
+  "k2v2_hadamard_only_vs_k2v2_kvarn": {
+    "method_a": "k2v2_hadamard_only",
+    "method_b": "k2v2_kvarn",
+    "n_common": 500,
+    "both_correct": 443,
+    "both_wrong": 37,
+    "method_a_only": 10,
+    "method_b_only": 10,
+    "accuracy_diff_b_minus_a": 0.0,
+    "bootstrap_95_ci_b_minus_a": {
+      "mean": 0.0,
+      "low": -0.018,
+      "high": 0.018
+    },
+    "exact_mcnemar_p_value": 1.0
+  },
+  "k2v2_varn_only_vs_k2v2_kvarn": {
+    "method_a": "k2v2_varn_only",
+    "method_b": "k2v2_kvarn",
+    "n_common": 500,
+    "both_correct": 444,
+    "both_wrong": 39,
+    "method_a_only": 8,
+    "method_b_only": 9,
+    "accuracy_diff_b_minus_a": 0.002,
+    "bootstrap_95_ci_b_minus_a": {
+      "mean": 0.002,
+      "low": -0.014,
+      "high": 0.018
+    },
+    "exact_mcnemar_p_value": 1.0
+  },
+  "k2v2_plain_vs_k2v2_kvarn": {
+    "method_a": "k2v2_plain",
+    "method_b": "k2v2_kvarn",
+    "n_common": 500,
+    "both_correct": 443,
+    "both_wrong": 36,
+    "method_a_only": 11,
+    "method_b_only": 10,
+    "accuracy_diff_b_minus_a": -0.002,
+    "bootstrap_95_ci_b_minus_a": {
+      "mean": -0.002,
+      "low": -0.02,
+      "high": 0.016
+    },
+    "exact_mcnemar_p_value": 1.0
+  },
+  "fp16_vs_k2v2_kvarn": {
+    "method_a": "fp16",
+    "method_b": "k2v2_kvarn",
+    "n_common": 500,
+    "both_correct": 445,
+    "both_wrong": 31,
+    "method_a_only": 16,
+    "method_b_only": 8,
+    "accuracy_diff_b_minus_a": -0.016,
+    "bootstrap_95_ci_b_minus_a": {
+      "mean": -0.016,
+      "low": -0.036,
+      "high": 0.004
+    },
+    "exact_mcnemar_p_value": 0.15158963203430176
+  }
+}

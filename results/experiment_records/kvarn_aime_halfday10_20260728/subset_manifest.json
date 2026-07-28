@@ -1,0 +1,44 @@
+{
+  "selection_rule": "0-based evenly spaced indices",
+  "indices": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27
+  ],
+  "samples_per_benchmark": 10,
+  "aime24_sample_ids": [
+    "60",
+    "63",
+    "66",
+    "69",
+    "72",
+    "75",
+    "78",
+    "81",
+    "84",
+    "87"
+  ],
+  "aime24_source_path": "/data/zypan/kvarn-repro/datasets/aime/aime24.jsonl",
+  "aime24_subset_path": "/data/zypan/kvarn-repro/datasets/aime/aime24_halfday10.jsonl",
+  "aime25_sample_ids": [
+    "0",
+    "3",
+    "6",
+    "9",
+    "12",
+    "15",
+    "18",
+    "21",
+    "24",
+    "27"
+  ],
+  "aime25_source_path": "/data/zypan/kvarn-repro/datasets/aime/aime25.jsonl",
+  "aime25_subset_path": "/data/zypan/kvarn-repro/datasets/aime/aime25_halfday10.jsonl"
+}
