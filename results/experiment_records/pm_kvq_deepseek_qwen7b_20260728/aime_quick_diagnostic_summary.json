@@ -1,0 +1,74 @@
+{
+  "benchmark": "AIME-2024 quick diagnostic",
+  "scale": "8 problems x 4 samples = 32 samples per method",
+  "methods": {
+    "bf16": {
+      "correct": 24,
+      "total": 32,
+      "accuracy": 0.75,
+      "generated_tokens": {
+        "mean": 8615.5,
+        "median": 4314.5,
+        "max": 32768,
+        "hit_max_count": 3
+      }
+    },
+    "upstream": {
+      "correct": 26,
+      "total": 32,
+      "accuracy": 0.8125,
+      "generated_tokens": {
+        "mean": 7123.5625,
+        "median": 4590.5,
+        "max": 31822,
+        "hit_max_count": 0
+      }
+    },
+    "aligned": {
+      "correct": 22,
+      "total": 32,
+      "accuracy": 0.6875,
+      "generated_tokens": {
+        "mean": 8902.125,
+        "median": 4651.5,
+        "max": 31918,
+        "hit_max_count": 0
+      }
+    },
+    "uniform": {
+      "correct": 25,
+      "total": 32,
+      "accuracy": 0.78125,
+      "generated_tokens": {
+        "mean": 8464.625,
+        "median": 4671.0,
+        "max": 32768,
+        "hit_max_count": 3
+      }
+    }
+  },
+  "paired_stats": {
+    "bf16_to_aligned": {
+      "correct_to_correct": 19,
+      "correct_to_wrong": 5,
+      "wrong_to_correct": 3,
+      "wrong_to_wrong": 5
+    },
+    "uniform_to_aligned": {
+      "correct_to_correct": 22,
+      "correct_to_wrong": 3,
+      "wrong_to_wrong": 7
+    },
+    "upstream_to_aligned": {
+      "correct_to_correct": 21,
+      "correct_to_wrong": 5,
+      "wrong_to_correct": 1,
+      "wrong_to_wrong": 5
+    }
+  },
+  "interpretation": [
+    "Upstream PM-KVQ allocation outperformed BF16, uniform, and paper-aligned in this quick diagnostic.",
+    "Paper-aligned hook allocation is closer to the equation definition, but did not improve AIME quick accuracy here.",
+    "Treat as a diagnostic, not a full paper-scale claim."
+  ]
+}

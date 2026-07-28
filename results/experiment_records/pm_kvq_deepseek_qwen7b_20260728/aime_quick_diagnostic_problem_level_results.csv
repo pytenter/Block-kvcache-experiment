@@ -1,0 +1,9 @@
+aligned_acc,aligned_correct,aligned_lt_bf16,aligned_lt_uniform,aligned_lt_upstream,aligned_minus_bf16,aligned_minus_uniform,aligned_minus_upstream,aligned_total,bf16_acc,bf16_correct,bf16_total,problem_id,uniform_acc,uniform_correct,uniform_total,upstream_acc,upstream_correct,upstream_total
+1.0,4,False,False,False,0,0,0,4,1.0,4,4,aime_2024_I.1,1.0,4,4,1.0,4,4
+0.25,1,True,True,True,-2,-2,-3,4,0.75,3,4,aime_2024_I.2,0.75,3,4,1.0,4,4
+1.0,4,False,False,False,0,0,0,4,1.0,4,4,aime_2024_I.3,1.0,4,4,1.0,4,4
+1.0,4,False,False,False,0,0,0,4,1.0,4,4,aime_2024_I.4,1.0,4,4,1.0,4,4
+0.75,3,False,False,False,1,0,1,4,0.5,2,4,aime_2024_II.1,0.75,3,4,0.5,2,4
+0.0,0,True,True,True,-1,-1,-2,4,0.25,1,4,aime_2024_II.2,0.25,1,4,0.5,2,4
+0.5,2,False,False,False,0,0,0,4,0.5,2,4,aime_2024_II.3,0.5,2,4,0.5,2,4
+1.0,4,False,False,False,0,0,0,4,1.0,4,4,aime_2024_II.4,1.0,4,4,1.0,4,4

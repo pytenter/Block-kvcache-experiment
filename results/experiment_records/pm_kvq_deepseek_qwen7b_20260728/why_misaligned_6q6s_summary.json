@@ -1,0 +1,203 @@
+{
+  "benchmark": "Why Misaligned Works Better controlled diagnostic",
+  "scale": "6 AIME problems x 6 samples = 36 samples per group",
+  "groups": {
+    "A0_aligned": "paper-aligned allocation",
+    "A1_swap4": "controlled swap of 4 layers toward upstream/late layers",
+    "A2_upstream": "upstream/released PM-KVQ allocation",
+    "A3_late_half": "late-half emphasized allocation",
+    "A4_random": "random matched-memory allocation"
+  },
+  "results": {
+    "A0_aligned": {
+      "correct": 20,
+      "total": 36,
+      "accuracy": 0.5555555555555556,
+      "per_problem": {
+        "aime_2024_II.1": {
+          "correct": 3,
+          "total": 6
+        },
+        "aime_2024_II.2": {
+          "correct": 0,
+          "total": 6
+        },
+        "aime_2024_II.3": {
+          "correct": 3,
+          "total": 6
+        },
+        "aime_2024_I.1": {
+          "correct": 6,
+          "total": 6
+        },
+        "aime_2024_I.2": {
+          "correct": 2,
+          "total": 6
+        },
+        "aime_2024_I.3": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "generated_tokens": {
+        "mean": 11426.138888888889,
+        "median": 6772.5,
+        "max": 31918,
+        "hit_max_count": 0
+      }
+    },
+    "A1_swap4": {
+      "correct": 22,
+      "total": 36,
+      "accuracy": 0.6111111111111112,
+      "per_problem": {
+        "aime_2024_I.1": {
+          "correct": 6,
+          "total": 6
+        },
+        "aime_2024_I.2": {
+          "correct": 3,
+          "total": 6
+        },
+        "aime_2024_I.3": {
+          "correct": 6,
+          "total": 6
+        },
+        "aime_2024_II.1": {
+          "correct": 3,
+          "total": 6
+        },
+        "aime_2024_II.2": {
+          "correct": 2,
+          "total": 6
+        },
+        "aime_2024_II.3": {
+          "correct": 2,
+          "total": 6
+        }
+      },
+      "generated_tokens": {
+        "mean": 9303.944444444445,
+        "median": 6660.5,
+        "max": 31888,
+        "hit_max_count": 0
+      }
+    },
+    "A2_upstream": {
+      "correct": 25,
+      "total": 36,
+      "accuracy": 0.6944444444444444,
+      "per_problem": {
+        "aime_2024_II.1": {
+          "correct": 2,
+          "total": 6
+        },
+        "aime_2024_II.2": {
+          "correct": 3,
+          "total": 6
+        },
+        "aime_2024_II.3": {
+          "correct": 3,
+          "total": 6
+        },
+        "aime_2024_I.1": {
+          "correct": 6,
+          "total": 6
+        },
+        "aime_2024_I.2": {
+          "correct": 5,
+          "total": 6
+        },
+        "aime_2024_I.3": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "generated_tokens": {
+        "mean": 9628.694444444445,
+        "median": 7206.5,
+        "max": 31845,
+        "hit_max_count": 0
+      }
+    },
+    "A3_late_half": {
+      "correct": 22,
+      "total": 36,
+      "accuracy": 0.6111111111111112,
+      "per_problem": {
+        "aime_2024_II.1": {
+          "correct": 4,
+          "total": 6
+        },
+        "aime_2024_II.2": {
+          "correct": 1,
+          "total": 6
+        },
+        "aime_2024_II.3": {
+          "correct": 3,
+          "total": 6
+        },
+        "aime_2024_I.1": {
+          "correct": 6,
+          "total": 6
+        },
+        "aime_2024_I.2": {
+          "correct": 2,
+          "total": 6
+        },
+        "aime_2024_I.3": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "generated_tokens": {
+        "mean": 10251.027777777777,
+        "median": 6205.0,
+        "max": 31888,
+        "hit_max_count": 0
+      }
+    },
+    "A4_random": {
+      "correct": 19,
+      "total": 36,
+      "accuracy": 0.5277777777777778,
+      "per_problem": {
+        "aime_2024_I.1": {
+          "correct": 6,
+          "total": 6
+        },
+        "aime_2024_I.2": {
+          "correct": 2,
+          "total": 6
+        },
+        "aime_2024_I.3": {
+          "correct": 6,
+          "total": 6
+        },
+        "aime_2024_II.1": {
+          "correct": 2,
+          "total": 6
+        },
+        "aime_2024_II.2": {
+          "correct": 0,
+          "total": 6
+        },
+        "aime_2024_II.3": {
+          "correct": 3,
+          "total": 6
+        }
+      },
+      "generated_tokens": {
+        "mean": 13859.25,
+        "median": 6478.0,
+        "max": 31918,
+        "hit_max_count": 0
+      }
+    }
+  },
+  "interpretation": [
+    "Upstream allocation was best in this diagnostic: 25/36.",
+    "Moving precision toward later layers improved over aligned in swap/late-half variants.",
+    "This supports the hypothesis that late-layer KV precision matters for long-CoT generation."
+  ]
+}

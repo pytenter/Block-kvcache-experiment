@@ -1,0 +1,469 @@
+{
+  "metrics": {
+    "K2": {
+      "max_ranking_movement": {
+        "layer": 10,
+        "movement": 1,
+        "rank_n16": 20,
+        "rank_n64": 21
+      },
+      "pearson": 0.9999931317363886,
+      "spearman": 0.9983579638752054,
+      "top_overlap": {
+        "top_10": {
+          "count": 10,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            13,
+            15,
+            27
+          ],
+          "n16_layers": [
+            0,
+            1,
+            3,
+            27,
+            2,
+            15,
+            4,
+            13,
+            5,
+            6
+          ],
+          "n64_layers": [
+            0,
+            1,
+            3,
+            27,
+            2,
+            15,
+            4,
+            13,
+            5,
+            6
+          ]
+        },
+        "top_5": {
+          "count": 5,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            27
+          ],
+          "n16_layers": [
+            0,
+            1,
+            3,
+            27,
+            2
+          ],
+          "n64_layers": [
+            0,
+            1,
+            3,
+            27,
+            2
+          ]
+        }
+      }
+    },
+    "K4": {
+      "max_ranking_movement": {
+        "layer": 5,
+        "movement": 1,
+        "rank_n16": 8,
+        "rank_n64": 9
+      },
+      "pearson": 0.9999758474503171,
+      "spearman": 0.9983579638752054,
+      "top_overlap": {
+        "top_10": {
+          "count": 10,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            13,
+            15,
+            27
+          ],
+          "n16_layers": [
+            0,
+            1,
+            3,
+            27,
+            2,
+            4,
+            15,
+            5,
+            13,
+            6
+          ],
+          "n64_layers": [
+            0,
+            1,
+            3,
+            27,
+            2,
+            4,
+            15,
+            13,
+            5,
+            6
+          ]
+        },
+        "top_5": {
+          "count": 5,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            27
+          ],
+          "n16_layers": [
+            0,
+            1,
+            3,
+            27,
+            2
+          ],
+          "n64_layers": [
+            0,
+            1,
+            3,
+            27,
+            2
+          ]
+        }
+      }
+    },
+    "K_plus_V2": {
+      "max_ranking_movement": {
+        "layer": 10,
+        "movement": 1,
+        "rank_n16": 20,
+        "rank_n64": 21
+      },
+      "pearson": 0.9999925703042304,
+      "spearman": 0.9994526546250685,
+      "top_overlap": {
+        "top_10": {
+          "count": 10,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            13,
+            15,
+            27
+          ],
+          "n16_layers": [
+            0,
+            1,
+            3,
+            2,
+            27,
+            4,
+            15,
+            5,
+            13,
+            6
+          ],
+          "n64_layers": [
+            0,
+            1,
+            3,
+            2,
+            27,
+            4,
+            15,
+            5,
+            13,
+            6
+          ]
+        },
+        "top_5": {
+          "count": 5,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            27
+          ],
+          "n16_layers": [
+            0,
+            1,
+            3,
+            2,
+            27
+          ],
+          "n64_layers": [
+            0,
+            1,
+            3,
+            2,
+            27
+          ]
+        }
+      }
+    },
+    "K_plus_V4": {
+      "max_ranking_movement": {
+        "layer": 10,
+        "movement": 2,
+        "rank_n16": 20,
+        "rank_n64": 22
+      },
+      "pearson": 0.9999754978367604,
+      "spearman": 0.9967159277504106,
+      "top_overlap": {
+        "top_10": {
+          "count": 10,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            13,
+            15,
+            27
+          ],
+          "n16_layers": [
+            0,
+            1,
+            3,
+            27,
+            2,
+            4,
+            5,
+            15,
+            6,
+            13
+          ],
+          "n64_layers": [
+            0,
+            1,
+            3,
+            27,
+            2,
+            4,
+            5,
+            15,
+            13,
+            6
+          ]
+        },
+        "top_5": {
+          "count": 5,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            27
+          ],
+          "n16_layers": [
+            0,
+            1,
+            3,
+            27,
+            2
+          ],
+          "n64_layers": [
+            0,
+            1,
+            3,
+            27,
+            2
+          ]
+        }
+      }
+    },
+    "V2": {
+      "max_ranking_movement": {
+        "layer": 16,
+        "movement": 1,
+        "rank_n16": 14,
+        "rank_n64": 15
+      },
+      "pearson": 0.9996577394154972,
+      "spearman": 0.9994526546250685,
+      "top_overlap": {
+        "top_10": {
+          "count": 10,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            15
+          ],
+          "n16_layers": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5,
+            15,
+            8,
+            7,
+            6
+          ],
+          "n64_layers": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5,
+            15,
+            8,
+            7,
+            6
+          ]
+        },
+        "top_5": {
+          "count": 5,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n16_layers": [
+            0,
+            4,
+            1,
+            3,
+            2
+          ],
+          "n64_layers": [
+            0,
+            4,
+            1,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "V4": {
+      "max_ranking_movement": {
+        "layer": 22,
+        "movement": 2,
+        "rank_n16": 15,
+        "rank_n64": 13
+      },
+      "pearson": 0.9996173188766144,
+      "spearman": 0.9983579638752054,
+      "top_overlap": {
+        "top_10": {
+          "count": 10,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            15
+          ],
+          "n16_layers": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5,
+            15,
+            8,
+            7,
+            6
+          ],
+          "n64_layers": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5,
+            15,
+            8,
+            7,
+            6
+          ]
+        },
+        "top_5": {
+          "count": 5,
+          "fraction": 1.0,
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n16_layers": [
+            0,
+            4,
+            1,
+            3,
+            2
+          ],
+          "n64_layers": [
+            0,
+            4,
+            1,
+            3,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "n16_sensitivity": "runs/pm_kvq/20260726_qwen7b_sensitivity_aligned_n64_len2048_2gpu/sensitivity.pt",
+  "n64_sensitivity": "runs/pm_kvq/20260726_qwen7b_sensitivity_aligned_n512_len2048_2gpu/sensitivity.pt",
+  "n_layers": 28
+}

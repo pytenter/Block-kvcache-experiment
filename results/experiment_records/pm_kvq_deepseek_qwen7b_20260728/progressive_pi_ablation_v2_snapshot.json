@@ -1,0 +1,141 @@
+{
+  "benchmark": "Progressive x positional-interpolation calibration ablation",
+  "dataset": "CMIMC-2024 quick diagnostic subset",
+  "scale_target": "6 problems x 6 samples = 36 samples per condition",
+  "snapshot_generated_at_utc": "2026-07-28T14:29:36.937691+00:00",
+  "status": "in_progress_snapshot",
+  "conditions": {
+    "C0_static_normal": "static quantization + normal calibration",
+    "C1_progressive_normal": "progressive quantization + normal calibration",
+    "C2_static_pi": "static quantization + PI calibration; fixed static wrapper; not complete in this snapshot",
+    "C3_progressive_pi": "progressive quantization + PI calibration"
+  },
+  "results": {
+    "C0_static_normal": {
+      "correct": 0,
+      "total": 18,
+      "accuracy": 0.0,
+      "per_problem": {
+        "cmimc_2024.1": {
+          "correct": 0,
+          "total": 6
+        },
+        "cmimc_2024.10": {
+          "correct": 0,
+          "total": 6
+        },
+        "cmimc_2024.13": {
+          "correct": 0,
+          "total": 6
+        }
+      },
+      "generated_tokens": {
+        "mean": 21266.722222222223,
+        "median": 21750.5,
+        "max": 32768,
+        "hit_max_count": 8
+      },
+      "last_modified_local_epoch": 1785247672.4110312,
+      "is_complete_expected_36": false
+    },
+    "C1_progressive_normal": {
+      "correct": 18,
+      "total": 36,
+      "accuracy": 0.5,
+      "per_problem": {
+        "cmimc_2024.1": {
+          "correct": 6,
+          "total": 6
+        },
+        "cmimc_2024.10": {
+          "correct": 0,
+          "total": 6
+        },
+        "cmimc_2024.13": {
+          "correct": 0,
+          "total": 6
+        },
+        "cmimc_2024.14": {
+          "correct": 6,
+          "total": 6
+        },
+        "cmimc_2024.21": {
+          "correct": 6,
+          "total": 6
+        },
+        "cmimc_2024.25": {
+          "correct": 0,
+          "total": 6
+        }
+      },
+      "generated_tokens": {
+        "mean": 12380.333333333334,
+        "median": 7809.5,
+        "max": 31881,
+        "hit_max_count": 0
+      },
+      "last_modified_local_epoch": 1785247351.8363664,
+      "is_complete_expected_36": true
+    },
+    "C2_static_pi": {
+      "correct": 0,
+      "total": 0,
+      "accuracy": null,
+      "per_problem": {},
+      "generated_tokens": {
+        "mean": null,
+        "median": null,
+        "max": null,
+        "hit_max_count": 0
+      },
+      "last_modified_local_epoch": null,
+      "is_complete_expected_36": false
+    },
+    "C3_progressive_pi": {
+      "correct": 20,
+      "total": 36,
+      "accuracy": 0.5555555555555556,
+      "per_problem": {
+        "cmimc_2024.1": {
+          "correct": 6,
+          "total": 6
+        },
+        "cmimc_2024.10": {
+          "correct": 0,
+          "total": 6
+        },
+        "cmimc_2024.13": {
+          "correct": 2,
+          "total": 6
+        },
+        "cmimc_2024.14": {
+          "correct": 6,
+          "total": 6
+        },
+        "cmimc_2024.21": {
+          "correct": 6,
+          "total": 6
+        },
+        "cmimc_2024.25": {
+          "correct": 0,
+          "total": 6
+        }
+      },
+      "generated_tokens": {
+        "mean": 11744.833333333334,
+        "median": 4649.0,
+        "max": 31881,
+        "hit_max_count": 0
+      },
+      "last_modified_local_epoch": 1785223477.9349375,
+      "is_complete_expected_36": true
+    }
+  },
+  "invalidated_old_result_note": "Old non-v2 C2_static_pi result is invalid because the static wrapper repeatedly fake-quantized the historical middle KV cache during decoding. Use this v2 static-fixed directory only.",
+  "preliminary_interpretation": [
+    "Progressive appears much more important than PI in the current partial v2 snapshot.",
+    "C0_static_normal is collapsed so far: 0/18 with 8 max-token hits.",
+    "C1_progressive_normal is close to C3_progressive_pi: 18/36 vs 20/36.",
+    "C2_static_pi is not yet available in this snapshot."
+  ]
+}

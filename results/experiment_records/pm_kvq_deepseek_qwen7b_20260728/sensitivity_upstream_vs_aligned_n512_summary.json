@@ -1,0 +1,633 @@
+{
+  "aligned_sensitivity": "runs/pm_kvq/20260726_qwen7b_sensitivity_aligned_n512_len2048_2gpu/sensitivity.pt",
+  "bug_impact_at_n512": "severe",
+  "comparison": {
+    "K2": {
+      "largest_changed_layers": [
+        {
+          "absolute_difference": 0.001788388006389141,
+          "aligned": 0.0019431635737419128,
+          "layer": 0,
+          "relative_difference": 0.9203486677888247,
+          "upstream": 0.00015477556735277176
+        },
+        {
+          "absolute_difference": 0.00037770625203847885,
+          "aligned": 7.000844925642014e-05,
+          "layer": 27,
+          "relative_difference": 5.395152385893496,
+          "upstream": 0.000447714701294899
+        },
+        {
+          "absolute_difference": 0.00011753151193261147,
+          "aligned": 0.0001522395759820938,
+          "layer": 1,
+          "relative_difference": 0.7720168108352807,
+          "upstream": 3.4708064049482346e-05
+        },
+        {
+          "absolute_difference": 8.510774932801723e-05,
+          "aligned": 0.00011430773884057999,
+          "layer": 3,
+          "relative_difference": 0.7445493209056764,
+          "upstream": 2.9199989512562752e-05
+        },
+        {
+          "absolute_difference": 4.312355304136872e-05,
+          "aligned": 7.684750016778708e-06,
+          "layer": 25,
+          "relative_difference": 5.6115752558266365,
+          "upstream": 5.080830305814743e-05
+        }
+      ],
+      "max_absolute_difference": {
+        "aligned": 0.0019431635737419128,
+        "layer": 0,
+        "upstream": 0.00015477556735277176,
+        "value": 0.001788388006389141
+      },
+      "mean_absolute_difference": 9.738504845050297e-05,
+      "mean_relative_difference": 1.3623962364502968,
+      "pearson": 0.28684514320157495,
+      "spearman": 0.12315270935960593,
+      "top_overlap": {
+        "top_10": {
+          "aligned_layers": [
+            0,
+            1,
+            3,
+            27,
+            2,
+            15,
+            4,
+            13,
+            5,
+            6
+          ],
+          "count": 5,
+          "fraction": 0.5,
+          "layers": [
+            0,
+            1,
+            3,
+            13,
+            27
+          ],
+          "upstream_layers": [
+            27,
+            0,
+            25,
+            19,
+            13,
+            1,
+            24,
+            14,
+            23,
+            3
+          ]
+        },
+        "top_5": {
+          "aligned_layers": [
+            0,
+            1,
+            3,
+            27,
+            2
+          ],
+          "count": 2,
+          "fraction": 0.4,
+          "layers": [
+            0,
+            27
+          ],
+          "upstream_layers": [
+            27,
+            0,
+            25,
+            19,
+            13
+          ]
+        }
+      }
+    },
+    "K4": {
+      "largest_changed_layers": [
+        {
+          "absolute_difference": 0.0002581300213932991,
+          "aligned": 0.0002814140170812607,
+          "layer": 0,
+          "relative_difference": 0.9172607109999139,
+          "upstream": 2.328399568796158e-05
+        },
+        {
+          "absolute_difference": 0.0001363307237625122,
+          "aligned": 2.0862556993961334e-05,
+          "layer": 27,
+          "relative_difference": 6.534708271952145,
+          "upstream": 0.00015719328075647354
+        },
+        {
+          "absolute_difference": 2.558052074164152e-05,
+          "aligned": 3.2718293368816376e-05,
+          "layer": 1,
+          "relative_difference": 0.7818415359653867,
+          "upstream": 7.137772627174854e-06
+        },
+        {
+          "absolute_difference": 2.0557257812470198e-05,
+          "aligned": 2.8540147468447685e-05,
+          "layer": 3,
+          "relative_difference": 0.7202926276115811,
+          "upstream": 7.982889655977488e-06
+        },
+        {
+          "absolute_difference": 8.623057510703802e-06,
+          "aligned": 1.23586505651474e-05,
+          "layer": 2,
+          "relative_difference": 0.6977345516201959,
+          "upstream": 3.735593054443598e-06
+        }
+      ],
+      "max_absolute_difference": {
+        "aligned": 0.0002814140170812607,
+        "layer": 0,
+        "upstream": 2.328399568796158e-05,
+        "value": 0.0002581300213932991
+      },
+      "mean_absolute_difference": 1.8262386220158078e-05,
+      "mean_relative_difference": 1.3852930998391062,
+      "pearson": 0.14417864584946366,
+      "spearman": 0.13793103448275865,
+      "top_overlap": {
+        "top_10": {
+          "aligned_layers": [
+            0,
+            1,
+            3,
+            27,
+            2,
+            4,
+            15,
+            13,
+            5,
+            6
+          ],
+          "count": 5,
+          "fraction": 0.5,
+          "layers": [
+            0,
+            1,
+            3,
+            13,
+            27
+          ],
+          "upstream_layers": [
+            27,
+            0,
+            25,
+            19,
+            13,
+            3,
+            1,
+            24,
+            14,
+            23
+          ]
+        },
+        "top_5": {
+          "aligned_layers": [
+            0,
+            1,
+            3,
+            27,
+            2
+          ],
+          "count": 2,
+          "fraction": 0.4,
+          "layers": [
+            0,
+            27
+          ],
+          "upstream_layers": [
+            27,
+            0,
+            25,
+            19,
+            13
+          ]
+        }
+      }
+    },
+    "K_plus_V2": {
+      "largest_changed_layers": [
+        {
+          "absolute_difference": 0.0018324198099435307,
+          "aligned": 0.001987970434129238,
+          "layer": 0,
+          "relative_difference": 0.9217540555356192,
+          "upstream": 0.00015555062418570742
+        },
+        {
+          "absolute_difference": 0.0007577678770758212,
+          "aligned": 7.611041655763984e-05,
+          "layer": 27,
+          "relative_difference": 9.956165152531382,
+          "upstream": 0.000833878293633461
+        },
+        {
+          "absolute_difference": 0.00039912533247843385,
+          "aligned": 1.379294553771615e-05,
+          "layer": 26,
+          "relative_difference": 28.936917889441723,
+          "upstream": 0.00041291827801615
+        },
+        {
+          "absolute_difference": 0.0001582166296429932,
+          "aligned": 1.4261517208069563e-05,
+          "layer": 25,
+          "relative_difference": 11.093954965287272,
+          "upstream": 0.00017247814685106277
+        },
+        {
+          "absolute_difference": 0.00014086808005231433,
+          "aligned": 0.00017598550766706467,
+          "layer": 1,
+          "relative_difference": 0.80045272999873,
+          "upstream": 3.511742761475034e-05
+        }
+      ],
+      "max_absolute_difference": {
+        "aligned": 0.001987970434129238,
+        "layer": 0,
+        "upstream": 0.00015555062418570742,
+        "value": 0.0018324198099435307
+      },
+      "mean_absolute_difference": 0.000145427555643047,
+      "mean_relative_difference": 3.199815087455213,
+      "pearson": 0.08486105383695319,
+      "spearman": -0.247400109469075,
+      "top_overlap": {
+        "top_10": {
+          "aligned_layers": [
+            0,
+            1,
+            3,
+            2,
+            27,
+            4,
+            15,
+            5,
+            13,
+            6
+          ],
+          "count": 3,
+          "fraction": 0.3,
+          "layers": [
+            0,
+            13,
+            27
+          ],
+          "upstream_layers": [
+            27,
+            26,
+            25,
+            0,
+            24,
+            23,
+            19,
+            22,
+            13,
+            14
+          ]
+        },
+        "top_5": {
+          "aligned_layers": [
+            0,
+            1,
+            3,
+            2,
+            27
+          ],
+          "count": 2,
+          "fraction": 0.4,
+          "layers": [
+            0,
+            27
+          ],
+          "upstream_layers": [
+            27,
+            26,
+            25,
+            0,
+            24
+          ]
+        }
+      }
+    },
+    "K_plus_V4": {
+      "largest_changed_layers": [
+        {
+          "absolute_difference": 0.0002668115494088852,
+          "aligned": 0.0002902467967942357,
+          "layer": 0,
+          "relative_difference": 0.9192575158651468,
+          "upstream": 2.343524738535052e-05
+        },
+        {
+          "absolute_difference": 0.00021216705499682575,
+          "aligned": 2.2075939341448247e-05,
+          "layer": 27,
+          "relative_difference": 9.61078265867834,
+          "upstream": 0.000234242994338274
+        },
+        {
+          "absolute_difference": 7.990746235009283e-05,
+          "aligned": 2.8187496354803443e-06,
+          "layer": 26,
+          "relative_difference": 28.34854906738667,
+          "upstream": 8.272621198557317e-05
+        },
+        {
+          "absolute_difference": 3.0566981877200305e-05,
+          "aligned": 2.8362410375848413e-06,
+          "layer": 25,
+          "relative_difference": 10.777286370282958,
+          "upstream": 3.340322291478515e-05
+        },
+        {
+          "absolute_difference": 3.029865411008359e-05,
+          "aligned": 3.751798067241907e-05,
+          "layer": 1,
+          "relative_difference": 0.8075768889224176,
+          "upstream": 7.219326562335482e-06
+        }
+      ],
+      "max_absolute_difference": {
+        "aligned": 0.0002902467967942357,
+        "layer": 0,
+        "upstream": 2.343524738535052e-05,
+        "value": 0.0002668115494088852
+      },
+      "mean_absolute_difference": 2.7802169678839812e-05,
+      "mean_relative_difference": 3.1550547629562904,
+      "pearson": 0.05208385808266283,
+      "spearman": -0.2501368363437329,
+      "top_overlap": {
+        "top_10": {
+          "aligned_layers": [
+            0,
+            1,
+            3,
+            27,
+            2,
+            4,
+            5,
+            15,
+            13,
+            6
+          ],
+          "count": 3,
+          "fraction": 0.3,
+          "layers": [
+            0,
+            13,
+            27
+          ],
+          "upstream_layers": [
+            27,
+            26,
+            25,
+            24,
+            23,
+            0,
+            22,
+            19,
+            13,
+            21
+          ]
+        },
+        "top_5": {
+          "aligned_layers": [
+            0,
+            1,
+            3,
+            27,
+            2
+          ],
+          "count": 1,
+          "fraction": 0.2,
+          "layers": [
+            27
+          ],
+          "upstream_layers": [
+            27,
+            26,
+            25,
+            24,
+            23
+          ]
+        }
+      }
+    },
+    "V2": {
+      "largest_changed_layers": [
+        {
+          "absolute_difference": 0.00038174010114744306,
+          "aligned": 5.971349310129881e-06,
+          "layer": 26,
+          "relative_difference": 63.92861668632478,
+          "upstream": 0.00038771145045757294
+        },
+        {
+          "absolute_difference": 0.0003800616250373423,
+          "aligned": 6.101967301219702e-06,
+          "layer": 27,
+          "relative_difference": 62.28509696559224,
+          "upstream": 0.000386163592338562
+        },
+        {
+          "absolute_difference": 0.00011509307660162449,
+          "aligned": 6.576767191290855e-06,
+          "layer": 25,
+          "relative_difference": 17.49994689701561,
+          "upstream": 0.00012166984379291534
+        },
+        {
+          "absolute_difference": 0.0001044360687956214,
+          "aligned": 4.661851562559605e-06,
+          "layer": 24,
+          "relative_difference": 22.40227244350106,
+          "upstream": 0.000109097920358181
+        },
+        {
+          "absolute_difference": 8.343026274815202e-05,
+          "aligned": 5.517096724361181e-06,
+          "layer": 23,
+          "relative_difference": 15.12213160587869,
+          "upstream": 8.89473594725132e-05
+        }
+      ],
+      "max_absolute_difference": {
+        "aligned": 5.971349310129881e-06,
+        "layer": 26,
+        "upstream": 0.00038771145045757294,
+        "value": 0.00038174010114744306
+      },
+      "mean_absolute_difference": 4.8258079264737065e-05,
+      "mean_relative_difference": 7.273373044373342,
+      "pearson": -0.3071349386909076,
+      "spearman": -0.8615216201423099,
+      "top_overlap": {
+        "top_10": {
+          "aligned_layers": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5,
+            15,
+            8,
+            7,
+            6
+          ],
+          "count": 0,
+          "fraction": 0.0,
+          "layers": [],
+          "upstream_layers": [
+            26,
+            27,
+            25,
+            24,
+            23,
+            22,
+            21,
+            20,
+            19,
+            16
+          ]
+        },
+        "top_5": {
+          "aligned_layers": [
+            0,
+            4,
+            1,
+            3,
+            2
+          ],
+          "count": 0,
+          "fraction": 0.0,
+          "layers": [],
+          "upstream_layers": [
+            26,
+            27,
+            25,
+            24,
+            23
+          ]
+        }
+      }
+    },
+    "V4": {
+      "largest_changed_layers": [
+        {
+          "absolute_difference": 7.617571100126952e-05,
+          "aligned": 1.217660610564053e-06,
+          "layer": 26,
+          "relative_difference": 62.55906641012464,
+          "upstream": 7.739337161183357e-05
+        },
+        {
+          "absolute_difference": 7.583633123431355e-05,
+          "aligned": 1.2133823474869132e-06,
+          "layer": 27,
+          "relative_difference": 62.49994603216483,
+          "upstream": 7.704971358180046e-05
+        },
+        {
+          "absolute_difference": 2.3035521735437214e-05,
+          "aligned": 1.3170501915737987e-06,
+          "layer": 25,
+          "relative_difference": 17.490238324107526,
+          "upstream": 2.4352571927011013e-05
+        },
+        {
+          "absolute_difference": 2.0833635062444955e-05,
+          "aligned": 9.125142241828144e-07,
+          "layer": 24,
+          "relative_difference": 22.831024997009926,
+          "upstream": 2.174614928662777e-05
+        },
+        {
+          "absolute_difference": 1.659751433180645e-05,
+          "aligned": 1.1064621503464878e-06,
+          "layer": 23,
+          "relative_difference": 15.00052607005938,
+          "upstream": 1.770397648215294e-05
+        }
+      ],
+      "max_absolute_difference": {
+        "aligned": 1.217660610564053e-06,
+        "layer": 26,
+        "upstream": 7.739337161183357e-05,
+        "value": 7.617571100126952e-05
+      },
+      "mean_absolute_difference": 9.584344541378545e-06,
+      "mean_relative_difference": 7.2455918259369145,
+      "pearson": -0.31391450587069497,
+      "spearman": -0.8593322386425836,
+      "top_overlap": {
+        "top_10": {
+          "aligned_layers": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5,
+            15,
+            8,
+            7,
+            6
+          ],
+          "count": 0,
+          "fraction": 0.0,
+          "layers": [],
+          "upstream_layers": [
+            26,
+            27,
+            25,
+            24,
+            23,
+            22,
+            21,
+            20,
+            19,
+            16
+          ]
+        },
+        "top_5": {
+          "aligned_layers": [
+            0,
+            4,
+            1,
+            3,
+            2
+          ],
+          "count": 0,
+          "fraction": 0.0,
+          "layers": [],
+          "upstream_layers": [
+            26,
+            27,
+            25,
+            24,
+            23
+          ]
+        }
+      }
+    }
+  },
+  "n_layers": 28,
+  "upstream_sensitivity": "runs/pm_kvq/20260726_qwen7b_sensitivity_upstream_n512_len2048_2gpu/sensitivity.pt"
+}

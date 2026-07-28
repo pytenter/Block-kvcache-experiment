@@ -1,0 +1,274 @@
+{
+  "K2": {
+    "max_absolute_difference": {
+      "aligned": 0.010986328125,
+      "layer": 0,
+      "upstream": 0.0010223388671875,
+      "value": 0.0099639892578125
+    },
+    "mean_relative_difference": 1.1469314549807896,
+    "metric": "K2",
+    "pearson": 0.37809450994898164,
+    "spearman": 0.3881209835169238,
+    "top_overlap": {
+      "top_10": {
+        "aligned_layers": [
+          0,
+          1,
+          3,
+          2,
+          27,
+          15,
+          13,
+          19,
+          4,
+          5
+        ],
+        "count": 6,
+        "fraction": 0.6,
+        "layers": [
+          0,
+          1,
+          2,
+          13,
+          19,
+          27
+        ],
+        "upstream_layers": [
+          27,
+          0,
+          25,
+          13,
+          19,
+          1,
+          26,
+          14,
+          24,
+          2
+        ]
+      },
+      "top_5": {
+        "aligned_layers": [
+          0,
+          1,
+          3,
+          2,
+          27
+        ],
+        "count": 2,
+        "fraction": 0.4,
+        "layers": [
+          0,
+          27
+        ],
+        "upstream_layers": [
+          27,
+          0,
+          25,
+          13,
+          19
+        ]
+      }
+    }
+  },
+  "K4": {
+    "max_absolute_difference": {
+      "aligned": 0.001617431640625,
+      "layer": 0,
+      "upstream": 0.000152587890625,
+      "value": 0.00146484375
+    },
+    "mean_relative_difference": 1.1752359231361642,
+    "metric": "K4",
+    "pearson": 0.13263794692539027,
+    "spearman": 0.3889421139474956,
+    "top_overlap": {
+      "top_10": {
+        "aligned_layers": [
+          0,
+          1,
+          3,
+          27,
+          2,
+          13,
+          15,
+          4,
+          5,
+          16
+        ],
+        "count": 5,
+        "fraction": 0.5,
+        "layers": [
+          0,
+          1,
+          3,
+          13,
+          27
+        ],
+        "upstream_layers": [
+          27,
+          0,
+          13,
+          1,
+          25,
+          19,
+          3,
+          26,
+          24,
+          14
+        ]
+      },
+      "top_5": {
+        "aligned_layers": [
+          0,
+          1,
+          3,
+          27,
+          2
+        ],
+        "count": 3,
+        "fraction": 0.6,
+        "layers": [
+          0,
+          1,
+          27
+        ],
+        "upstream_layers": [
+          27,
+          0,
+          13,
+          1,
+          25
+        ]
+      }
+    }
+  },
+  "V2": {
+    "max_absolute_difference": {
+      "aligned": 3.790855407714844e-05,
+      "layer": 27,
+      "upstream": 0.0020599365234375,
+      "value": 0.0020220279693603516
+    },
+    "mean_relative_difference": 5.370601457713569,
+    "metric": "V2",
+    "pearson": -0.24294912672343075,
+    "spearman": -0.7411056376573619,
+    "top_overlap": {
+      "top_10": {
+        "aligned_layers": [
+          0,
+          4,
+          1,
+          2,
+          3,
+          5,
+          15,
+          14,
+          8,
+          22
+        ],
+        "count": 1,
+        "fraction": 0.1,
+        "layers": [
+          22
+        ],
+        "upstream_layers": [
+          27,
+          26,
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          16
+        ]
+      },
+      "top_5": {
+        "aligned_layers": [
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        "count": 0,
+        "fraction": 0.0,
+        "layers": [],
+        "upstream_layers": [
+          27,
+          26,
+          25,
+          24,
+          23
+        ]
+      }
+    }
+  },
+  "V4": {
+    "max_absolute_difference": {
+      "aligned": 7.68899917602539e-06,
+      "layer": 27,
+      "upstream": 0.000415802001953125,
+      "value": 0.0004081130027770996
+    },
+    "mean_relative_difference": 5.347000212045855,
+    "metric": "V4",
+    "pearson": -0.24230224389482286,
+    "spearman": -0.7267251911247369,
+    "top_overlap": {
+      "top_10": {
+        "aligned_layers": [
+          0,
+          4,
+          1,
+          2,
+          3,
+          5,
+          15,
+          14,
+          8,
+          22
+        ],
+        "count": 1,
+        "fraction": 0.1,
+        "layers": [
+          22
+        ],
+        "upstream_layers": [
+          27,
+          26,
+          25,
+          24,
+          23,
+          22,
+          21,
+          20,
+          19,
+          16
+        ]
+      },
+      "top_5": {
+        "aligned_layers": [
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        "count": 0,
+        "fraction": 0.0,
+        "layers": [],
+        "upstream_layers": [
+          27,
+          26,
+          25,
+          24,
+          23
+        ]
+      }
+    }
+  }
+}
