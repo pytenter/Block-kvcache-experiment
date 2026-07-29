@@ -1,4 +1,4 @@
-# PM-KVQ Theoretical Average Bitwidth
+# PM-KVQ Effective Theoretical Average Bitwidth
 
 This note computes the PM-KVQ theoretical bitwidth used in the current
 DeepSeek-R1-Distill-Qwen-7B reproduction snapshot.
@@ -26,7 +26,7 @@ number_per_token = self.k_proj.out_features + self.v_proj.out_features
 
 For this model, that is `512 + 512 = 1024` scalars per layer per token.
 
-## Nominal Mixed 2/4-Bit Allocation
+## Effective Mixed 2/4-Bit Allocation With Metadata
 
 Current allocation:
 
@@ -39,22 +39,37 @@ Current allocation:
 | total PM-KVQ budget | 336 MiB |
 | full FP16 KV memory at 32768 | 1792 MiB |
 
-Therefore the nominal average bitwidth is:
+The integer payload-only average bitwidth is:
 
 ```text
 (14 * 2 + 14 * 4) / 28 = 3.0 bit/scalar
 ```
 
-Equivalently:
+PM-KVQ uses per-group affine quantization with:
+
+```text
+group_size = 128
+metadata per group = scale + zero = 16 bit + 16 bit = 32 bit
+metadata overhead = 32 / 128 = 0.25 bit/scalar
+```
+
+Therefore the effective theoretical average bitwidth, including scale/zero
+metadata, is:
+
+```text
+(14 * (2 + 0.25) + 14 * (4 + 0.25)) / 28 = 3.25 bit/scalar
+```
+
+Equivalently, the payload-only allocation gives:
 
 ```text
 336 MiB / 1792 MiB * 16 = 3.0 bit/scalar
 ```
 
-So the nominal compression ratio relative to FP16 KV is:
+and adding metadata gives the effective compression ratio relative to FP16 KV:
 
 ```text
-16 / 3.0 = 5.333x
+16 / 3.25 = 4.923x
 ```
 
 ## Progressive Sink/Window Accounting
@@ -76,30 +91,30 @@ window size. For total KV length `L`, the protected 16-bit token count is:
 protected_tokens(L) = 1 + ((L - 1) mod 128)
 ```
 
-after the first sink token exists. Ignoring quantizer metadata and transient
-requantization states, the effective theoretical bitwidth is:
+after the first sink token exists. Including scale/zero metadata and ignoring
+transient requantization states, the effective theoretical bitwidth is:
 
 ```text
 effective_bits(L)
-  = (protected_tokens(L) * 16 + (L - protected_tokens(L)) * 3.0) / L
+  = (protected_tokens(L) * 16.25 + (L - protected_tokens(L)) * 3.25) / L
 ```
 
 Examples:
 
 | KV length | protected 16-bit tokens | effective bit/scalar | compression vs FP16 |
 |---:|---:|---:|---:|
-| 2048 | 128 | 3.8125 | 4.197x |
-| 4096 | 128 | 3.4063 | 4.697x |
-| 8192 | 128 | 3.2031 | 4.995x |
-| 16384 | 128 | 3.1016 | 5.159x |
-| 32768 | 128 | 3.0508 | 5.245x |
-| 32900 | 4 | 3.0016 | 5.331x |
+| 2048 | 128 | 4.0625 | 3.938x |
+| 4096 | 128 | 3.6563 | 4.376x |
+| 8192 | 128 | 3.4531 | 4.633x |
+| 16384 | 128 | 3.3516 | 4.774x |
+| 32768 | 128 | 3.3008 | 4.847x |
+| 32900 | 4 | 3.2516 | 4.921x |
 
 Near 32768 total KV tokens, the exact value depends on prompt plus generated
 length modulo 128. The theoretical range is approximately:
 
 ```text
-3.0004 to 3.0508 bit/scalar
+3.2504 to 3.3008 bit/scalar
 ```
 
 ## Caveats
@@ -107,6 +122,6 @@ length modulo 128. The theoretical range is approximately:
 - PM-KVQ's fake backend stores fake-quantized/reconstructed tensors in the
   HuggingFace cache, so the quality path still occupies FP16 tensor storage on
   GPU.
-- The values above are theoretical packed-cache bit accounting and ignore
-  quantizer scale/zero-point metadata.
+- The values above include the main per-group scale/zero metadata term but
+  still ignore lower-level tensor layout overhead and allocator fragmentation.
 - PM-KVQ's current allocation chooses one shared layer bitwidth for K and V.

@@ -68,7 +68,7 @@ This is a diagnostic result, not a full benchmark claim. It suggests that the
 released upstream allocation, although affected by the alignment issue, may
 benefit from assigning more 4-bit layers to late transformer blocks.
 
-### Theoretical Average Bitwidth
+### Effective Theoretical Average Bitwidth
 
 The current physical matched-memory allocation uses DeepSeek-Qwen7B's GQA KV
 width:
@@ -85,13 +85,28 @@ layers:
 (14 * 2 + 14 * 4) / 28 = 3.0 bit/scalar
 ```
 
-Equivalently, `336 MiB / 1792 MiB * 16 = 3.0 bit/scalar`, so the nominal
-compression ratio relative to FP16 KV is `5.333x`.
+This `3.0 bit/scalar` is the integer payload-only average. PM-KVQ uses
+per-group affine quantization with `group_size=128`, storing one BF16 scale and
+one BF16 zero per group:
+
+```text
+metadata overhead = (16 + 16) / 128 = 0.25 bit/scalar
+```
+
+Therefore the effective theoretical average bitwidth including scale/zero
+metadata is:
+
+```text
+3.0 + 0.25 = 3.25 bit/scalar
+```
+
+The effective compression ratio relative to FP16 KV is `16 / 3.25 = 4.923x`.
 
 With PM-KVQ progressive accounting, the 1 sink token and current window
 residual are kept at 16-bit. At `KV length=32768`, this gives
-`3.0508 bit/scalar`; near this length the exact value oscillates with total
-prompt+generated length modulo 128, roughly from `3.0004` to `3.0508`.
+`3.3008 bit/scalar` including metadata; near this length the exact value
+oscillates with total prompt+generated length modulo 128, roughly from
+`3.2504` to `3.3008`.
 
 ### Why Misaligned Works Better Diagnostic
 

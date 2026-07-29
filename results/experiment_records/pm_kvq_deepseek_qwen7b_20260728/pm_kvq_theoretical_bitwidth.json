@@ -19,8 +19,18 @@
     "four_bit_per_layer_mib": 16.0,
     "total_budget_mib": 336.0,
     "full_fp16_budget_mib_at_max_len": 1792.0,
-    "nominal_average_bits_per_scalar": 3.0,
-    "nominal_compression_vs_fp16": 5.333333333333333,
+    "payload_only_average_bits_per_scalar": 3.0,
+    "payload_only_compression_vs_fp16": 5.333333333333333,
+    "metadata": {
+      "granularity": "per_group",
+      "group_size": 128,
+      "scale_bits_per_group": 16,
+      "zero_bits_per_group": 16,
+      "metadata_bits_per_group": 32,
+      "metadata_bits_per_scalar": 0.25
+    },
+    "effective_average_bits_per_scalar_with_metadata": 3.25,
+    "effective_compression_vs_fp16_with_metadata": 4.923076923076923,
     "upstream_4bit_layers": [
       0,
       1,
@@ -61,54 +71,54 @@
     "n_window_token_bits": 16,
     "n_init_kv_bits": 16,
     "code_behavior": "For decode length L, protected 16-bit tokens are sink=1 plus current window residual r=(L-1) mod 128. Thus protected tokens oscillate between 1 and 128 after the first sink token.",
-    "formula": "effective_bits(L) = (protected_tokens(L) * 16 + (L - protected_tokens(L)) * 3.0) / L, ignoring quantizer metadata and transient requantization states.",
+    "formula": "effective_bits(L) = (protected_tokens(L) * 16.25 + (L - protected_tokens(L)) * 3.25) / L, including per-group scale/zero metadata and ignoring transient requantization states.",
     "length_examples": [
       {
         "kv_length": 2048,
         "protected_tokens": 128,
-        "effective_bits_per_scalar": 3.8125,
-        "compression_vs_fp16": 4.19672131147541
+        "effective_bits_per_scalar_with_metadata": 4.0625,
+        "compression_vs_fp16_with_metadata": 3.9384615384615387
       },
       {
         "kv_length": 4096,
         "protected_tokens": 128,
-        "effective_bits_per_scalar": 3.40625,
-        "compression_vs_fp16": 4.697247706422019
+        "effective_bits_per_scalar_with_metadata": 3.65625,
+        "compression_vs_fp16_with_metadata": 4.3760683760683765
       },
       {
         "kv_length": 8192,
         "protected_tokens": 128,
-        "effective_bits_per_scalar": 3.203125,
-        "compression_vs_fp16": 4.995121951219512
+        "effective_bits_per_scalar_with_metadata": 3.453125,
+        "compression_vs_fp16_with_metadata": 4.633484162895928
       },
       {
         "kv_length": 16384,
         "protected_tokens": 128,
-        "effective_bits_per_scalar": 3.1015625,
-        "compression_vs_fp16": 5.158690176322418
+        "effective_bits_per_scalar_with_metadata": 3.3515625,
+        "compression_vs_fp16_with_metadata": 4.773892773892774
       },
       {
         "kv_length": 32768,
         "protected_tokens": 128,
-        "effective_bits_per_scalar": 3.05078125,
-        "compression_vs_fp16": 5.2445582586427655
+        "effective_bits_per_scalar_with_metadata": 3.30078125,
+        "compression_vs_fp16_with_metadata": 4.847337278106509
       },
       {
         "kv_length": 32900,
         "protected_tokens": 4,
-        "effective_bits_per_scalar": 3.001580547112462,
-        "compression_vs_fp16": 5.330524951393389
+        "effective_bits_per_scalar_with_metadata": 3.2515805471124617,
+        "compression_vs_fp16_with_metadata": 4.920683885321144
       }
     ],
     "long_context_range_near_32768": {
-      "effective_bits_per_scalar_min": 3.000396716408801,
-      "effective_bits_per_scalar_max": 3.05078125,
+      "effective_bits_per_scalar_with_metadata_min": 3.250396716408801,
+      "effective_bits_per_scalar_with_metadata_max": 3.30078125,
       "note": "The exact value depends on total prompt+generated KV length modulo 128."
     }
   },
   "important_caveats": [
     "PM-KVQ fake backend stores reconstructed/fake-quantized tensors in the HuggingFace cache, so actual GPU tensor storage is still FP16 in the quality path.",
-    "The numbers above are theoretical bit accounting for a packed KV cache and ignore scale/zero-point metadata from the fake quantizer.",
+    "The effective bitwidth numbers include the main per-group scale/zero metadata term but ignore lower-level tensor layout overhead and allocator fragmentation.",
     "The current PM-KVQ allocation uses one shared bit-width per layer for both K and V."
   ]
 }
