@@ -152,6 +152,32 @@
       ],
       "hamming_distance": 16
     },
+    "theoretical_bitwidth_accounting": {
+      "memory_accounting_width": 512,
+      "num_layers": 28,
+      "physical_k_width": 512,
+      "physical_v_width": 512,
+      "physical_kv_width_per_token": 1024,
+      "two_bit_layers": 14,
+      "four_bit_layers": 14,
+      "total_budget_mib_at_32768": 336.0,
+      "full_fp16_budget_mib_at_32768": 1792.0,
+      "nominal_average_bits_per_scalar": 3.0,
+      "nominal_compression_vs_fp16": 5.333333333333333,
+      "progressive_effective_bits_per_scalar": {
+        "2048": 3.8125,
+        "4096": 3.40625,
+        "8192": 3.203125,
+        "16384": 3.1015625,
+        "32768": 3.05078125,
+        "32900": 3.001580547112462
+      },
+      "long_context_range_near_32768": {
+        "min": 3.000396716408801,
+        "max": 3.05078125
+      },
+      "caveat": "These are theoretical packed-cache bit accounting values; the PM-KVQ fake backend stores reconstructed/fake-quantized KV tensors in FP16 cache storage during quality evaluation."
+    },
     "hook_alignment_audit_1x256": {
       "K2": {
         "spearman": 0.3881209835169238,
@@ -223,7 +249,8 @@
     "Aligned n64 and n512 sensitivity rankings are almost identical, suggesting n64 may be enough for quick allocation diagnostics.",
     "In AIME quick diagnostics, upstream allocation performed best despite the alignment issue.",
     "Why-misaligned diagnostics suggest late-layer 4-bit allocation may matter for long-CoT generation.",
-    "Current Progressive x PI snapshot strongly supports the importance of Progressive; PI evidence is weaker and not final."
+    "Current Progressive x PI snapshot strongly supports the importance of Progressive; PI evidence is weaker and not final.",
+    "Under physical512 matched-memory accounting, PM-KVQ's nominal mixed 2/4-bit allocation is 3.0 bit/scalar, or 5.333x compression versus FP16 KV; with progressive 16-bit sink/window tokens the effective long-context bitwidth near 32768 is about 3.0004 to 3.0508 bit/scalar depending on length modulo 128."
   ],
   "included_files": [
     "aime_quick_diagnostic_analysis_summary.json",
@@ -237,6 +264,8 @@
     "aime_quick_diagnostic_summary.json",
     "why_misaligned_6q6s_summary.json",
     "progressive_pi_ablation_v2_snapshot.json",
+    "pm_kvq_theoretical_bitwidth.json",
+    "pm_kvq_theoretical_bitwidth.md",
     "summary.json",
     "README.md"
   ],

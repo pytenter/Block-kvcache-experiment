@@ -68,6 +68,31 @@ This is a diagnostic result, not a full benchmark claim. It suggests that the
 released upstream allocation, although affected by the alignment issue, may
 benefit from assigning more 4-bit layers to late transformer blocks.
 
+### Theoretical Average Bitwidth
+
+The current physical matched-memory allocation uses DeepSeek-Qwen7B's GQA KV
+width:
+
+```text
+K width = 512, V width = 512, K+V width = 1024 scalars/layer/token
+```
+
+At `max_len=32768`, one 2-bit layer costs 8 MiB and one 4-bit layer costs
+16 MiB. The current PM-KVQ allocation has 14 two-bit layers and 14 four-bit
+layers:
+
+```text
+(14 * 2 + 14 * 4) / 28 = 3.0 bit/scalar
+```
+
+Equivalently, `336 MiB / 1792 MiB * 16 = 3.0 bit/scalar`, so the nominal
+compression ratio relative to FP16 KV is `5.333x`.
+
+With PM-KVQ progressive accounting, the 1 sink token and current window
+residual are kept at 16-bit. At `KV length=32768`, this gives
+`3.0508 bit/scalar`; near this length the exact value oscillates with total
+prompt+generated length modulo 128, roughly from `3.0004` to `3.0508`.
+
 ### Why Misaligned Works Better Diagnostic
 
 Scale: 6 AIME problems x 6 samples = 36 samples per group.
@@ -109,6 +134,7 @@ slightly, but the evidence is much weaker and the C2 control is still pending.
 - `hook_alignment_comparison_metrics.json`: upstream vs paper-aligned hook audit metrics
 - `sensitivity_aligned_n64_vs_n512_summary.json`: sensitivity stability
 - `sensitivity_upstream_vs_aligned_n512_summary.json`: upstream vs aligned sensitivity comparison
+- `pm_kvq_theoretical_bitwidth.md/json`: nominal and progressive theoretical bitwidth accounting
 - `why_misaligned_6q6s_summary.json`: controlled diagnostic aggregate
 - `why_misaligned_analysis_summary.json`: allocation and layer-group analysis
 - `progressive_pi_ablation_v2_snapshot.json`: in-progress Progressive x PI snapshot
